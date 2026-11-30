@@ -541,10 +541,14 @@ function bindSlipOps(root){
   root.querySelectorAll("[data-unpay]").forEach(b=> b.addEventListener("click", ()=>{
     const s = state.slips.find(x=>x.id===Number(b.dataset.unpay));
     if(s){
+      const p = state.payments.find(x=>!x.cancelledAt && x.slipIds.includes(s.id));
+      const msg = p && p.slipIds.length > 1
+        ? "この会計を取り消しますか？\n同じ会計に含まれる伝票も、まとめて未会計に戻ります。"
+        : "この会計を取り消しますか？\n伝票は未会計に戻ります。";
+      if(!confirm(msg)) return;
       const stamp = nowStamp();
       s.cancelledAt = stamp; s.paid = false;
       // 紐づく会計履歴も取り消し、同じ支払いに含まれる伝票はまとめて未会計に戻す
-      const p = state.payments.find(x=>!x.cancelledAt && x.slipIds.includes(s.id));
       if(p){
         p.cancelledAt = stamp;
         for(const id of p.slipIds){
@@ -740,6 +744,10 @@ function bindView(){
   mainEl.querySelectorAll("[data-unpay-payment]").forEach(b=> b.addEventListener("click", ()=>{
     const p = state.payments.find(x=>x.id===Number(b.dataset.unpayPayment));
     if(p && !p.cancelledAt){
+      const msg = p.groupId
+        ? "この会計を取り消しますか？\n割り勘分もまとめて取り消され、伝票は未会計に戻ります。"
+        : "この会計を取り消しますか？\n伝票は未会計に戻ります。";
+      if(!confirm(msg)) return;
       // 割り勘は方法別に分かれた記録を一括で取り消す
       const stamp = nowStamp();
       const targets = p.groupId ? state.payments.filter(x=>x.groupId===p.groupId && !x.cancelledAt) : [p];
