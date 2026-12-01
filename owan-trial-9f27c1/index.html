@@ -70,7 +70,10 @@
   .modeswitch button[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--primc); }
 
   .layout{ display:block; }
-  nav{ position:fixed; left:0; right:0; bottom:0; z-index:35; background:var(--bar); border-top:2px solid var(--line); display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:env(safe-area-inset-bottom); }
+  nav{ position:fixed; left:0; right:0; bottom:0; z-index:35; background:var(--bar); border-top:2px solid var(--line); display:flex; padding-bottom:env(safe-area-inset-bottom); }
+  .tabscroll{ display:flex; flex:1 1 auto; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .tabscroll::-webkit-scrollbar{ display:none; }
+  nav button.alltab{ border-left:2px solid var(--line); background:var(--panel2); }
   nav::-webkit-scrollbar{ display:none; }
   nav button{ flex:0 0 auto; min-width:84px; border:none; background:none; font-size:.95rem; font-weight:700; padding:8px 10px; color:var(--sub); border-top:4px solid transparent; cursor:pointer; min-height:58px; white-space:nowrap; line-height:1.25; }
   nav button.on{ color:var(--accent); border-top-color:var(--accent); background:var(--navon); }
@@ -142,6 +145,8 @@
     nav{ position:sticky; top:57px; bottom:auto; left:auto; right:auto; display:flex; flex-direction:column; width:210px; flex:0 0 auto; height:calc(100vh - 57px); overflow-y:auto; overflow-x:hidden; border-top:none; border-bottom:none; border-right:2px solid var(--line); padding-bottom:0; }
     nav button{ text-align:left; border-top:none; border-bottom:none; border-left:5px solid transparent; white-space:nowrap; min-height:52px; padding:13px 15px; }
     nav button.on{ border-left-color:var(--accent); background:var(--navon); }
+    .tabscroll{ flex-direction:column; overflow:visible; }
+    nav button.alltab{ margin-top:auto; border-left:none; border-top:2px solid var(--line); }
     .fixedbar{ bottom:0; }
     main{ flex:1; padding-bottom:110px; }
   }
@@ -317,7 +322,8 @@ state.payments = state.slips.filter(s=>s.paidAt).map(s=>({
   cancelledAt: s.cancelledAt, amount: slipTotal(s), slipIds: [s.id]
 }));
 /* ================= 画面遷移 ================= */
-const TABS = ["伝票一覧","日替わり","経費","金庫確認","その日の売上","人件費","会計履歴","売上一覧","伝票一覧（全件）","スタッフ","設定"];
+const TABS = ["伝票一覧","日替わり","経費","金庫確認","その日の売上","人件費","会計履歴","売上一覧","スタッフ","設定"];
+const ALL_TAB = "伝票一覧（全件）"; /* 右端に固定するボタン（並び替え対象外） */
 let currentTab = "伝票一覧";
 let formMode = null; // {view:'slips'|'dailies'|'expenses'|'vault'|'labor'|'staff'|'checkout'|'split', id:null|number}
 const splitTargets = new Set(); // 伝票一覧で「会計対象」にチェックした伝票ID（割り勘の初期選択）
@@ -344,7 +350,7 @@ function tabOrder(){
   return [...TABS];
 }
 function applyTabOrder(){
-  tabsEl.innerHTML = tabOrder().map(t=>`<button data-tab="${t}">${t}</button>`).join("");
+  tabsEl.innerHTML = `<div class="tabscroll">${tabOrder().map(t=>`<button data-tab="${t}">${t}</button>`).join("")}</div><button class="alltab" data-tab="${ALL_TAB}">${ALL_TAB}</button>`;
   bindTabs();
   tabsEl.querySelectorAll("button").forEach(b=> b.classList.toggle("on", b.dataset.tab===currentTab));
 }
@@ -688,6 +694,7 @@ const VIEWS = {
 "伝票一覧（全件）"(){
   const list = [...state.slips].sort((a,b)=> b.date.localeCompare(a.date) || a.id - b.id);
   return `
+  <button class="btn" id="back-from-all" style="margin-bottom:12px">← 戻る</button>
   <div class="card"><h2>伝票一覧（全件）</h2>
     ${list.length ? `<div class="list">${list.map(s=>slipRow(s,true)).join("")}</div>` : `<div class="empty">No items</div>`}
   </div>`;
@@ -735,6 +742,7 @@ const VIEW_BARS = {
 function bindView(){
   const q = s => mainEl.querySelector(s);
   if(q("#add-slip")) q("#add-slip").addEventListener("click", ()=> goForm("slips", null));
+  if(q("#back-from-all")) q("#back-from-all").addEventListener("click", ()=> backTo("伝票一覧"));
   if(q("#add-daily")) q("#add-daily").addEventListener("click", ()=> goForm("dailies", null));
   if(q("#add-expense")) q("#add-expense").addEventListener("click", ()=> goForm("expenses", null));
   if(q("#add-vault")) q("#add-vault").addEventListener("click", ()=> goForm("vault", null));
