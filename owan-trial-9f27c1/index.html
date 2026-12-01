@@ -73,7 +73,6 @@
   nav{ position:fixed; left:0; right:0; bottom:0; z-index:35; background:var(--bar); border-top:2px solid var(--line); display:flex; padding-bottom:env(safe-area-inset-bottom); }
   .tabscroll{ display:flex; flex:1 1 auto; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
   .tabscroll::-webkit-scrollbar{ display:none; }
-  nav button.alltab{ border-left:2px solid var(--line); background:var(--panel2); }
   nav::-webkit-scrollbar{ display:none; }
   nav button{ flex:0 0 auto; min-width:84px; border:none; background:none; font-size:.95rem; font-weight:700; padding:8px 10px; color:var(--sub); border-top:4px solid transparent; cursor:pointer; min-height:58px; white-space:nowrap; line-height:1.25; }
   nav button.on{ color:var(--accent); border-top-color:var(--accent); background:var(--navon); }
@@ -146,7 +145,6 @@
     nav button{ text-align:left; border-top:none; border-bottom:none; border-left:5px solid transparent; white-space:nowrap; min-height:52px; padding:13px 15px; }
     nav button.on{ border-left-color:var(--accent); background:var(--navon); }
     .tabscroll{ flex-direction:column; overflow:visible; }
-    nav button.alltab{ margin-top:auto; border-left:none; border-top:2px solid var(--line); }
     .fixedbar{ bottom:0; }
     main{ flex:1; padding-bottom:110px; }
   }
@@ -350,7 +348,7 @@ function tabOrder(){
   return [...TABS];
 }
 function applyTabOrder(){
-  tabsEl.innerHTML = `<div class="tabscroll">${tabOrder().map(t=>`<button data-tab="${t}">${t}</button>`).join("")}</div><button class="alltab" data-tab="${ALL_TAB}">${ALL_TAB}</button>`;
+  tabsEl.innerHTML = `<div class="tabscroll">${tabOrder().map(t=>`<button data-tab="${t}">${t}</button>`).join("")}<button data-tab="${ALL_TAB}">${ALL_TAB}</button></div>`;
   bindTabs();
   tabsEl.querySelectorAll("button").forEach(b=> b.classList.toggle("on", b.dataset.tab===currentTab));
 }
