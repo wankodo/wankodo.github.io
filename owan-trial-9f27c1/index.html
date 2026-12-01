@@ -53,6 +53,7 @@
   .mvbtns{ display:inline-flex; gap:6px; flex:0 0 auto; }
   .mvbtns .btn{ min-height:44px; padding:6px 12px; white-space:nowrap; }
   .taborder-row .name{ min-width:0; }
+  .taborder-row.off{ opacity:.55; }
   .taborder-row.moved{ border-width:2px; }
   html[data-mode="owan"] .taborder-row.moved{ border-color:var(--accent); box-shadow:0 0 10px rgba(201,162,75,.55); }
   html[data-mode="staff"] .taborder-row.moved{ border-color:#7db4ff; box-shadow:0 0 14px rgba(80,145,255,.95), inset 0 0 8px rgba(80,145,255,.4); }
@@ -350,8 +351,16 @@ function tabOrder(){
   }catch(e){}
   return [...TABS];
 }
+function tabHidden(){
+  try{
+    const saved = JSON.parse(localStorage.getItem("owan_tab_hidden") || "null");
+    if(Array.isArray(saved)) return saved.filter(t => TABS.includes(t) && t !== "設定");
+  }catch(e){}
+  return [];
+}
+function visibleTabs(){ const h = tabHidden(); return tabOrder().filter(t => !h.includes(t)); }
 function applyTabOrder(){
-  tabsEl.innerHTML = `<div class="tabscroll">${tabOrder().map(t=>`<button data-tab="${t}">${t}</button>`).join("")}<button data-tab="${ALL_TAB}">${ALL_TAB}</button></div>`;
+  tabsEl.innerHTML = `<div class="tabscroll">${visibleTabs().map(t=>`<button data-tab="${t}">${t}</button>`).join("")}<button data-tab="${ALL_TAB}">${ALL_TAB}</button></div>`;
   bindTabs();
   tabsEl.querySelectorAll("button").forEach(b=> b.classList.toggle("on", b.dataset.tab===currentTab));
 }
@@ -369,6 +378,19 @@ mainEl.addEventListener("click", e=>{
     const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
     justMovedTab = b.dataset.moveTab;
     try{ localStorage.setItem("owan_tab_order", JSON.stringify(order)); }catch(err){}
+    applyTabOrder(); render();
+    return;
+  }
+  const tg = e.target.closest ? e.target.closest("[data-toggle-tab]") : null;
+  if(tg && !tg.disabled){
+    const t = tg.dataset.toggleTab;
+    let hidden = tabHidden();
+    if(hidden.includes(t)) hidden = hidden.filter(x=>x!==t);
+    else{
+      hidden.push(t);
+      if(currentTab === t){ const vis = tabOrder().filter(x=>!hidden.includes(x)); currentTab = vis[0] || "設定"; }
+    }
+    try{ localStorage.setItem("owan_tab_hidden", JSON.stringify(hidden)); }catch(err){}
     applyTabOrder(); render();
     return;
   }
@@ -725,10 +747,10 @@ const VIEWS = {
     <div style="margin-top:14px"><button class="btn primary" id="save-settings">保存する</button></div>
     <p class="note" style="margin-top:10px">歩合率は人件費の「歩合」計算に使われます。</p>
   </div>
-  <div class="card"><h2>タブの並び順</h2>
-    ${tabOrder().map((t,i)=>`<div class="item taborder-row${justMovedTab===t ? " moved" : ""}"><div class="head"><span class="name">${esc(t)}</span><span class="mvbtns"><button class="btn" data-move-tab="${esc(t)}" data-dir="-1" ${i===0 ? "disabled" : ""}>↑ 上へ</button><button class="btn" data-move-tab="${esc(t)}" data-dir="1" ${i===tabOrder().length-1 ? "disabled" : ""}>↓ 下へ</button></span></div></div>`).join("")}
+  <div class="card"><h2>タブの並び順と表示</h2>
+    ${tabOrder().map((t,i)=>{ const hid = tabHidden().includes(t); return `<div class="item taborder-row${justMovedTab===t ? " moved" : ""}${hid ? " off" : ""}"><div class="head"><span class="name">${esc(t)}</span><span class="mvbtns"><button class="btn" data-move-tab="${esc(t)}" data-dir="-1" ${i===0 ? "disabled" : ""}>↑ 上へ</button><button class="btn" data-move-tab="${esc(t)}" data-dir="1" ${i===tabOrder().length-1 ? "disabled" : ""}>↓ 下へ</button><button class="btn" data-toggle-tab="${esc(t)}" ${t==="設定" ? "disabled" : ""}>${hid ? "非表示" : "表示中"}</button></span></div></div>`; }).join("")}
     <div style="margin-top:10px"><button class="btn" id="reset-tab-order">元の順番に戻す</button></div>
-    <p class="note" style="margin-top:8px">並び順はこの端末だけに保存されます。</p>
+    <p class="note" style="margin-top:8px">並び順と表示はこの端末だけに保存されます。設定タブは非表示にできません。</p>
   </div>`;
 },
 };
