@@ -340,6 +340,19 @@ const splitTargets = new Set(); // 伝票一覧で「会計対象」にチェッ
 /* ログイン（試作：本番はメール＋パスワードをハッシュ照合。入力はブラウザのパスワード保存＋顔・指紋認証に任せる構造）
    デモ用アカウントはスタッフ登録のメールアドレスと連動（離籍の人はログイン不可） */
 let currentUser = null;
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000; /* ログイン保持は12時間 */
+function saveSession(){ try{ if(currentUser) localStorage.setItem("owan_session", JSON.stringify({ email: currentUser.email, at: Date.now() })); }catch(e){} }
+function clearSession(){ try{ localStorage.removeItem("owan_session"); }catch(e){} }
+function restoreSession(){
+  try{
+    const ses = JSON.parse(localStorage.getItem("owan_session") || "null");
+    if(ses && Date.now() - ses.at < SESSION_TTL_MS){
+      const st = state.staff.find(x=>x.email===ses.email);
+      if(st && st.active !== "離籍"){ currentUser = { name: st.name, email: st.email }; return; }
+    }
+  }catch(e){}
+  clearSession();
+}
 let authScreen = "login"; // 'login' | 'setup' | 'reset' | 'resetSent'
 
 const tabsEl = $("#tabs"), mainEl = $("#main"), barEl = $("#fixedbar"), dateEl = $("#bizdate");
@@ -453,6 +466,7 @@ function renderAuth(){
       if(!st){ $("#li-err").textContent = "そのメールアドレスは登録されていません"; return; }
       if(st.active==="離籍"){ $("#li-err").textContent = "このアカウントは現在アクセスできません（離籍中です）"; return; }
       currentUser = { name: st.name, email: st.email };
+      saveSession();
       render();
     });
     $("#go-setup").addEventListener("click", ()=>{ authScreen = "setup"; render(); });
@@ -484,6 +498,7 @@ function renderAuth(){
       if(st.active==="離籍"){ $("#su-err").textContent = "このアカウントは現在アクセスできません（離籍中です）"; return; }
       if($("#su-pass1").value !== $("#su-pass2").value){ $("#su-err").textContent = "パスワードが2回で合っていません"; return; }
       currentUser = { name: st.name, email: st.email };
+      saveSession();
       render();
     });
     $("#back-login").addEventListener("click", ()=>{ authScreen = "login"; render(); });
@@ -540,7 +555,7 @@ function render(){
   if(ub){
     ub.style.display = "flex";
     ub.innerHTML = `<span>${esc(currentUser.name)}</span><button class="btn small" id="logout-btn">ログアウト</button>`;
-    $("#logout-btn").addEventListener("click", ()=>{ currentUser = null; authScreen = "login"; formMode = null; render(); });
+    $("#logout-btn").addEventListener("click", ()=>{ currentUser = null; clearSession(); authScreen = "login"; formMode = null; render(); });
   }
   tabsEl.querySelectorAll("button").forEach(b=> b.classList.toggle("on", b.dataset.tab===currentTab));
   if(formMode){
@@ -1345,6 +1360,7 @@ function bindForm(){
   }
 }
 
+restoreSession();
 render();
 </script>
 </body>
