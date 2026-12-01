@@ -340,7 +340,7 @@ const splitTargets = new Set(); // 伝票一覧で「会計対象」にチェッ
 /* ログイン（試作：本番はメール＋パスワードをハッシュ照合。入力はブラウザのパスワード保存＋顔・指紋認証に任せる構造）
    デモ用アカウントはスタッフ登録のメールアドレスと連動（離籍の人はログイン不可） */
 let currentUser = null;
-const SESSION_TTL_MS = 12 * 60 * 60 * 1000; /* ログイン保持は12時間 */
+const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; /* ログイン保持は1週間 */
 function saveSession(){ try{ if(currentUser) localStorage.setItem("owan_session", JSON.stringify({ email: currentUser.email, at: Date.now() })); }catch(e){} }
 function clearSession(){ try{ localStorage.removeItem("owan_session"); }catch(e){} }
 function restoreSession(){
