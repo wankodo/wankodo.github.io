@@ -53,6 +53,8 @@
   .mvbtns{ display:inline-flex; gap:6px; flex:0 0 auto; }
   .mvbtns .btn{ min-height:44px; padding:6px 12px; white-space:nowrap; }
   .taborder-row .name{ min-width:0; }
+  .datehead{ font-weight:800; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:14px 0 10px; }
+  .datehead:first-of-type{ margin-top:0; }
   .taborder-row.off{ opacity:.55; }
   @media (max-width:899px){
     .taborder-row .head{ flex-direction:column; align-items:stretch; gap:10px; }
@@ -555,6 +557,16 @@ function goForm(view, id){ formMode = { view, id: id ?? null }; render(); }
 function backTo(tab){ currentTab = tab; formMode = null; render(); }
 
 /* ================= 一覧の部品 ================= */
+/* 日付ごとにグループ分けして並べる（全件表示用） */
+function groupedSlipsHTML(list, rowFn){
+  const groups = [];
+  for(const s of list){ const g = groups[groups.length-1]; if(g && g.date===s.date) g.items.push(s); else groups.push({ date:s.date, items:[s] }); }
+  return groups.map(g=>{
+    const wd = "日月火水木金土"[new Date(g.date + "T00:00:00").getDay()];
+    const total = g.items.reduce((a,s)=> a + slipTotal(s), 0);
+    return `<div class="datehead">${esc(g.date)}（${wd}） ・ ${g.items.length}件 ・ ${yen(total)}</div><div class="list">${g.items.map(s=>rowFn(s)).join("")}</div>`;
+  }).join("");
+}
 function slipRow(s, showDate){
   const paid = isPaidActive(s);
   return `
@@ -731,7 +743,7 @@ const VIEWS = {
   return `
   <button class="btn" id="back-from-all" style="margin-bottom:12px">← 戻る</button>
   <div class="card"><h2>伝票一覧（全件）</h2>
-    ${list.length ? `<div class="list">${list.map(s=>slipRow(s,true)).join("")}</div>` : `<div class="empty">No items</div>`}
+    ${list.length ? groupedSlipsHTML(list, s=>slipRow(s,false)) : `<div class="empty">No items</div>`}
   </div>`;
 },
 /* ---- スタッフ ---- */
