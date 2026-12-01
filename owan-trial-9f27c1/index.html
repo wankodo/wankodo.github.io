@@ -334,6 +334,7 @@ state.payments = state.slips.filter(s=>s.paidAt).map(s=>({
 const TABS = ["伝票一覧","日替わり","経費","金庫確認","その日の売上","人件費","会計履歴","売上一覧","スタッフ","伝票一覧（全件）","設定"];
 let currentTab = "伝票一覧";
 let formMode = null; // {view:'slips'|'dailies'|'expenses'|'vault'|'labor'|'staff'|'checkout'|'split', id:null|number}
+let formOrigin = null, formOriginScrollY = 0, pendingScrollY = null; /* フォームを開いた元の画面とスクロール位置 */
 const splitTargets = new Set(); // 伝票一覧で「会計対象」にチェックした伝票ID（割り勘の初期選択）
 
 /* ログイン（試作：本番はメール＋パスワードをハッシュ照合。入力はブラウザのパスワード保存＋顔・指紋認証に任せる構造）
@@ -551,10 +552,12 @@ function render(){
     barEl.innerHTML = VIEW_BARS[currentTab] ? VIEW_BARS[currentTab]() : "";
     bindView();
   }
-  window.scrollTo(0, keepY);
+  if(pendingScrollY !== null){ window.scrollTo(0, pendingScrollY); pendingScrollY = null; }
+  else window.scrollTo(0, keepY);
+  if(!formMode) formOrigin = null;
 }
-function goForm(view, id){ formMode = { view, id: id ?? null }; render(); }
-function backTo(tab){ currentTab = tab; formMode = null; render(); }
+function goForm(view, id){ formOrigin = currentTab; formOriginScrollY = window.scrollY; formMode = { view, id: id ?? null }; render(); }
+function backTo(tab){ currentTab = tab; formMode = null; if(formOrigin === tab) pendingScrollY = formOriginScrollY; formOrigin = null; render(); }
 
 /* ================= 一覧の部品 ================= */
 /* 日付ごとにグループ分けして並べる（全件表示用） */
@@ -1090,8 +1093,7 @@ function bindForm(){
   formBtnHandlers = {};
   const view = formMode.view, q = s => mainEl.querySelector(s);
   const backTab = view==="checkout" ? currentTab
-    : view==="split" ? "会計履歴"
-    : { slips:"伝票一覧", dailies:"日替わり", expenses:"経費", vault:"金庫確認", labor:"人件費", staff:"スタッフ" }[view];
+    : (formOrigin || { slips:"伝票一覧", dailies:"日替わり", expenses:"経費", vault:"金庫確認", labor:"人件費", staff:"スタッフ", split:"会計履歴" }[view]);
   formBtnHandlers["f-cancel"] = ()=> backTo(backTab);
   const err = msg => { q("#f-error").textContent = msg; };
 
@@ -1130,10 +1132,10 @@ function bindForm(){
       draft.details = draft.details.map(dt=>({ date: dt.date || draft.date, cat: dt.cat.trim(), price: Number(dt.price), qty: Number(dt.qty) }));
       if(draft.id){ const i = state.slips.findIndex(x=>x.id===draft.id); state.slips[i] = {...state.slips[i], ...draft}; }
       else { draft.id = nid(); state.slips.push(draft); }
-      backTo("伝票一覧");
+      backTo(formOrigin || "伝票一覧");
     };
     const delBtn = q("#f-delete");
-    if(delBtn) formBtnHandlers["f-delete"] = ()=>{ state.slips = state.slips.filter(x=>x.id!==draft.id); backTo("伝票一覧"); };
+    if(delBtn) formBtnHandlers["f-delete"] = ()=>{ state.slips = state.slips.filter(x=>x.id!==draft.id); backTo(formOrigin || "伝票一覧"); };
   }
 
   if(view==="dailies"){
