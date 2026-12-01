@@ -53,6 +53,9 @@
   .mvbtns{ display:inline-flex; gap:6px; flex:0 0 auto; }
   .mvbtns .btn{ min-height:44px; padding:6px 12px; white-space:nowrap; }
   .taborder-row .name{ min-width:0; }
+  .taborder-row.moved{ border-width:2px; }
+  html[data-mode="owan"] .taborder-row.moved{ border-color:var(--accent); box-shadow:0 0 10px rgba(201,162,75,.55); }
+  html[data-mode="staff"] .taborder-row.moved{ border-color:#d6e9ff; box-shadow:0 0 14px rgba(150,195,255,.95), inset 0 0 8px rgba(150,195,255,.35); }
   html{ font-size:18px; }
   body{ font-family:var(--bodyfont); background:var(--bodybg); color:var(--text); }
   header{ position:sticky; top:0; z-index:30; background:var(--headbg); border-bottom:2px solid var(--accent); color:#f0e7da; padding:10px 14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
@@ -723,7 +726,7 @@ const VIEWS = {
     <p class="note" style="margin-top:10px">歩合率は人件費の「歩合」計算に使われます。</p>
   </div>
   <div class="card"><h2>タブの並び順</h2>
-    ${tabOrder().map((t,i)=>`<div class="item taborder-row" ${justMovedTab===t ? 'style="border-color:var(--accent); border-width:2px"' : ""}><div class="head"><span class="name">${esc(t)}</span><span class="mvbtns"><button class="btn" data-move-tab="${esc(t)}" data-dir="-1" ${i===0 ? "disabled" : ""}>↑ 上へ</button><button class="btn" data-move-tab="${esc(t)}" data-dir="1" ${i===tabOrder().length-1 ? "disabled" : ""}>↓ 下へ</button></span></div></div>`).join("")}
+    ${tabOrder().map((t,i)=>`<div class="item taborder-row${justMovedTab===t ? " moved" : ""}"><div class="head"><span class="name">${esc(t)}</span><span class="mvbtns"><button class="btn" data-move-tab="${esc(t)}" data-dir="-1" ${i===0 ? "disabled" : ""}>↑ 上へ</button><button class="btn" data-move-tab="${esc(t)}" data-dir="1" ${i===tabOrder().length-1 ? "disabled" : ""}>↓ 下へ</button></span></div></div>`).join("")}
     <div style="margin-top:10px"><button class="btn" id="reset-tab-order">元の順番に戻す</button></div>
     <p class="note" style="margin-top:8px">並び順はこの端末だけに保存されます。</p>
   </div>`;
