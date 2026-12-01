@@ -343,6 +343,7 @@ const tabsEl = $("#tabs"), mainEl = $("#main"), barEl = $("#fixedbar"), dateEl =
 dateEl.value = state.date;
 dateEl.addEventListener("change", ()=>{ state.date = dateEl.value; formMode = null; render(); });
 let justMovedTab = null;
+let formBtnHandlers = {}; /* フォーム主要ボタンの受け口（委譲で呼ぶ） */
 /* タブの並び順（端末ごとに保存する） */
 function tabOrder(){
   try{
@@ -372,6 +373,13 @@ function bindTabs(){
   tabsEl.querySelectorAll("button").forEach(b=> b.addEventListener("click", ()=>{ currentTab = b.dataset.tab; formMode = null; render(); }));
 }
 applyTabOrder();
+/* フォームの主要ボタンは委譲でも受ける（描き直し直後の直接バインドが効かない環境への保険。
+   直接バインドが動いて画面遷移した後はボタンが切り離されるので二重実行にはならない） */
+mainEl.addEventListener("click", e=>{
+  if(!formMode) return;
+  const b = e.target.closest ? e.target.closest("#f-save, #f-cancel, #f-delete, #f-checkout-confirm, #f-split-confirm") : null;
+  if(b && b.isConnected && formBtnHandlers[b.id]) formBtnHandlers[b.id]();
+});
 /* タブ並び替えはイベント委譲で受ける（描き直しのたびに付け直す方式だと環境で外れることがあるため） */
 mainEl.addEventListener("click", e=>{
   const b = e.target.closest ? e.target.closest("[data-move-tab]") : null;
@@ -1067,11 +1075,12 @@ const FORM_BARS = {
 
 /* フォームのイベント */
 function bindForm(){
+  formBtnHandlers = {};
   const view = formMode.view, q = s => mainEl.querySelector(s);
   const backTab = view==="checkout" ? currentTab
     : view==="split" ? "会計履歴"
     : { slips:"伝票一覧", dailies:"日替わり", expenses:"経費", vault:"金庫確認", labor:"人件費", staff:"スタッフ" }[view];
-  q("#f-cancel").addEventListener("click", ()=> backTo(backTab));
+  formBtnHandlers["f-cancel"] = ()=> backTo(backTab);
   const err = msg => { q("#f-error").textContent = msg; };
 
   if(view==="slips"){
@@ -1101,7 +1110,7 @@ function bindForm(){
       if(del) del.addEventListener("click", ()=>{ syncHead(); syncDetails(); draft.details.splice(i,1); render(); });
     });
     q("#f-add-detail").addEventListener("click", ()=>{ syncHead(); syncDetails(); draft.details.push({date: draft.date || state.date, cat:"", price:"", qty:1}); render(); });
-    q("#f-save").addEventListener("click", ()=>{
+    formBtnHandlers["f-save"] = ()=>{
       syncHead(); syncDetails();
       if(!draft.name.trim()) return err("名前を入力してください");
       if(!draft.setName) return err("セット選択を選んでください");
@@ -1110,13 +1119,13 @@ function bindForm(){
       if(draft.id){ const i = state.slips.findIndex(x=>x.id===draft.id); state.slips[i] = {...state.slips[i], ...draft}; }
       else { draft.id = nid(); state.slips.push(draft); }
       backTo("伝票一覧");
-    });
+    };
     const delBtn = q("#f-delete");
-    if(delBtn) delBtn.addEventListener("click", ()=>{ state.slips = state.slips.filter(x=>x.id!==draft.id); backTo("伝票一覧"); });
+    if(delBtn) formBtnHandlers["f-delete"] = ()=>{ state.slips = state.slips.filter(x=>x.id!==draft.id); backTo("伝票一覧"); };
   }
 
   if(view==="dailies"){
-    q("#f-save").addEventListener("click", ()=>{
+    formBtnHandlers["f-save"] = ()=>{
       draft.date = q("#f-date").value; draft.price = q("#f-price").value; draft.item = q("#f-item").value;
       if(!draft.date) return err("営業日を入力してください");
       if(draft.price==="") return err("値段を入力してください");
@@ -1124,13 +1133,13 @@ function bindForm(){
       if(draft.id){ const i = state.dailies.findIndex(x=>x.id===draft.id); state.dailies[i] = {...draft}; }
       else { draft.id = nid(); state.dailies.push(draft); }
       backTo("日替わり");
-    });
+    };
     const delBtn = q("#f-delete");
-    if(delBtn) delBtn.addEventListener("click", ()=>{ state.dailies = state.dailies.filter(x=>x.id!==draft.id); backTo("日替わり"); });
+    if(delBtn) formBtnHandlers["f-delete"] = ()=>{ state.dailies = state.dailies.filter(x=>x.id!==draft.id); backTo("日替わり"); };
   }
 
   if(view==="expenses"){
-    q("#f-save").addEventListener("click", ()=>{
+    formBtnHandlers["f-save"] = ()=>{
       draft.date = q("#f-date").value; draft.shop = q("#f-shop").value; draft.cat = q("#f-cat").value;
       draft.amount = q("#f-amount").value; draft.memo = q("#f-memo").value;
       if(!draft.cat.trim()) return err("費目を入力してください");
@@ -1139,9 +1148,9 @@ function bindForm(){
       if(draft.id){ const i = state.expenses.findIndex(x=>x.id===draft.id); state.expenses[i] = {...draft}; }
       else { draft.id = nid(); state.expenses.push(draft); }
       backTo("経費");
-    });
+    };
     const delBtn = q("#f-delete");
-    if(delBtn) delBtn.addEventListener("click", ()=>{ state.expenses = state.expenses.filter(x=>x.id!==draft.id); backTo("経費"); });
+    if(delBtn) formBtnHandlers["f-delete"] = ()=>{ state.expenses = state.expenses.filter(x=>x.id!==draft.id); backTo("経費"); };
   }
 
   if(view==="vault"){
@@ -1169,7 +1178,7 @@ function bindForm(){
       draft.counts[v] = (Number(draft.counts[v])||0)+1; inp.value = draft.counts[v]; upd();
     }));
     q("#f-riron").addEventListener("input", e=>{ draft.riron = e.target.value; upd(); });
-    q("#f-save").addEventListener("click", ()=>{
+    formBtnHandlers["f-save"] = ()=>{
       draft.date = q("#f-date").value;
       draft.datetime = q("#f-datetime").value.replace("T"," ");
       draft.riron = q("#f-riron").value === "" ? 0 : Number(q("#f-riron").value);
@@ -1177,9 +1186,9 @@ function bindForm(){
       if(draft.id){ const i = state.vault.findIndex(x=>x.id===draft.id); state.vault[i] = {...draft}; }
       else { draft.id = nid(); state.vault.push(draft); }
       backTo("金庫確認");
-    });
+    };
     const delBtn = q("#f-delete");
-    if(delBtn) delBtn.addEventListener("click", ()=>{ state.vault = state.vault.filter(x=>x.id!==draft.id); backTo("金庫確認"); });
+    if(delBtn) formBtnHandlers["f-delete"] = ()=>{ state.vault = state.vault.filter(x=>x.id!==draft.id); backTo("金庫確認"); };
   }
 
   if(view==="labor"){
@@ -1191,7 +1200,7 @@ function bindForm(){
     };
     mainEl.querySelector(".card").addEventListener("input", updPreview);
     updPreview();
-    q("#f-save").addEventListener("click", ()=>{
+    formBtnHandlers["f-save"] = ()=>{
       updPreview();
       if(!draft.date) return err("営業日を入力してください");
       if(!draft.staffName) return err("スタッフを選んでください");
@@ -1202,14 +1211,14 @@ function bindForm(){
       if(draft.id){ const i = state.labor.findIndex(x=>x.id===draft.id); state.labor[i] = {...draft}; }
       else { draft.id = nid(); state.labor.push(draft); }
       backTo("人件費");
-    });
+    };
     const delBtn = q("#f-delete");
-    if(delBtn) delBtn.addEventListener("click", ()=>{ state.labor = state.labor.filter(x=>x.id!==draft.id); backTo("人件費"); });
+    if(delBtn) formBtnHandlers["f-delete"] = ()=>{ state.labor = state.labor.filter(x=>x.id!==draft.id); backTo("人件費"); };
   }
 
   if(view==="staff"){
     bindSeg(mainEl, "active", v => { draft.active = v; });
-    q("#f-save").addEventListener("click", ()=>{
+    formBtnHandlers["f-save"] = ()=>{
       draft.name = q("#f-name").value; draft.rate = q("#f-rate").value;
       draft.email = q("#f-email").value.trim();
       draft.noLeave = q("#f-noleave").checked;
@@ -1221,15 +1230,15 @@ function bindForm(){
       if(draft.id){ const i = state.staff.findIndex(x=>x.id===draft.id); state.staff[i] = {...draft}; }
       else { draft.id = nid(); state.staff.push(draft); }
       backTo("スタッフ");
-    });
+    };
     const delBtn = q("#f-delete");
-    if(delBtn) delBtn.addEventListener("click", ()=>{ state.staff = state.staff.filter(x=>x.id!==draft.id); backTo("スタッフ"); });
+    if(delBtn) formBtnHandlers["f-delete"] = ()=>{ state.staff = state.staff.filter(x=>x.id!==draft.id); backTo("スタッフ"); };
   }
 
   if(view==="checkout"){
     bindSeg(mainEl, "method", v => { draft.method = v; });
     const btn = q("#f-checkout-confirm");
-    if(btn) btn.addEventListener("click", ()=>{
+    if(btn) formBtnHandlers["f-checkout-confirm"] = ()=>{
       const s = state.slips.find(x=>x.id===draft.slipId);
       if(!s) return;
       if(!draft.method) return err("支払い方法を選んでください");
@@ -1238,7 +1247,7 @@ function bindForm(){
                              cancelledAt:null, amount:slipTotal(s), slipIds:[s.id] });
       splitTargets.delete(s.id);
       backTo(currentTab);
-    });
+    };
   }
 
   if(view==="split"){
@@ -1293,7 +1302,7 @@ function bindForm(){
     mainEl.querySelectorAll("[data-split-slip]").forEach(c => c.addEventListener("change", rebuild));
     q("#sp-people").addEventListener("input", rebuild);
     rebuild();
-    q("#f-split-confirm").addEventListener("click", ()=>{
+    formBtnHandlers["f-split-confirm"] = ()=>{
       const ids = selectedIds();
       if(!ids.length) return err("伝票を選択してください");
       const paidAt = q("#sp-datetime").value.replace("T"," ");
@@ -1318,7 +1327,7 @@ function bindForm(){
                               people:parts.length, groupId, parts:parts.map(p=>({...p})) });
       }
       backTo("会計履歴");
-    });
+    };
   }
 }
 
