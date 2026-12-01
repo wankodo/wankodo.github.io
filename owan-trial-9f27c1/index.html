@@ -324,7 +324,7 @@ state.payments = state.slips.filter(s=>s.paidAt).map(s=>({
   cancelledAt: s.cancelledAt, amount: slipTotal(s), slipIds: [s.id]
 }));
 /* ================= 画面遷移 ================= */
-const TABS = ["伝票一覧","日替わり","経費","金庫確認","その日の売上","人件費","会計履歴","売上一覧","スタッフ","設定","伝票一覧（全件）"];
+const TABS = ["伝票一覧","日替わり","経費","金庫確認","その日の売上","人件費","会計履歴","売上一覧","スタッフ","伝票一覧（全件）","設定"];
 let currentTab = "伝票一覧";
 let formMode = null; // {view:'slips'|'dailies'|'expenses'|'vault'|'labor'|'staff'|'checkout'|'split', id:null|number}
 const splitTargets = new Set(); // 伝票一覧で「会計対象」にチェックした伝票ID（割り勘の初期選択）
