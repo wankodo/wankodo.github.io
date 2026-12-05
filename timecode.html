@@ -414,8 +414,10 @@ function timelinePosOf(mk, seq){
   while(node && node !== seq){
     if(node.tag === "transition" && node.attrs && node.attrs.offset !== undefined){
       // トランジション上のマーカーは、start がトランジション内部の特殊な時刻系で
-      // 書かれていて位置を復元できない（実測：全件同一値）。トランジションの開始位置とする。
-      pos = parseFcpxTime(node.attrs.offset) || {n: 0, d: 1};
+      // 書かれていて位置を復元できない（実測：全件同一値）。トランジションの中央を位置とする。
+      const tOff = parseFcpxTime(node.attrs.offset) || {n: 0, d: 1};
+      const tDur = parseFcpxTime(node.attrs.duration);
+      pos = tDur ? fracAdd(tOff, {n: tDur.n, d: tDur.d * 2}) : tOff;
       node = node.parent;
       continue;
     }
