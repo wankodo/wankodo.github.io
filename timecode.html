@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タイムコード変換・ズレ計算｜FCPのタイムコードをYouTubeの実時間に換算</title>
+<meta name="description" content="Final Cut Proなどのタイムコードを、YouTubeの実時間（チャプター用タイムスタンプ）に正確に換算します。23.976fps・29.97fps・59.94fpsのドロップフレーム／ノンドロップフレームのズレを、フレーム数ベースで誤差なく計算します。">
+<meta property="og:title" content="タイムコード変換・ズレ計算｜よろず道具箱">
+<meta property="og:description" content="FCPのタイムコードをYouTubeの実時間に正確に換算。ドロップフレーム／ノンドロップフレームのズレをフレーム数で計算します。">
+<meta property="og:url" content="https://wankodo.github.io/timecode.html">
+<link rel="canonical" href="https://wankodo.github.io/timecode.html">
+<style>
+  :root{--navy:#16324a;--amber:#e8a020;--amber-d:#b97a0e;--ink:#222;--mut:#666;--line:#e5ddc9;--bg:#faf7ef;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  .sitebar{background:var(--navy);color:#fff}
+  .sb-in{max-width:880px;margin:0 auto;padding:8px 16px;display:flex;gap:16px;align-items:center;font-size:13px}
+  .sb-in a{color:#fff;text-decoration:none}
+  .sb-name{font-weight:700}
+  .wrap{max-width:880px;margin:0 auto;padding:16px}
+  header .wrap{padding-top:24px}
+  h1{font-size:24px;margin:0 0 8px;color:var(--navy)}
+  h1 .accent{color:var(--amber-d)}
+  header p{color:var(--mut);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+  .card h2{font-size:18px;margin:0 0 10px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+  label{font-weight:700;font-size:14px}
+  select{font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .radios{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+  .radios label{font-weight:400}
+  textarea{width:100%;min-height:110px;font-size:15px;font-family:ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+  .row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end}
+  button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer;margin-top:10px}
+  button.sub{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+  .tblwrap{overflow-x:auto;margin-top:12px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+  th{background:#f4efe2}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .note{font-size:13px;color:var(--mut)}
+  .warn{background:#fdf3e0;border:1px solid var(--amber);border-radius:8px;padding:10px 14px;font-size:14px}
+  ul.tight{margin:6px 0;padding-left:20px}
+  footer{max-width:880px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color:var(--mut)}
+  footer a{color:var(--navy)}
+  .err{color:#b3261e;font-size:13px}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="sb-in"><a class="sb-name" href="https://wankodo.github.io/">よろず道具箱</a><a href="https://wankodo.github.io/">トップへ戻る</a></div></div>
+
+<header>
+  <div class="wrap">
+    <h1>タイムコード変換・<span class="accent">ズレ計算</span></h1>
+    <p>Final Cut Proなどの編集ソフトのタイムコードを、YouTubeの実時間に換算します。23.976fpsなど「0.1%ずれる」フレームレートでも、フレーム数と分数（24000/1001 など）で計算するので、換算誤差はありません。</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>共通設定</h2>
+    <div class="row">
+      <div>
+        <label for="rate">フレームレート</label><br>
+        <select id="rate">
+          <option value="23.976" selected>23.976 fps（24000/1001）</option>
+          <option value="29.97">29.97 fps（30000/1001）</option>
+          <option value="59.94">59.94 fps（60000/1001）</option>
+          <option value="24">24 fps（ちょうど）</option>
+          <option value="25">25 fps（ちょうど）</option>
+          <option value="30">30 fps（ちょうど）</option>
+        </select>
+      </div>
+      <div>
+        <label>タイムコード形式</label>
+        <div class="radios">
+          <label><input type="radio" name="tcfmt" value="ndf" checked> ノンドロップフレーム（: 区切り）</label>
+          <label><input type="radio" name="tcfmt" value="df" id="dfRadio"> ドロップフレーム（; 区切り）</label>
+        </div>
+        <p class="note" id="dfNote">ドロップフレームは 29.97fps と 59.94fps の時だけ選べます（23.976fps にはドロップフレームの規格がありません）。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>タイムコード → 実時間（YouTube用）</h2>
+    <p class="note">FCPのタイムコードを1行に1つずつ貼ってください。後ろにタイトルを書いておくと、YouTubeのチャプター用テキストにもそのまま付きます。区切りが「;」の行はドロップフレームとして読みます。</p>
+    <textarea id="tcIn" placeholder="例：&#10;00:00:00:00 オープニング&#10;00:12:34:12 本編&#10;01:05:20:08 エンディング"></textarea>
+    <button id="convA">変換する</button>
+    <div class="tblwrap"><table id="resA" style="display:none">
+      <tr><th>入力タイムコード</th><th class="num">フレーム数</th><th>実時間</th><th>YouTube用</th><th class="num">ズレ</th></tr>
+    </table></div>
+    <p class="err" id="errA"></p>
+    <div id="chapBox" style="display:none">
+      <p class="note">YouTubeのチャプター用（そのまま概要欄に貼れます）</p>
+      <textarea id="chapOut" readonly style="min-height:90px"></textarea>
+      <button class="sub" id="copyChap">チャプターをコピー</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>実時間 → タイムコード</h2>
+    <p class="note">実時間（YouTubeの表示など）を1行に1つずつ入れてください。「1:23:45」「12:34」「5025.5」（秒だけ）などの書き方が使えます。</p>
+    <textarea id="rtIn" placeholder="例：&#10;0:10:00&#10;1:00:03.6"></textarea>
+    <button id="convB">変換する</button>
+    <div class="tblwrap"><table id="resB" style="display:none">
+      <tr><th>入力（実時間）</th><th class="num">フレーム数</th><th>タイムコード</th><th class="num">ズレ</th></tr>
+    </table></div>
+    <p class="err" id="errB"></p>
+  </div>
+
+  <div class="card">
+    <h2>なぜズレるのか</h2>
+    <ul class="tight">
+      <li>23.976fps・29.97fps・59.94fpsは、正確には 24000/1001・30000/1001・60000/1001 fpsで、名前の数字より0.1%だけゆっくり進みます。</li>
+      <li>ノンドロップフレームのタイムコードは「24fps（30fps）ちょうど」として数えるため、実時間との間に0.1%のズレがたまります。YouTubeの時間表示は実時間なので、長い動画ほど差が開きます。</li>
+      <li>ドロップフレームは、フレーム番号を定期的に飛ばすことで、このズレをほぼ無くす方式です（29.97fpsと59.94fpsだけにあります）。</li>
+      <li>このツールの「ズレ」は、タイムコードが指す時刻と実時間の差です。プラスなら「実時間の方が大きい（YouTubeでは遅い時刻になる）」ことを表します。</li>
+    </ul>
+    <p><b>ズレの早見表</b>（ノンドロップフレームの場合。23.976fps・29.97fps共通）</p>
+    <div class="tblwrap"><table>
+      <tr><th>タイムコード上の位置</th><th class="num">実時間とのズレ</th></tr>
+      <tr><td>10分</td><td class="num">+0.6秒</td></tr>
+      <tr><td>30分</td><td class="num">+1.8秒</td></tr>
+      <tr><td>1時間</td><td class="num">+3.6秒</td></tr>
+      <tr><td>2時間</td><td class="num">+7.2秒</td></tr>
+      <tr><td>3時間</td><td class="num">+10.8秒</td></tr>
+      <tr><td>4時間</td><td class="num">+14.4秒</td></tr>
+    </table></div>
+    <div class="warn"><b>注意点</b>
+      <ul class="tight">
+        <li>YouTubeのチャプターは秒単位なので、YouTube用は実時間を四捨五入した秒で出しています。フレーム単位の正確な位置は「実時間」のミリ秒表示を見てください。</li>
+        <li>書き出した動画ファイル自体が正しいフレームレートで記録されていれば、映像と音声がズレることはありません。ズレるのは「タイムコードの読み」と「実時間の表示」の間だけです。</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。</p>
+  <p>© 2026 andy（わんこ堂）<br>制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
+  <p><a href="https://wankodo.github.io/">よろず道具箱トップへ</a></p>
+</footer>
+
+<script>
+// ==CORE==
+const RATES = {
+  "23.976": {nominal:24, mult:1001, den:24000, canDF:false, drop:0},
+  "29.97":  {nominal:30, mult:1001, den:30000, canDF:true,  drop:2},
+  "59.94":  {nominal:60, mult:1001, den:60000, canDF:true,  drop:4},
+  "24":     {nominal:24, mult:1, den:24, canDF:false, drop:0},
+  "25":     {nominal:25, mult:1, den:25, canDF:false, drop:0},
+  "30":     {nominal:30, mult:1, den:30, canDF:false, drop:0}
+};
+function tcToFrames(h, m, s, f, rate, isDF){
+  const n = rate.nominal;
+  let frames = ((h*60 + m)*60 + s)*n + f;
+  if(isDF){
+    const tm = h*60 + m;
+    frames -= rate.drop * (tm - Math.floor(tm/10));
+  }
+  return frames;
+}
+function labelFramesOf(h, m, s, f, rate){
+  return ((h*60 + m)*60 + s)*rate.nominal + f;
+}
+function realMs(frames, rate){
+  return frames * rate.mult * 1000 / rate.den;
+}
+function ytSeconds(frames, rate){
+  return Math.floor((2*frames*rate.mult + rate.den) / (2*rate.den));
+}
+function driftMs(frames, labelFrames, rate){
+  return realMs(frames, rate) - labelFrames * 1000 / rate.nominal;
+}
+function framesToTc(frames, rate, isDF){
+  const n = rate.nominal;
+  let lf = frames;
+  if(isDF){
+    const drop = rate.drop;
+    const block = n*600 - drop*9;
+    const d = Math.floor(frames / block);
+    const rem = frames % block;
+    let add = d * drop * 9;
+    const firstMin = n*60;
+    if(rem >= firstMin){
+      add += drop * (1 + Math.floor((rem - firstMin) / (n*60 - drop)));
+    }
+    lf = frames + add;
+  }
+  const f = lf % n;
+  const totalSec = Math.floor(lf / n);
+  const s = totalSec % 60;
+  const m = Math.floor(totalSec / 60) % 60;
+  const h = Math.floor(totalSec / 3600);
+  const sep = isDF ? ";" : ":";
+  return pad2(h) + ":" + pad2(m) + ":" + pad2(s) + sep + pad2(f);
+}
+function realMsToFrames(ms, rate){
+  return Math.round(ms * rate.den / (rate.mult * 1000));
+}
+function pad2(x){ return String(x).padStart(2, "0"); }
+function fmtRealMs(ms){
+  const total = Math.floor(ms);
+  const msec = total % 1000;
+  const totalSec = Math.floor(total / 1000);
+  const s = totalSec % 60;
+  const m = Math.floor(totalSec / 60) % 60;
+  const h = Math.floor(totalSec / 3600);
+  return h + ":" + pad2(m) + ":" + pad2(s) + "." + String(msec).padStart(3, "0");
+}
+function fmtYt(sec){
+  const s = sec % 60;
+  const m = Math.floor(sec / 60) % 60;
+  const h = Math.floor(sec / 3600);
+  if(h > 0) return h + ":" + pad2(m) + ":" + pad2(s);
+  return m + ":" + pad2(s);
+}
+function fmtDrift(ms){
+  const sign = ms >= 0 ? "+" : "−";
+  return sign + Math.abs(ms / 1000).toFixed(3) + "秒";
+}
+// ==/CORE==
+
+const rateSel = document.getElementById("rate");
+const dfRadio = document.getElementById("dfRadio");
+function currentRate(){ return RATES[rateSel.value]; }
+function currentIsDF(){
+  const fmt = document.querySelector('input[name="tcfmt"]:checked').value;
+  return fmt === "df" && currentRate().canDF;
+}
+function syncDfAvailability(){
+  const can = currentRate().canDF;
+  dfRadio.disabled = !can;
+  if(!can){
+    document.querySelector('input[name="tcfmt"][value="ndf"]').checked = true;
+  }
+  document.getElementById("dfNote").style.opacity = can ? "0.55" : "1";
+}
+rateSel.addEventListener("change", syncDfAvailability);
+syncDfAvailability();
+
+function parseTcLine(line){
+  const m = line.match(/^\s*(?:(\d{1,3}):)?(\d{1,2}):(\d{2})([:;])(\d{1,3})(.*)$/);
+  if(!m) return null;
+  const h = m[1] ? parseInt(m[1], 10) : 0;
+  const min = parseInt(m[2], 10);
+  const s = parseInt(m[3], 10);
+  const sep = m[4];
+  const f = parseInt(m[5], 10);
+  const text = (m[6] || "").trim();
+  return {h, m: min, s, f, sep, text};
+}
+
+document.getElementById("convA").addEventListener("click", function(){
+  const rate = currentRate();
+  const defDF = currentIsDF();
+  const lines = document.getElementById("tcIn").value.split(/\r?\n/);
+  const table = document.getElementById("resA");
+  const err = document.getElementById("errA");
+  const chap = [];
+  let html = "<tr><th>入力タイムコード</th><th class=\"num\">フレーム数</th><th>実時間</th><th>YouTube用</th><th class=\"num\">ズレ</th></tr>";
+  let errors = [];
+  let count = 0;
+  lines.forEach(function(line, idx){
+    if(!line.trim()) return;
+    const p = parseTcLine(line);
+    if(!p){ errors.push((idx+1) + "行目"); return; }
+    const isDF = p.sep === ";" ? true : defDF;
+    const frames = tcToFrames(p.h, p.m, p.s, p.f, rate, isDF);
+    const lf = labelFramesOf(p.h, p.m, p.s, p.f, rate);
+    const yt = ytSeconds(frames, rate);
+    html += "<tr><td>" + escapeHtml(line.trim()) + "</td><td class=\"num\">" + frames.toLocaleString() + "</td><td>" + fmtRealMs(realMs(frames, rate)) + "</td><td>" + fmtYt(yt) + "</td><td class=\"num\">" + fmtDrift(driftMs(frames, lf, rate)) + "</td></tr>";
+    chap.push(fmtYt(yt) + (p.text ? " " + p.text : ""));
+    count++;
+  });
+  err.textContent = errors.length ? ("読み取れなかった行があります：" + errors.join("、")) : "";
+  if(count){
+    table.innerHTML = html;
+    table.style.display = "";
+    document.getElementById("chapOut").value = chap.join("\n");
+    document.getElementById("chapBox").style.display = "";
+  } else {
+    table.style.display = "none";
+    document.getElementById("chapBox").style.display = "none";
+  }
+});
+
+document.getElementById("copyChap").addEventListener("click", function(){
+  const out = document.getElementById("chapOut");
+  out.select();
+  if(navigator.clipboard){ navigator.clipboard.writeText(out.value); }
+  else { document.execCommand("copy"); }
+});
+
+function parseRtLine(line){
+  const t = line.trim();
+  let m = t.match(/^(\d+):(\d{2}):(\d{2}(?:\.\d+)?)$/);
+  if(m) return Math.round((parseInt(m[1],10)*3600 + parseInt(m[2],10)*60 + parseFloat(m[3])) * 1000);
+  m = t.match(/^(\d+):(\d{2}(?:\.\d+)?)$/);
+  if(m) return Math.round((parseInt(m[1],10)*60 + parseFloat(m[2])) * 1000);
+  m = t.match(/^(\d+(?:\.\d+)?)$/);
+  if(m) return Math.round(parseFloat(m[1]) * 1000);
+  return null;
+}
+
+document.getElementById("convB").addEventListener("click", function(){
+  const rate = currentRate();
+  const isDF = currentIsDF();
+  const lines = document.getElementById("rtIn").value.split(/\r?\n/);
+  const table = document.getElementById("resB");
+  const err = document.getElementById("errB");
+  let html = "<tr><th>入力（実時間）</th><th class=\"num\">フレーム数</th><th>タイムコード</th><th class=\"num\">ズレ</th></tr>";
+  let errors = [];
+  let count = 0;
+  lines.forEach(function(line, idx){
+    if(!line.trim()) return;
+    const ms = parseRtLine(line);
+    if(ms === null){ errors.push((idx+1) + "行目"); return; }
+    const frames = realMsToFrames(ms, rate);
+    const tc = framesToTc(frames, rate, isDF);
+    const p = parseTcLine(tc);
+    const lf = labelFramesOf(p.h, p.m, p.s, p.f, rate);
+    html += "<tr><td>" + escapeHtml(line.trim()) + "</td><td class=\"num\">" + frames.toLocaleString() + "</td><td>" + tc + "</td><td class=\"num\">" + fmtDrift(driftMs(frames, lf, rate)) + "</td></tr>";
+    count++;
+  });
+  err.textContent = errors.length ? ("読み取れなかった行があります：" + errors.join("、")) : "";
+  if(count){
+    table.innerHTML = html;
+    table.style.display = "";
+  } else {
+    table.style.display = "none";
+  }
+});
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; });
+}
+</script>
+</body>
+</html>
