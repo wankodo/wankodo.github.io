@@ -113,8 +113,8 @@
   </div>
 
   <div class="card" id="xmlCard">
-    <h2>FCPXMLからチャプターを取り出す</h2>
-    <p class="note">Final Cut Proでプロジェクトを選んで「ファイル &gt; XMLを書き出す」と出力される .fcpxml ファイルを読み込むと、チャプターマーカーを全部取り出して、YouTube用タイムスタンプに変換します。フレームレートはファイルから自動で読み取って設定し、読み込んだらそのまま変換まで進みます。</p>
+    <h2>FCPXMLからチャプターとマーカーを取り出す</h2>
+    <p class="note">Final Cut Proでプロジェクトを選んで「ファイル &gt; XMLを書き出す」と出力される .fcpxml ファイルを読み込むと、チャプターマーカーを全部取り出して、YouTube用タイムスタンプに変換します。あわせて、通常マーカー・ToDo・キーワードも全件取り出せます。フレームレートはファイルから自動で読み取って設定し、読み込んだらそのまま変換まで進みます。</p>
     <div id="dropZone">ここに .fcpxml ファイル（または .fcpxmld パッケージ）をドラッグ&amp;ドロップ</div>
     <div style="margin-top:10px">
       <label for="fcpxFile">ファイルを選ぶ</label><br>
@@ -130,6 +130,22 @@
       <p class="note">YouTubeのチャプター用（そのまま概要欄に貼れます）</p>
       <textarea id="chapOutC" readonly style="min-height:90px"></textarea>
       <button class="sub" id="copyChapC">チャプターをコピー</button>
+    </div>
+    <div id="allBoxC" style="display:none">
+      <p style="margin:18px 0 4px"><b>マーカー・キーワード全件</b></p>
+      <p class="note">読み出す種別を選べます。チェックを変えると、表とコピー用テキストがその場で絞り込まれます。</p>
+      <div class="radios" id="typeFilters">
+        <label><input type="checkbox" id="fTypeChapter" checked> チャプター</label>
+        <label><input type="checkbox" id="fTypeMarker" checked> 通常マーカー</label>
+        <label><input type="checkbox" id="fTypeTodo" checked> ToDo</label>
+        <label><input type="checkbox" id="fTypeKeyword" checked> キーワード</label>
+      </div>
+      <div class="tblwrap"><table id="resAllC" style="display:none">
+        <tr><th>種別</th><th>名前</th><th>メモ</th><th>実時間</th><th>FCPタイムコード</th></tr>
+      </table></div>
+      <p class="note">コピー用テキスト（タブ区切り：時刻・種別・名前）</p>
+      <textarea id="allOutC" readonly style="min-height:90px"></textarea>
+      <button class="sub" id="copyAllC">全件リストをコピー</button>
     </div>
   </div>
 
@@ -390,33 +406,76 @@ function findAllByTag(node, tag, out){
   for(let i = 0; i < node.children.length; i++) findAllByTag(node.children[i], tag, out);
   return out;
 }
-function extractChaptersInSeq(seq){
-  const markers = findAllByTag(seq, "chapter-marker");
-  const list = [];
-  markers.forEach(function(mk){
-    let pos = parseFcpxTime(mk.attrs.start) || {n: 0, d: 1};
-    let node = mk.parent;
-    while(node && node !== seq){
-      if(node.tag !== "spine" && node.attrs && node.attrs.offset !== undefined){
-        const off = parseFcpxTime(node.attrs.offset) || {n: 0, d: 1};
-        const st = parseFcpxTime(node.attrs.start) || {n: 0, d: 1};
-        pos = fracAdd(off, fracSub(pos, st));
-      }
-      node = node.parent;
+function timelinePosOf(mk, seq){
+  let pos = parseFcpxTime(mk.attrs.start) || {n: 0, d: 1};
+  let node = mk.parent;
+  while(node && node !== seq){
+    if(node.tag !== "spine" && node.attrs && node.attrs.offset !== undefined){
+      const off = parseFcpxTime(node.attrs.offset) || {n: 0, d: 1};
+      const st = parseFcpxTime(node.attrs.start) || {n: 0, d: 1};
+      pos = fracAdd(off, fracSub(pos, st));
     }
-    list.push({name: mk.attrs.value || "", pos: pos});
+    node = node.parent;
+  }
+  return pos;
+}
+function collectMarkerItems(seq){
+  const items = [];
+  const groups = [["chapter-marker", "chapter"], ["marker", "marker"], ["keyword", "keyword"]];
+  groups.forEach(function(g){
+    findAllByTag(seq, g[0]).forEach(function(mk){
+      let type = g[1];
+      let completed = null;
+      if(type === "marker" && mk.attrs.completed !== undefined){
+        type = "todo";
+        completed = (mk.attrs.completed === "1" || mk.attrs.completed === "true");
+      }
+      items.push({
+        type: type,
+        completed: completed,
+        name: mk.attrs.value || "",
+        note: mk.attrs.note || "",
+        pos: timelinePosOf(mk, seq)
+      });
+    });
   });
-  return list;
+  items.sort(function(a, b){ return fracCmp(a.pos, b.pos); });
+  return items;
+}
+function extractChaptersInSeq(seq){
+  return collectMarkerItems(seq).filter(function(it){ return it.type === "chapter"; })
+    .map(function(it){ return {name: it.name, pos: it.pos}; });
+}
+function markerTypeLabel(item){
+  if(item.type === "chapter") return "チャプター";
+  if(item.type === "todo") return item.completed ? "ToDo（完了）" : "ToDo（未完了）";
+  if(item.type === "keyword") return "キーワード";
+  return "マーカー";
+}
+function markerFilterKey(item){
+  if(item.type === "todo") return "todo";
+  return item.type;
+}
+function filterMarkerItems(items, enabled){
+  return items.filter(function(it){
+    const key = markerFilterKey(it);
+    return enabled[key] !== false;
+  });
+}
+function markerTsvLine(item){
+  return fmtYt(secRoundFromFrac(item.pos)) + "\t" + markerTypeLabel(item) + "\t" + item.name;
 }
 function extractFcpxmlModel(root){
   const sequences = findAllByTag(root, "sequence");
   let chosen = null;
-  let chapters = [];
+  let items = [];
   for(let i = 0; i < sequences.length; i++){
-    const ch = extractChaptersInSeq(sequences[i]);
-    if(ch.length){ chosen = sequences[i]; chapters = ch; break; }
+    const its = collectMarkerItems(sequences[i]);
+    if(its.length){ chosen = sequences[i]; items = its; break; }
   }
   if(!chosen && sequences.length) chosen = sequences[0];
+  const chapters = items.filter(function(it){ return it.type === "chapter"; })
+    .map(function(it){ return {name: it.name, pos: it.pos}; });
   let frameDuration = null;
   if(chosen){
     const formats = findAllByTag(root, "format");
@@ -444,8 +503,7 @@ function extractFcpxmlModel(root){
     })(root);
     tcFormat = found;
   }
-  chapters.sort(function(a, b){ return fracCmp(a.pos, b.pos); });
-  return {frameDuration: frameDuration, tcFormat: tcFormat, chapters: chapters};
+  return {frameDuration: frameDuration, tcFormat: tcFormat, chapters: chapters, markers: items};
 }
 function pickFcpxmlFromTree(node){
   if(!node) return null;
@@ -636,17 +694,18 @@ function processFcpxmlText(text, fileName){
   } catch(e) {
     model = null;
   }
-  if(!model || !model.chapters.length){
+  if(!model || !model.markers.length){
     lastXmlModel = null;
     document.getElementById("resC").style.display = "none";
     document.getElementById("chapBoxC").style.display = "none";
+    document.getElementById("allBoxC").style.display = "none";
     note.style.display = "none";
-    err.textContent = "チャプターが見つかりませんでした。FCPで「ファイル > XMLを書き出す」で出力した .fcpxml ファイルか、チャプターマーカーのあるプロジェクトかを確認してください。";
+    err.textContent = "マーカーが見つかりませんでした。FCPで「ファイル > XMLを書き出す」で出力した .fcpxml ファイルか、マーカーやキーワードのあるプロジェクトかを確認してください。";
     return;
   }
   lastXmlModel = model;
   const notes = [];
-  if(fileName) notes.push("読み込みました：" + fileName + "（チャプター" + model.chapters.length + "件）");
+  if(fileName) notes.push("読み込みました：" + fileName + "（全" + model.markers.length + "件）");
   if(model.frameDuration){
     const key = detectRateKey(model.frameDuration);
     if(key){
@@ -673,12 +732,18 @@ function processFcpxmlText(text, fileName){
   }
   err.textContent = "";
   renderXmlChapters();
+  renderXmlAll();
 }
 function renderXmlChapters(){
   if(!lastXmlModel) return;
+  const table = document.getElementById("resC");
+  if(!lastXmlModel.chapters.length){
+    table.style.display = "none";
+    document.getElementById("chapBoxC").style.display = "none";
+    return;
+  }
   const rate = currentRate();
   const isDF = currentIsDF();
-  const table = document.getElementById("resC");
   let html = "<tr><th>チャプター名</th><th>実時間</th><th>YouTube用</th><th>FCPタイムコード</th></tr>";
   const chap = [];
   lastXmlModel.chapters.forEach(function(ch){
@@ -693,6 +758,39 @@ function renderXmlChapters(){
   table.style.display = "";
   document.getElementById("chapOutC").value = chap.join("\n");
   document.getElementById("chapBoxC").style.display = "";
+}
+function currentTypeFilter(){
+  return {
+    chapter: document.getElementById("fTypeChapter").checked,
+    marker: document.getElementById("fTypeMarker").checked,
+    todo: document.getElementById("fTypeTodo").checked,
+    keyword: document.getElementById("fTypeKeyword").checked
+  };
+}
+function renderXmlAll(){
+  if(!lastXmlModel) return;
+  const box = document.getElementById("allBoxC");
+  const table = document.getElementById("resAllC");
+  if(!lastXmlModel.markers.length){
+    box.style.display = "none";
+    return;
+  }
+  box.style.display = "";
+  const rate = currentRate();
+  const isDF = currentIsDF();
+  const items = filterMarkerItems(lastXmlModel.markers, currentTypeFilter());
+  let html = "<tr><th>種別</th><th>名前</th><th>メモ</th><th>実時間</th><th>FCPタイムコード</th></tr>";
+  const lines = [];
+  items.forEach(function(it){
+    const ms = msFromFrac(it.pos);
+    const frames = framesFromFrac(it.pos, rate);
+    const tc = framesToTc(frames, rate, isDF);
+    html += "<tr><td>" + markerTypeLabel(it) + "</td><td>" + escapeHtml(it.name || "（名前なし）") + "</td><td>" + escapeHtml(it.note || "") + "</td><td>" + fmtRealMs(ms) + "</td><td>" + tc + "</td></tr>";
+    lines.push(markerTsvLine(it));
+  });
+  table.innerHTML = html;
+  table.style.display = items.length ? "" : "none";
+  document.getElementById("allOutC").value = lines.join("\n");
 }
 fcpxFileInput.addEventListener("change", function(){
   if(fcpxFileInput.files && fcpxFileInput.files.length){
@@ -759,9 +857,18 @@ document.getElementById("copyChapC").addEventListener("click", function(){
   if(navigator.clipboard){ navigator.clipboard.writeText(out.value); }
   else { document.execCommand("copy"); }
 });
-rateSel.addEventListener("change", function(){ if(lastXmlModel) renderXmlChapters(); });
+document.getElementById("copyAllC").addEventListener("click", function(){
+  const out = document.getElementById("allOutC");
+  out.select();
+  if(navigator.clipboard){ navigator.clipboard.writeText(out.value); }
+  else { document.execCommand("copy"); }
+});
+["fTypeChapter", "fTypeMarker", "fTypeTodo", "fTypeKeyword"].forEach(function(id){
+  document.getElementById(id).addEventListener("change", function(){ renderXmlAll(); });
+});
+rateSel.addEventListener("change", function(){ if(lastXmlModel){ renderXmlChapters(); renderXmlAll(); } });
 document.querySelectorAll('input[name="tcfmt"]').forEach(function(r){
-  r.addEventListener("change", function(){ if(lastXmlModel) renderXmlChapters(); });
+  r.addEventListener("change", function(){ if(lastXmlModel){ renderXmlChapters(); renderXmlAll(); } });
 });
 </script>
 </body>
