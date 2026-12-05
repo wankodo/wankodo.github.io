@@ -412,6 +412,13 @@ function timelinePosOf(mk, seq){
   let pos = parseFcpxTime(mk.attrs.start) || {n: 0, d: 1};
   let node = mk.parent;
   while(node && node !== seq){
+    if(node.tag === "transition" && node.attrs && node.attrs.offset !== undefined){
+      // トランジション上のマーカーは、start がトランジション内部の特殊な時刻系で
+      // 書かれていて位置を復元できない（実測：全件同一値）。トランジションの開始位置とする。
+      pos = parseFcpxTime(node.attrs.offset) || {n: 0, d: 1};
+      node = node.parent;
+      continue;
+    }
     if(node.tag !== "spine" && node.attrs && node.attrs.offset !== undefined){
       const off = parseFcpxTime(node.attrs.offset) || {n: 0, d: 1};
       const st = parseFcpxTime(node.attrs.start) || {n: 0, d: 1};
