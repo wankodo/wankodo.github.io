@@ -43,6 +43,9 @@
   footer{max-width:880px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color:var(--mut)}
   footer a{color:var(--navy)}
   .err{color:#b3261e;font-size:13px}
+  #dropZone{border:2px dashed var(--amber);border-radius:12px;padding:22px 14px;text-align:center;color:var(--mut);background:#fffdf6;margin-top:10px;cursor:pointer}
+  #dropZone.over{background:#fdf3e0;color:var(--ink)}
+  input[type="file"]{font-size:14px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -107,6 +110,27 @@
       <tr><th>入力（実時間）</th><th class="num">フレーム数</th><th>タイムコード</th><th class="num">ズレ</th></tr>
     </table></div>
     <p class="err" id="errB"></p>
+  </div>
+
+  <div class="card" id="xmlCard">
+    <h2>FCPXMLからチャプターを取り出す</h2>
+    <p class="note">Final Cut Proでプロジェクトを選んで「ファイル &gt; XMLを書き出す」と出力される .fcpxml ファイルを読み込むと、チャプターマーカーを全部取り出して、YouTube用タイムスタンプに変換します。フレームレートはファイルから自動で読み取って設定し、読み込んだらそのまま変換まで進みます。</p>
+    <div id="dropZone">ここに .fcpxml ファイル（または .fcpxmld パッケージ）をドラッグ&amp;ドロップ</div>
+    <div style="margin-top:10px">
+      <label for="fcpxFile">ファイルを選ぶ</label><br>
+      <input type="file" id="fcpxFile" accept=".fcpxml">
+    </div>
+    <p class="note">.fcpxmld（パッケージ形式）の場合は、ファイル選択では開けないことがあります。その場合は上の欄へそのままドラッグ&amp;ドロップしてください。</p>
+    <p class="note" id="autoNoteC" style="display:none"></p>
+    <div class="tblwrap"><table id="resC" style="display:none">
+      <tr><th>チャプター名</th><th>実時間</th><th>YouTube用</th><th>FCPタイムコード</th></tr>
+    </table></div>
+    <p class="err" id="errC"></p>
+    <div id="chapBoxC" style="display:none">
+      <p class="note">YouTubeのチャプター用（そのまま概要欄に貼れます）</p>
+      <textarea id="chapOutC" readonly style="min-height:90px"></textarea>
+      <button class="sub" id="copyChapC">チャプターをコピー</button>
+    </div>
   </div>
 
   <div class="card">
@@ -223,6 +247,220 @@ function fmtDrift(ms){
 }
 // ==/CORE==
 
+// ==FCPXML==
+function gcdInt(a, b){
+  a = Math.abs(a); b = Math.abs(b);
+  while(b){ const t = a % b; a = b; b = t; }
+  return a || 1;
+}
+function makeFrac(n, d){
+  if(d < 0){ n = -n; d = -d; }
+  const g = gcdInt(n, d);
+  return {n: n / g, d: d / g};
+}
+function parseFcpxTime(str){
+  if(str === null || str === undefined) return null;
+  let s = String(str).trim();
+  if(s.endsWith("s")) s = s.slice(0, -1);
+  let neg = false;
+  if(s.startsWith("-")){ neg = true; s = s.slice(1); }
+  let n, d;
+  if(s.indexOf("/") >= 0){
+    const parts = s.split("/");
+    n = parseInt(parts[0], 10);
+    d = parseInt(parts[1], 10);
+  } else if(s.indexOf(".") >= 0){
+    const parts = s.split(".");
+    d = Math.pow(10, parts[1].length);
+    n = parseInt(parts[0], 10) * d + parseInt(parts[1], 10);
+  } else {
+    n = parseInt(s, 10);
+    d = 1;
+  }
+  if(!isFinite(n) || !isFinite(d) || d === 0) return null;
+  if(neg) n = -n;
+  return makeFrac(n, d);
+}
+function fracAdd(a, b){ return makeFrac(a.n * b.d + b.n * a.d, a.d * b.d); }
+function fracSub(a, b){ return makeFrac(a.n * b.d - b.n * a.d, a.d * b.d); }
+function fracCmp(a, b){
+  const l = a.n * b.d, r = b.n * a.d;
+  return l < r ? -1 : (l > r ? 1 : 0);
+}
+function msFromFrac(f){ return Math.floor((2 * f.n * 1000 + f.d) / (2 * f.d)); }
+function secRoundFromFrac(f){ return Math.floor((2 * f.n + f.d) / (2 * f.d)); }
+function framesFromFrac(f, rate){ return Math.floor((2 * f.n * rate.den + f.d * rate.mult) / (2 * f.d * rate.mult)); }
+function detectRateKey(frameDurationStr){
+  const f = parseFcpxTime(frameDurationStr);
+  if(!f) return null;
+  const table = [[1001, 24000, "23.976"], [1001, 30000, "29.97"], [1001, 60000, "59.94"], [1, 24, "24"], [1, 25, "25"], [1, 30, "30"]];
+  for(let i = 0; i < table.length; i++){
+    if(f.n * table[i][1] === table[i][0] * f.d) return table[i][2];
+  }
+  return null;
+}
+function decodeXmlEntities(s){
+  return s.replace(/&(#x?[0-9a-fA-F]+|[A-Za-z]+);/g, function(m, e){
+    if(e.charAt(0) === "#"){
+      const code = (e.charAt(1) === "x" || e.charAt(1) === "X") ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return isFinite(code) ? String.fromCodePoint(code) : m;
+    }
+    const map = {amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'"};
+    return Object.prototype.hasOwnProperty.call(map, e) ? map[e] : m;
+  });
+}
+function findTagEnd(xml, lt){
+  let q = null;
+  for(let j = lt + 1; j < xml.length; j++){
+    const c = xml.charAt(j);
+    if(q){ if(c === q) q = null; }
+    else if(c === "\"" || c === "'") q = c;
+    else if(c === ">") return j;
+  }
+  return xml.length - 1;
+}
+function parseXmlTree(xml){
+  const root = {tag: "#root", attrs: {}, children: [], parent: null};
+  let cur = root;
+  let i = 0;
+  const len = xml.length;
+  while(i < len){
+    const lt = xml.indexOf("<", i);
+    if(lt < 0) break;
+    if(xml.startsWith("<!--", lt)){
+      const end = xml.indexOf("-->", lt + 4);
+      i = (end < 0) ? len : end + 3;
+      continue;
+    }
+    if(xml.startsWith("<![CDATA[", lt)){
+      const end = xml.indexOf("]]>", lt + 9);
+      i = (end < 0) ? len : end + 3;
+      continue;
+    }
+    if(xml.startsWith("<?", lt)){
+      const end = xml.indexOf("?>", lt + 2);
+      i = (end < 0) ? len : end + 2;
+      continue;
+    }
+    if(xml.startsWith("<!", lt)){
+      let j = lt + 2, depth = 0;
+      while(j < len){
+        const c = xml.charAt(j);
+        if(c === "[") depth++;
+        else if(c === "]") depth--;
+        else if(c === ">" && depth === 0) break;
+        j++;
+      }
+      i = j + 1;
+      continue;
+    }
+    if(xml.startsWith("</", lt)){
+      const end = xml.indexOf(">", lt + 2);
+      if(end < 0) break;
+      const name = xml.slice(lt + 2, end).trim();
+      let node = cur;
+      while(node !== root && node.tag !== name) node = node.parent;
+      if(node !== root) cur = node.parent;
+      i = end + 1;
+      continue;
+    }
+    const end = findTagEnd(xml, lt);
+    let inside = xml.slice(lt + 1, end);
+    let selfClose = false;
+    if(inside.endsWith("/")){ selfClose = true; inside = inside.slice(0, -1); }
+    const sp = inside.search(/\s/);
+    const tag = (sp < 0) ? inside : inside.slice(0, sp);
+    const attrStr = (sp < 0) ? "" : inside.slice(sp + 1);
+    const attrs = {};
+    const re = /([A-Za-z_][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+    let m;
+    while((m = re.exec(attrStr)) !== null){
+      attrs[m[1]] = decodeXmlEntities(m[2] !== undefined ? m[2] : m[3]);
+    }
+    const el = {tag: tag, attrs: attrs, children: [], parent: cur};
+    cur.children.push(el);
+    if(!selfClose) cur = el;
+    i = end + 1;
+  }
+  return root;
+}
+function findAllByTag(node, tag, out){
+  out = out || [];
+  if(node.tag === tag) out.push(node);
+  for(let i = 0; i < node.children.length; i++) findAllByTag(node.children[i], tag, out);
+  return out;
+}
+function extractChaptersInSeq(seq){
+  const markers = findAllByTag(seq, "chapter-marker");
+  const list = [];
+  markers.forEach(function(mk){
+    let pos = parseFcpxTime(mk.attrs.start) || {n: 0, d: 1};
+    let node = mk.parent;
+    while(node && node !== seq){
+      if(node.tag !== "spine" && node.attrs && node.attrs.offset !== undefined){
+        const off = parseFcpxTime(node.attrs.offset) || {n: 0, d: 1};
+        const st = parseFcpxTime(node.attrs.start) || {n: 0, d: 1};
+        pos = fracAdd(off, fracSub(pos, st));
+      }
+      node = node.parent;
+    }
+    list.push({name: mk.attrs.value || "", pos: pos});
+  });
+  return list;
+}
+function extractFcpxmlModel(root){
+  const sequences = findAllByTag(root, "sequence");
+  let chosen = null;
+  let chapters = [];
+  for(let i = 0; i < sequences.length; i++){
+    const ch = extractChaptersInSeq(sequences[i]);
+    if(ch.length){ chosen = sequences[i]; chapters = ch; break; }
+  }
+  if(!chosen && sequences.length) chosen = sequences[0];
+  let frameDuration = null;
+  if(chosen){
+    const formats = findAllByTag(root, "format");
+    let fmt = null;
+    if(chosen.attrs.format){
+      for(let i = 0; i < formats.length; i++){
+        if(formats[i].attrs.id === chosen.attrs.format){ fmt = formats[i]; break; }
+      }
+    }
+    if(!fmt){
+      for(let i = 0; i < formats.length; i++){
+        if(formats[i].attrs.frameDuration){ fmt = formats[i]; break; }
+      }
+    }
+    if(fmt && fmt.attrs.frameDuration) frameDuration = fmt.attrs.frameDuration;
+  }
+  let tcFormat = null;
+  if(chosen && chosen.attrs.tcFormat) tcFormat = chosen.attrs.tcFormat;
+  if(!tcFormat){
+    let found = null;
+    (function walk(n){
+      if(found) return;
+      if(n.attrs && n.attrs.tcFormat) found = n.attrs.tcFormat;
+      for(let i = 0; i < n.children.length && !found; i++) walk(n.children[i]);
+    })(root);
+    tcFormat = found;
+  }
+  chapters.sort(function(a, b){ return fracCmp(a.pos, b.pos); });
+  return {frameDuration: frameDuration, tcFormat: tcFormat, chapters: chapters};
+}
+function pickFcpxmlFromTree(node){
+  if(!node) return null;
+  if(!node.isDirectory){
+    return /\.fcpxml$/i.test(node.name || "") ? node : null;
+  }
+  const kids = node.children || [];
+  for(let i = 0; i < kids.length; i++){
+    const hit = pickFcpxmlFromTree(kids[i]);
+    if(hit) return hit;
+  }
+  return null;
+}
+// ==/FCPXML==
+
 const rateSel = document.getElementById("rate");
 const dfRadio = document.getElementById("dfRadio");
 function currentRate(){ return RATES[rateSel.value]; }
@@ -337,6 +575,194 @@ document.getElementById("convB").addEventListener("click", function(){
 function escapeHtml(s){
   return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; });
 }
+
+let lastXmlModel = null;
+const dropZone = document.getElementById("dropZone");
+const fcpxFileInput = document.getElementById("fcpxFile");
+
+function readFileText(file){
+  return new Promise(function(resolve, reject){
+    const reader = new FileReader();
+    reader.onload = function(){ resolve(String(reader.result)); };
+    reader.onerror = function(){ reject(reader.error); };
+    reader.readAsText(file);
+  });
+}
+function buildEntryTree(entry){
+  return new Promise(function(resolve){
+    if(entry.isFile){
+      entry.file(function(f){ resolve({name: entry.name, isDirectory: false, file: f}); },
+                 function(){ resolve({name: entry.name, isDirectory: false, file: null}); });
+    } else if(entry.isDirectory){
+      const reader = entry.createReader();
+      const children = [];
+      const readBatch = function(){
+        reader.readEntries(function(entries){
+          if(!entries.length){
+            resolve({name: entry.name, isDirectory: true, children: children});
+            return;
+          }
+          let pending = entries.length;
+          entries.forEach(function(en, idx){
+            buildEntryTree(en).then(function(child){
+              children[idx] = child;
+              pending--;
+              if(pending === 0) readBatch();
+            });
+          });
+        }, function(){ resolve({name: entry.name, isDirectory: true, children: children}); });
+      };
+      readBatch();
+    } else {
+      resolve({name: entry.name || "", isDirectory: false, file: null});
+    }
+  });
+}
+function handleXmlFile(file, displayName){
+  const err = document.getElementById("errC");
+  err.textContent = "";
+  readFileText(file).then(function(text){
+    processFcpxmlText(text, displayName || file.name);
+  }).catch(function(){
+    err.textContent = "ファイルが読み込めませんでした。.fcpxmld（パッケージ形式）の場合は、このページの欄へそのままドラッグ&ドロップしてください。";
+  });
+}
+function processFcpxmlText(text, fileName){
+  const err = document.getElementById("errC");
+  const note = document.getElementById("autoNoteC");
+  let model = null;
+  try {
+    model = extractFcpxmlModel(parseXmlTree(text));
+  } catch(e) {
+    model = null;
+  }
+  if(!model || !model.chapters.length){
+    lastXmlModel = null;
+    document.getElementById("resC").style.display = "none";
+    document.getElementById("chapBoxC").style.display = "none";
+    note.style.display = "none";
+    err.textContent = "チャプターが見つかりませんでした。FCPで「ファイル > XMLを書き出す」で出力した .fcpxml ファイルか、チャプターマーカーのあるプロジェクトかを確認してください。";
+    return;
+  }
+  lastXmlModel = model;
+  const notes = [];
+  if(fileName) notes.push("読み込みました：" + fileName + "（チャプター" + model.chapters.length + "件）");
+  if(model.frameDuration){
+    const key = detectRateKey(model.frameDuration);
+    if(key){
+      rateSel.value = key;
+      syncDfAvailability();
+      notes.push("フレームレートを自動設定しました：" + key + "fps");
+    }
+  }
+  if(model.tcFormat){
+    const rate = currentRate();
+    if(model.tcFormat === "DF" && rate.canDF){
+      document.querySelector('input[name="tcfmt"][value="df"]').checked = true;
+      notes.push("タイムコード形式をドロップフレームに設定しました");
+    } else if(model.tcFormat === "NDF"){
+      document.querySelector('input[name="tcfmt"][value="ndf"]').checked = true;
+      notes.push("タイムコード形式をノンドロップフレームに設定しました");
+    }
+  }
+  if(notes.length){
+    note.textContent = notes.join("／");
+    note.style.display = "";
+  } else {
+    note.style.display = "none";
+  }
+  err.textContent = "";
+  renderXmlChapters();
+}
+function renderXmlChapters(){
+  if(!lastXmlModel) return;
+  const rate = currentRate();
+  const isDF = currentIsDF();
+  const table = document.getElementById("resC");
+  let html = "<tr><th>チャプター名</th><th>実時間</th><th>YouTube用</th><th>FCPタイムコード</th></tr>";
+  const chap = [];
+  lastXmlModel.chapters.forEach(function(ch){
+    const ms = msFromFrac(ch.pos);
+    const yt = secRoundFromFrac(ch.pos);
+    const frames = framesFromFrac(ch.pos, rate);
+    const tc = framesToTc(frames, rate, isDF);
+    html += "<tr><td>" + escapeHtml(ch.name || "（名前なし）") + "</td><td>" + fmtRealMs(ms) + "</td><td>" + fmtYt(yt) + "</td><td>" + tc + "</td></tr>";
+    chap.push(fmtYt(yt) + (ch.name ? " " + ch.name : ""));
+  });
+  table.innerHTML = html;
+  table.style.display = "";
+  document.getElementById("chapOutC").value = chap.join("\n");
+  document.getElementById("chapBoxC").style.display = "";
+}
+fcpxFileInput.addEventListener("change", function(){
+  if(fcpxFileInput.files && fcpxFileInput.files.length){
+    handleXmlFile(fcpxFileInput.files[0]);
+  }
+});
+dropZone.addEventListener("click", function(){ fcpxFileInput.click(); });
+dropZone.addEventListener("dragover", function(e){
+  e.preventDefault();
+  dropZone.classList.add("over");
+});
+dropZone.addEventListener("dragleave", function(){ dropZone.classList.remove("over"); });
+dropZone.addEventListener("drop", function(e){
+  e.preventDefault();
+  dropZone.classList.remove("over");
+  const dt = e.dataTransfer;
+  const err = document.getElementById("errC");
+  const items = dt.items;
+  let usedEntries = false;
+  if(items && items.length){
+    const trees = [];
+    let pending = 0;
+    for(let i = 0; i < items.length; i++){
+      const item = items[i];
+      if(item.kind !== "file") continue;
+      const entry = item.webkitGetAsEntry ? item.webkitGetAsEntry() : null;
+      if(entry){
+        usedEntries = true;
+        pending++;
+        buildEntryTree(entry).then(function(tree){
+          trees.push(tree);
+          pending--;
+          if(pending === 0) finishDrop(trees, dt);
+        });
+      }
+    }
+    if(usedEntries) return;
+  }
+  if(dt.files && dt.files.length){
+    handleXmlFile(dt.files[0]);
+  } else {
+    err.textContent = "ファイルが見つかりませんでした。.fcpxml ファイルか .fcpxmld パッケージをドロップしてください。";
+  }
+});
+function finishDrop(trees, dt){
+  for(let i = 0; i < trees.length; i++){
+    const hit = pickFcpxmlFromTree(trees[i]);
+    if(hit && hit.file){
+      handleXmlFile(hit.file, hit.name);
+      return;
+    }
+  }
+  if(dt.files && dt.files.length){
+    handleXmlFile(dt.files[0]);
+    return;
+  }
+  document.getElementById("errC").textContent = "ドロップされた中から .fcpxml ファイルが見つかりませんでした。";
+}
+document.addEventListener("dragover", function(e){ e.preventDefault(); });
+document.addEventListener("drop", function(e){ e.preventDefault(); });
+document.getElementById("copyChapC").addEventListener("click", function(){
+  const out = document.getElementById("chapOutC");
+  out.select();
+  if(navigator.clipboard){ navigator.clipboard.writeText(out.value); }
+  else { document.execCommand("copy"); }
+});
+rateSel.addEventListener("change", function(){ if(lastXmlModel) renderXmlChapters(); });
+document.querySelectorAll('input[name="tcfmt"]').forEach(function(r){
+  r.addEventListener("change", function(){ if(lastXmlModel) renderXmlChapters(); });
+});
 </script>
 </body>
 </html>
