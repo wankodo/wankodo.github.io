@@ -143,6 +143,9 @@
       <div class="tblwrap"><table id="resAllC" style="display:none">
         <tr><th>種別</th><th>名前</th><th>メモ</th><th>実時間</th><th>FCPタイムコード</th></tr>
       </table></div>
+      <div class="radios">
+        <label><input type="checkbox" id="fOmitType"> コピー用テキストで種別を省く（時刻と名前だけにする）</label>
+      </div>
       <p class="note">コピー用テキスト（タブ区切り：時刻・種別・名前）</p>
       <textarea id="allOutC" readonly style="min-height:90px"></textarea>
       <button class="sub" id="copyAllC">全件リストをコピー</button>
@@ -462,8 +465,10 @@ function filterMarkerItems(items, enabled){
     return enabled[key] !== false;
   });
 }
-function markerTsvLine(item){
-  return fmtYt(secRoundFromFrac(item.pos)) + "\t" + markerTypeLabel(item) + "\t" + item.name;
+function markerTsvLine(item, omitType){
+  const time = fmtYt(secRoundFromFrac(item.pos));
+  if(omitType) return time + " " + item.name;
+  return time + "\t" + markerTypeLabel(item) + "\t" + item.name;
 }
 function extractFcpxmlModel(root){
   const sequences = findAllByTag(root, "sequence");
@@ -779,6 +784,7 @@ function renderXmlAll(){
   const rate = currentRate();
   const isDF = currentIsDF();
   const items = filterMarkerItems(lastXmlModel.markers, currentTypeFilter());
+  const omitType = document.getElementById("fOmitType").checked;
   let html = "<tr><th>種別</th><th>名前</th><th>メモ</th><th>実時間</th><th>FCPタイムコード</th></tr>";
   const lines = [];
   items.forEach(function(it){
@@ -786,7 +792,7 @@ function renderXmlAll(){
     const frames = framesFromFrac(it.pos, rate);
     const tc = framesToTc(frames, rate, isDF);
     html += "<tr><td>" + markerTypeLabel(it) + "</td><td>" + escapeHtml(it.name || "（名前なし）") + "</td><td>" + escapeHtml(it.note || "") + "</td><td>" + fmtRealMs(ms) + "</td><td>" + tc + "</td></tr>";
-    lines.push(markerTsvLine(it));
+    lines.push(markerTsvLine(it, omitType));
   });
   table.innerHTML = html;
   table.style.display = items.length ? "" : "none";
@@ -863,7 +869,7 @@ document.getElementById("copyAllC").addEventListener("click", function(){
   if(navigator.clipboard){ navigator.clipboard.writeText(out.value); }
   else { document.execCommand("copy"); }
 });
-["fTypeChapter", "fTypeMarker", "fTypeTodo", "fTypeKeyword"].forEach(function(id){
+["fTypeChapter", "fTypeMarker", "fTypeTodo", "fTypeKeyword", "fOmitType"].forEach(function(id){
   document.getElementById(id).addEventListener("change", function(){ renderXmlAll(); });
 });
 rateSel.addEventListener("change", function(){ if(lastXmlModel){ renderXmlChapters(); renderXmlAll(); } });
