@@ -91,7 +91,7 @@
     <textarea id="tcIn" placeholder="例：&#10;00:00:00:00 オープニング&#10;00:12:34:12 本編&#10;01:05:20:08 エンディング"></textarea>
     <button id="convA">変換する</button>
     <div class="tblwrap"><table id="resA" style="display:none">
-      <tr><th>入力タイムコード</th><th class="num">フレーム数</th><th>実時間</th><th>YouTube用</th><th class="num">ズレ</th></tr>
+      <tr><th>入力タイムコード</th><th class="num">フレーム数</th><th>実時間（YouTube用）</th><th class="num">ズレ</th></tr>
     </table></div>
     <p class="err" id="errA"></p>
     <div id="chapBox" style="display:none">
@@ -123,7 +123,7 @@
     <p class="note">.fcpxmld（パッケージ形式）の場合は、ファイル選択では開けないことがあります。その場合は上の欄へそのままドラッグ&amp;ドロップしてください。</p>
     <p class="note" id="autoNoteC" style="display:none"></p>
     <div class="tblwrap"><table id="resC" style="display:none">
-      <tr><th>チャプター名</th><th>実時間</th><th>YouTube用</th><th>FCPタイムコード</th></tr>
+      <tr><th>チャプター名</th><th>実時間（YouTube用）</th><th>FCPタイムコード</th></tr>
     </table></div>
     <p class="err" id="errC"></p>
     <div id="chapBoxC" style="display:none">
@@ -141,7 +141,7 @@
         <label><input type="checkbox" id="fTypeKeyword" checked> キーワード</label>
       </div>
       <div class="tblwrap"><table id="resAllC" style="display:none">
-        <tr><th>種別</th><th>名前</th><th>メモ</th><th>実時間</th><th>FCPタイムコード</th></tr>
+        <tr><th>種別</th><th>名前</th><th>メモ</th><th>実時間（YouTube用）</th><th>FCPタイムコード</th></tr>
       </table></div>
       <div class="radios">
         <label><input type="checkbox" id="fOmitType"> コピー用テキストで種別を省く（時刻と名前だけにする）</label>
@@ -172,7 +172,7 @@
     </table></div>
     <div class="warn"><b>注意点</b>
       <ul class="tight">
-        <li>YouTubeのチャプターは秒単位なので、YouTube用は実時間を四捨五入した秒で出しています。フレーム単位の正確な位置は「実時間」のミリ秒表示を見てください。</li>
+        <li>YouTubeのチャプターは秒単位なので、結果表の時刻は実時間を四捨五入した秒で出しています（換算自体はフレーム単位で正確に計算しています）。</li>
         <li>書き出した動画ファイル自体が正しいフレームレートで記録されていれば、映像と音声がズレることはありません。ズレるのは「タイムコードの読み」と「実時間の表示」の間だけです。</li>
       </ul>
     </div>
@@ -561,7 +561,7 @@ document.getElementById("convA").addEventListener("click", function(){
   const table = document.getElementById("resA");
   const err = document.getElementById("errA");
   const chap = [];
-  let html = "<tr><th>入力タイムコード</th><th class=\"num\">フレーム数</th><th>実時間</th><th>YouTube用</th><th class=\"num\">ズレ</th></tr>";
+  let html = "<tr><th>入力タイムコード</th><th class=\"num\">フレーム数</th><th>実時間（YouTube用）</th><th class=\"num\">ズレ</th></tr>";
   let errors = [];
   let count = 0;
   lines.forEach(function(line, idx){
@@ -572,7 +572,7 @@ document.getElementById("convA").addEventListener("click", function(){
     const frames = tcToFrames(p.h, p.m, p.s, p.f, rate, isDF);
     const lf = labelFramesOf(p.h, p.m, p.s, p.f, rate);
     const yt = ytSeconds(frames, rate);
-    html += "<tr><td>" + escapeHtml(line.trim()) + "</td><td class=\"num\">" + frames.toLocaleString() + "</td><td>" + fmtRealMs(realMs(frames, rate)) + "</td><td>" + fmtYt(yt) + "</td><td class=\"num\">" + fmtDrift(driftMs(frames, lf, rate)) + "</td></tr>";
+    html += "<tr><td>" + escapeHtml(line.trim()) + "</td><td class=\"num\">" + frames.toLocaleString() + "</td><td>" + fmtYt(yt) + "</td><td class=\"num\">" + fmtDrift(driftMs(frames, lf, rate)) + "</td></tr>";
     chap.push(fmtYt(yt) + (p.text ? " " + p.text : ""));
     count++;
   });
@@ -749,14 +749,13 @@ function renderXmlChapters(){
   }
   const rate = currentRate();
   const isDF = currentIsDF();
-  let html = "<tr><th>チャプター名</th><th>実時間</th><th>YouTube用</th><th>FCPタイムコード</th></tr>";
+  let html = "<tr><th>チャプター名</th><th>実時間（YouTube用）</th><th>FCPタイムコード</th></tr>";
   const chap = [];
   lastXmlModel.chapters.forEach(function(ch){
-    const ms = msFromFrac(ch.pos);
     const yt = secRoundFromFrac(ch.pos);
     const frames = framesFromFrac(ch.pos, rate);
     const tc = framesToTc(frames, rate, isDF);
-    html += "<tr><td>" + escapeHtml(ch.name || "（名前なし）") + "</td><td>" + fmtRealMs(ms) + "</td><td>" + fmtYt(yt) + "</td><td>" + tc + "</td></tr>";
+    html += "<tr><td>" + escapeHtml(ch.name || "（名前なし）") + "</td><td>" + fmtYt(yt) + "</td><td>" + tc + "</td></tr>";
     chap.push(fmtYt(yt) + (ch.name ? " " + ch.name : ""));
   });
   table.innerHTML = html;
@@ -785,13 +784,13 @@ function renderXmlAll(){
   const isDF = currentIsDF();
   const items = filterMarkerItems(lastXmlModel.markers, currentTypeFilter());
   const omitType = document.getElementById("fOmitType").checked;
-  let html = "<tr><th>種別</th><th>名前</th><th>メモ</th><th>実時間</th><th>FCPタイムコード</th></tr>";
+  let html = "<tr><th>種別</th><th>名前</th><th>メモ</th><th>実時間（YouTube用）</th><th>FCPタイムコード</th></tr>";
   const lines = [];
   items.forEach(function(it){
-    const ms = msFromFrac(it.pos);
+    const yt = secRoundFromFrac(it.pos);
     const frames = framesFromFrac(it.pos, rate);
     const tc = framesToTc(frames, rate, isDF);
-    html += "<tr><td>" + markerTypeLabel(it) + "</td><td>" + escapeHtml(it.name || "（名前なし）") + "</td><td>" + escapeHtml(it.note || "") + "</td><td>" + fmtRealMs(ms) + "</td><td>" + tc + "</td></tr>";
+    html += "<tr><td>" + markerTypeLabel(it) + "</td><td>" + escapeHtml(it.name || "（名前なし）") + "</td><td>" + escapeHtml(it.note || "") + "</td><td>" + fmtYt(yt) + "</td><td>" + tc + "</td></tr>";
     lines.push(markerTsvLine(it, omitType));
   });
   table.innerHTML = html;
