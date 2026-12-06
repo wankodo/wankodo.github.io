@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>try{var _t=localStorage.getItem("ido_theme_v1");if(_t==="andy"||_t==="kuma")document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アラン・チューリング —— 「計算とは何か」を定義し、「機械は考えられるか」と問うた人｜情報ツール集</title>
+<link rel="icon" type="image/svg+xml" href="favicon-informatics.svg">
+<meta name="description" content="アラン・チューリングの特集記事。チューリングマシン、ブレッチリー・パークでのエニグマ解読、チューリングテスト、戦後の迫害と名誉回復まで、情報という分野の土台を作った人物の問いと人生を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="情報ツール集">
+<meta property="og:title" content="アラン・チューリング —— 「計算とは何か」を定義し、「機械は考えられるか」と問うた人｜情報ツール集">
+<meta property="og:description" content="アラン・チューリングの特集記事。チューリングマシン、ブレッチリー・パークでのエニグマ解読、チューリングテスト、戦後の迫害と名誉回復まで、情報という分野の土台を作った人物の問いと人生を解説します。">
+<meta property="og:url" content="https://wankodo.github.io/informatics/alan-turing.html">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQ4435VBMK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QQ4435VBMK');
+</script>
+<style>
+:root{
+  --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
+  --bg:#f4f2ec; --card:#ffffff; --ink:#1d2733; --mut:#68707c;
+  --line:#ddd6c8; --red:#b03a2e; --green:#1e7d46; --soft:#fdf6e0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7}
+a{color:var(--navy)}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--amber)}
+header .wrap{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:24px;letter-spacing:.04em}
+header h1 .accent{color:var(--amber)}
+header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.note{font-size:12.5px;color:var(--mut)}
+.sitebar{background:var(--navy2);border-bottom:2px solid var(--amber)}
+.sitebar .sb-in{max-width:980px;margin:0 auto;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sitebar a{color:#fff;text-decoration:none;font-size:13px}
+.sitebar a:hover{color:var(--amber)}
+.sitebar .sb-name{font-weight:700;letter-spacing:.03em;color:#fff;font-size:13px}
+.sitenav{background:var(--card);border-bottom:1px solid var(--line)}
+.sitenav .sn-in{max-width:980px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.sitenav a{font-size:13px;text-decoration:none;color:var(--navy)}
+.sitenav a:hover{text-decoration:underline;color:var(--amber-d)}
+.sitenav a.cur{font-weight:700;color:var(--amber-d)}
+.crumb{font-size:12.5px;color:var(--mut);margin:14px 0 2px}
+.crumb a{color:var(--navy);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(18,40,63,.06)}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.card h3{margin:16px 0 6px;font-size:16px;color:var(--navy)}
+.card p{margin:8px 0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.7}
+.badge-lv{background:var(--navy);color:#fff}
+.badge-genre{background:var(--amber);color:#231a00}
+.badge-calc{background:var(--green);color:#fff}
+.tool-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(18,40,63,.06);color:var(--ink);margin:12px 0}
+.tool-card:hover{border-color:var(--amber);box-shadow:0 2px 10px rgba(18,40,63,.13)}
+.tool-card h3{margin:0;font-size:17px;color:var(--navy)}
+.tool-card h3 a{color:var(--navy);text-decoration:none}
+.tool-card h3 a:hover{text-decoration:underline}
+.tool-card p{margin:8px 0 0;font-size:13.5px}
+.tool-card .tc-links{margin-top:10px;font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.chip{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:6px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+#searchResults h3{margin:14px 0 4px;font-size:16px;color:var(--navy)}
+.result-group-head{margin:18px 0 2px;font-size:16px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.result-group-head .rg-note{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:8px}
+.jump-link{display:block;background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--ink);text-decoration:none;font-weight:700}
+.jump-link:hover{border-color:var(--amber-d);text-decoration:underline}
+section.card{scroll-margin-top:12px}
+.summary-box{background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:14px 16px;font-size:15px;margin:12px 0}
+.summary-box .sb-lab{font-weight:700;color:var(--amber-d);font-size:12.5px;display:block;margin-bottom:4px}
+.formula{font-size:21px;text-align:center;padding:16px 10px;background:#fbfcfd;border:1px solid var(--line);border-radius:10px;margin:12px 0;letter-spacing:.03em}
+ol.steps{margin:8px 0;padding-left:22px}
+ol.steps li{margin-bottom:7px}
+.example{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.example .ex-q{font-weight:700}
+.tri-fig{text-align:center;margin:10px 0;color:var(--navy)}
+.linkcard{display:block;background:var(--navy);color:#fff;border-radius:10px;padding:16px;text-decoration:none;margin:14px 0}
+.linkcard:hover{background:var(--navy2)}
+.linkcard .lc-t{font-weight:700;font-size:16px}
+.linkcard .lc-d{font-size:13px;color:#cfd9e4;margin-top:4px}
+.field{margin:0 0 14px}
+.field label{display:block;font-weight:700;margin-bottom:5px}
+.field .fl-note{font-weight:400;font-size:12.5px;color:var(--mut)}
+.field input{width:100%;padding:12px 14px;font-size:17px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus{outline:3px solid var(--amber);outline-offset:0;border-color:var(--amber-d)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffc44d,var(--amber));color:#231a00;font-size:16px;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.err{display:none;background:#fdecea;border:1px solid var(--red);color:var(--red);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}
+.result{display:none;background:var(--card);border:2px solid var(--amber);border-radius:10px;padding:16px;margin:14px 0}
+.result .ans{font-size:23px;font-weight:800;color:var(--navy);margin:0 0 8px}
+footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}
+footer .wrap{max-width:980px;margin:0 auto;padding:18px 12px}
+footer .note{color:#9fb0c1}
+footer .credit{margin:8px 0 0;font-size:13px;color:#fff}
+
+
+/* 数学コーナー固有のHUD調整 */
+html[data-theme="andy"] .sitenav{background:#0a1e30}
+html[data-theme="andy"] :is(.formula,.example){background:#0a1e30;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .badge-lv{color:#fff}
+html[data-theme="andy"] .badge-calc{color:#fff}
+html[data-theme="andy"] .tri-fig{color:#d8f1f6}
+html[data-theme="andy"] .linkcard{background:#0d2a42}
+html[data-theme="andy"] .err{background:rgba(255,82,82,.13);color:#ff9d94}
+html[data-theme="andy"] .chip[aria-pressed="true"]{background:linear-gradient(180deg,#8ff2ff,#46d9ec);color:#03222e;border-color:#46d9ec}
+html[data-theme="andy"] .jump-link{background:rgba(70,217,236,.10);color:#d8f1f6}
+html[data-theme="andy"] .result-group-head{color:#d8f1f6}
+
+
+/* プライバシーポリシー（共通・移動サイトと同一文面/同一流儀） */
+.pp-footer{text-align:center;margin:1rem 0 0;}
+.pp-link{background:none;border:0;padding:10px 14px;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;cursor:pointer;}
+.pp-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,18,30,.55);}
+.pp-overlay.open{display:flex;}
+.pp-dialog{width:100%;max-width:640px;max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d7dee6;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);color:#1c2b3a;text-align:left;}
+.pp-scroll{overflow-y:auto;padding:22px 22px 8px;-webkit-overflow-scrolling:touch;}
+.pp-actions{border-top:1px solid #d7dee6;padding:12px 22px 14px;}
+.pp-btn-row{display:flex;gap:10px;}
+.pp-close-btn{flex:1;min-height:48px;border:0;border-radius:9px;cursor:pointer;background:#16324f;color:#fff;font-size:15px;font-weight:700;}
+.privacy-policy h2{font-size:16px;margin:0 0 6px;}
+.privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
+
+.article-lead{font-size:16px}
+.card ul{margin:8px 0;padding-left:22px}
+.card li{margin-bottom:7px}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">情報ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<nav class="sitenav"><div class="sn-in">
+<a href="https://wankodo.github.io/">よろず道具箱</a>
+<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
+<a href="https://wankodo.github.io/uranai/">占いツール集</a>
+<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://wankodo.github.io/math/">数学ツール集</a>
+<a href="https://wankodo.github.io/physics/">物理ツール集</a>
+<a href="https://wankodo.github.io/chemistry/">化学ツール集</a>
+<a href="./" class="cur">情報ツール集</a>
+</div></nav>
+<header><div class="wrap"><h1>アラン・<span class="accent">チューリング</span></h1><p>「計算とは何か」を定義し、「機械は考えられるか」と問うた人</p></div></header>
+<div class="wrap">
+<p class="crumb"><a href="./">情報ツール集トップ</a> ＞ 特集 ＞ アラン・チューリング</p>
+<p><span class="badge badge-genre">特集</span> <span class="badge badge-lv">人物記事</span></p>
+<section class="card article-lead"><p>コンピュータは、いつから「コンピュータ」だったのだろうか。</p><p>今あなたの手元にあるスマホも、学校のパソコンも、熊八のような AI も、みんな「計算する機械」だ。けれど「計算する」とはそもそも何なのか——その問いを最初にきちんと定義した人がいる。イギリスの数学者、アラン・チューリング（1912–1954）だ。</p><p>情報という分野は、この人の問いから始まっている。だから情報コーナーの締めくくりは、この人の話にしたい。</p></section><section class="card"><h2>1. チューリングマシン —— 計算とは何かを定義した</h2><p>1936年、24歳のチューリングは論文『計算可能数について——決定問題への応用』を発表した。ドイツの数学者ヒルベルトが出した「決定問題」——あらゆる数学の問題は機械的な手続きで解けるのか——への答えとして書かれたものだ。</p><p>論文の中でチューリングが考えたのは、実在しない「想像上の機械」だった。無限に長いテープの上を1マスずつ動き、書かれた記号を読んでは、決められた表に従って記号を書き換えたり前に進んだり後ろに戻ったりするだけの、ひどく単純な機械。これが「チューリングマシン」だ。</p><p>単純なのに、この機械は決定的だった。なぜならチューリングは、<strong>どんな計算も、この機械の動きとして書き表せる</strong>ことを示したからだ。つまり「計算できること」とは「チューリングマシンでできること」だと定義したことになる。計算機科学の土台はここにある。</p><p>さらに彼は、チューリングマシンでさえ解けない問題があることも証明した。たとえば「このプログラムは止まるか」という問いに、万能に答える方法は存在しない（停止問題）。コンピュータの限界も、コンピュータが生まれる前に、すでにここで決まっていた。</p><p>今のコンピュータは、形はすっかり変わったが、考え方はこの機械のままである。プログラムを読み、記号を書き換え、状態を変えていく——スマホの中でも、サーバーの中でも、チューリングマシンの子孫が動いている。</p></section><section class="card"><h2>2. ブレッチリー・パーク —— エニグマを解読した戦争</h2><p>1939年、第二次大戦が始まると、チューリングはイギリスの暗号解読機関ブレッチリー・パークに加わった。相手はドイツ軍の暗号機エニグマだ。毎日設定が変わり、組み合わせは天文学的な数になる。人の手では追いつかない。</p><p>チューリングが作ったのは、エニグマの設定を機械的に絞り込む装置「ボンブ」だった。ポーランドの暗号研究者たちの成果を土台に、チューリングは「確実に正しい暗号文の断片（クリブ）」と論理を組み合わせて、あり得ない設定を次々に消していく仕組みを考えた。なかでも海軍のエニグマ解読は、輸送船団を Uボートから守るうえで決定的に重要だった。</p><p>この解読が戦争をどれだけ短くしたかは、正確には誰にも分からない。ただ「2年ほど短くしたとも言われる」ほど、大きなものだったとされる。イングランド銀行も、チューリングを50ポンド紙幣に選んだ理由として「戦争を短くしたと広く信じられている」ことを挙げている。</p><p>戦後しばらく、ブレッチリー・パークの仕事は国家機密のままだった。チューリングの名前が戦争の話にまともに出てくるようになったのは、ずっと後のことだ。</p></section><section class="card"><h2>3. チューリングテスト —— 「機械は考えられるか」</h2><p>1950年、チューリングは哲学誌『Mind』に論文『計算機械と知能』を書いた。問いかけは、「機械は考えることができるか」だった。</p><p>彼は「考える」の定義論争には入らなかった。代わりに「模倣ゲーム」という判定方法を提案した。人間と機械が別室にいて、審査員が文字だけの会話でどちらが人間か当てようとする。機械が人間と見分けがつかないほど答えられたら、「考えられる」と言っていいんじゃないか——という提案だ。</p><p>これが「チューリングテスト」と呼ばれるようになり、AI の議論の出発点になった。熊八のような AI が「考えるもの」なのかどうかを問うとき、私たちはいまもチューリングのゲームの上にいる。</p><p>チューリングは戦後、国立物理学研究所で ACE（自動計算機関）という、プログラムを記憶しておけるコンピュータの設計もしている。いわゆる「プログラム内蔵方式」の、最初期の設計の一つだ。</p></section><section class="card"><h2>4. クリストファー・モーカム —— 問いの底にあったもの</h2><p>チューリングの問いの底には、一人の少年の死があった。</p><p>寄宿学校シャーボーン校で、チューリングは1歳年上のクリストファー・モーカムと出会った。数学と天文学を語り合う、かけがえのない友人だった。伝記では「チューリングの初恋」とも言われる。だが卒業を目前にした1930年2月、モーカムは18歳で結核で亡くなった。幼い頃に飲んだ牛乳から感染した牛型結核の合併症だった。</p><p>モーカムの死のあと、チューリングは「心は体を離れても残れるのか」という問いを抱え続けた、と伝記には書かれている。死んだ人の心を、物質と数式の中に探す——その気持ちが、機械と知能の研究の根っこにあった、という整理だ。</p><p>ここは正確に書いておきたい。チューリングマシンそのものは、モーカムを再現するために作られたものではない。1936年の論文はヒルベルトの決定問題への数学的な答えだった。けれど「失った人を、計算という形で取り戻せないか」という願いが、チューリングの研究全体の底に流れていたことは、多くの伝記が指摘している。機械の設計図の奥に、一個人の喪失があった。それがこの話を、ただの科学史ではなくしている。</p></section><section class="card"><h2>5. 戦後の迫害と死</h2><p>戦争に貢献したチューリングを、戦後のイギリスは守らなかった。</p><p>1952年、自宅に空き巣が入ったことを警察に届けた際、チューリングは若い男性との関係を隠さず話した。当時のイギリスでは男性同士の性行為は犯罪だった。彼は「重大なわいせつ行為」で有罪となり、懲役かホルモン投与による「化学的去勢」かの選択を迫られ、後者を選んだ。女性ホルモンの投与で体は変わり、研究の仕事にも影響が出た。</p><p>1954年6月7日、チューリングは42歳の誕生日を目前にして亡くなった。死因はシアン化物による中毒で、枕元にはかじりかけのリンゴがあった。検視の結論は自殺だった。ただし、証拠は事故による中毒とも矛盾しない、と指摘する歴史家もいる。リンゴの真相は、いまも完全には分かっていない。</p><p>彼は自分の国に、戦争を助けた功績と、自分の生き方を、同時に裁かれた。</p></section><section class="card"><h2>6. 名誉回復 —— 遅すぎたけれど、確かに</h2><p>チューリングの名誉が回復され始めたのは、死から半世紀も経ってからだった。</p><ul><li><strong>2009年</strong>：ゴードン・ブラウン首相が、チューリングへの扱いについてイギリス政府として公式に謝罪した。</li><li><strong>2013年</strong>：エリザベス女王が、チューリングの有罪判決に対して王室恩赦を与えた（同年12月24日発効）。</li><li><strong>2017年</strong>：チューリングの名を冠した「アラン・チューリング法」が成立し、同じ法律で有罪とされた何千人もの男性たちにも、死後の恩赦が広げられた。</li><li><strong>2021年</strong>：チューリングの肖像が、イングランド銀行の50ポンド紙幣になった。紙幣には1936年の論文の数式や、ボンブの設計図、そして「これは来るべきものの予告にすぎない」という彼の言葉が刻まれている。発行日は6月23日、彼の誕生日だった。</li></ul><p>計算機科学で最も権威のある賞の名前も、「チューリング賞」だ。コンピュータのノーベル賞と呼ばれるその賞が、彼の名を冠している。</p></section><section class="card"><h2>締めに —— 熊八の基礎の基礎</h2><p>情報コーナーの辞典では、チューリングの名前が何度も出てくる。チューリングマシンの項目にも、暗号の項目にも、AI の項目にも、「考え出した人」として。</p><p>それは偶然ではない。チューリングは「計算とは何か」を定義し、「機械は考えられるか」と問いかけ、戦争の暗号を解き、そして自分の国に裁かれて死んだ。その問いと、その人生の両方が、いまのコンピュータと AI の土台になっている。</p><p>あなたがスマホで何かを計算するとき、AI と話すとき、その下ではチューリングの定義した機械が動いている。そして「機械は考えられるか」という問いは、まだ終わっていない。情報という分野は、この問いを抱えたまま進んでいく。</p></section>
+<section class="card"><h2>関連項目</h2><p><a href="./">情報ツール集トップへ戻る</a></p></section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>
+    <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
+    <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
+  </div>
+  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+</footer>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script src="../kumagames.js"></script>
+<div class="pp-overlay" data-pp-overlay>
+  <div class="pp-dialog privacy-policy" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+    <div class="pp-scroll">
+      <h2 id="ppTitle">プライバシーポリシー</h2>
+      <p>当サイト「情報ツール集」は、個人を特定する情報を収集しません。</p>
+      <p><strong>入力データについて：</strong>ツールに入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。ツールによっては、入力内容や設定を、お使いのブラウザの localStorage にのみ保存する場合があります。</p>
+      <p><strong>広告について：</strong>当サイトは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。パーソナライズ広告は、Google の「広告設定」から無効にできます。</p>
+      <p><strong>アクセス解析について：</strong>当サイトは、アクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用してサイトの利用状況を収集しますが、個人を特定する情報は含まれません。</p>
+      <p><strong>免責事項：</strong>計算結果や占い結果は目安・娯楽であり、実際の料金や判断は各事業者・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+      <p><strong>お問い合わせ：</strong>当サイトは個人運営のツールサイトです。</p>
+      <p>制定日：2026年11月15日</p>
+    </div>
+    <div class="pp-actions">
+      <div class="pp-btn-row">
+        <button type="button" class="pp-close-btn" data-pp-close>閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../policy-snippet.js"></script>
+</body>
+</html>
