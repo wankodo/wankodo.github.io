@@ -57,6 +57,14 @@ footer{max-width:860px;margin:0 auto;padding:0 14px 30px}
 .credit{font-size:12px;color:var(--mut);text-align:center;margin:4px 0}
 ul.policy{margin:0 0 10px;padding-left:20px;font-size:14px}
 ul.policy li{margin-bottom:4px}
+/* 分野セクションの折りたたみ */
+.card h2.fold-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fold-btn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.fold-btn:hover{border-color:var(--amber)}
+.fold-btn .chev{display:inline-block;transition:transform .2s}
+section.card.folded .fold-body{display:none}
+body.searching section.card.folded .fold-body{display:block}
+.fold-all{margin:10px 0 0}
 </style>
 <style>
 /* プライバシーポリシー（共通・移動サイトと同一文面/同一流儀） */
@@ -86,6 +94,7 @@ ul.policy li{margin-bottom:4px}
     <p>名前やキーワードで、全サイトのツールを横断して探せます。</p>
     <input type="search" class="search" id="toolSearch" placeholder="例：電車、帳簿、保険、タロット、王" aria-label="ツールを検索">
     <p id="searchInfo"></p>
+    <p class="fold-all"><button type="button" class="fold-btn" id="foldOpenAll">全部開く</button> <button type="button" class="fold-btn" id="foldCloseAll">全部閉じる</button></p>
   </section>
 
   <section class="card">
@@ -716,6 +725,62 @@ ul.policy li{margin-bottom:4px}
   function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
   btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
   sync();
+})();
+</script>
+<script>
+/* 分野セクションの折りたたみ（初期状態は閉。開閉状態は端末に保存。検索中は自動で開く） */
+(function(){
+  var KEY='yorozu_fold_v1';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+  var secs=Array.prototype.filter.call(document.querySelectorAll('section.card'),function(sec){return sec.querySelector('.tools')});
+  secs.forEach(function(sec,i){
+    var h2=sec.querySelector('h2');
+    var name=h2.textContent.trim();
+    var body=document.createElement('div');
+    body.className='fold-body';
+    body.id='fold-body-'+i;
+    var node=h2.nextSibling;
+    while(node){var next=node.nextSibling;body.appendChild(node);node=next;}
+    sec.appendChild(body);
+    h2.classList.add('fold-head');
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='fold-btn';
+    btn.setAttribute('aria-controls',body.id);
+    function render(){
+      var open=!sec.classList.contains('folded');
+      btn.setAttribute('aria-expanded',String(open));
+      btn.innerHTML=(open?'閉じる':'開く')+' <span class="chev" style="transform:rotate('+(open?180:0)+'deg)">\u25be</span>';
+    }
+    if(!saved[name])sec.classList.add('folded');
+    render();
+    btn.addEventListener('click',function(){
+      sec.classList.toggle('folded');
+      saved[name]=!sec.classList.contains('folded');
+      save();render();
+    });
+    h2.appendChild(btn);
+    sec._foldName=name;
+    sec._foldRender=render;
+  });
+  function setAll(open){
+    secs.forEach(function(sec){
+      sec.classList.toggle('folded',!open);
+      saved[sec._foldName]=open;
+      sec._foldRender();
+    });
+    save();
+  }
+  var bo=document.getElementById('foldOpenAll');
+  var bc=document.getElementById('foldCloseAll');
+  if(bo)bo.addEventListener('click',function(){setAll(true)});
+  if(bc)bc.addEventListener('click',function(){setAll(false)});
+  var input=document.getElementById('toolSearch');
+  if(input)input.addEventListener('input',function(){
+    document.body.classList.toggle('searching',!!input.value.trim());
+  });
 })();
 </script>
 </body>
