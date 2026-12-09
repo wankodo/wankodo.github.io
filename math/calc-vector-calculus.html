@@ -151,6 +151,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inH">r2（R の y の係数）<span class="fl-note"> 数値</span></label><input type="number" id="inH" inputmode="decimal" placeholder="例：0"></div>
 <div class="field"><label for="inI">r3（R の z の係数）<span class="fl-note"> 数値</span></label><input type="number" id="inI" inputmode="decimal" placeholder="例：1"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">この計算機は1次式（線形）のベクトル場専用です。線形の場では発散と回転は場所によらない定数になります。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>ベクトル解析、発散と回転</h2><p>発散 div F は、ベクトル場がその点からどれだけ湧き出しているかを、回転 rot F はどれだけ渦を巻いているかを表します。流体の流れや電磁場の記述で中心的な役割を果たし、マクスウェル方程式もこの言葉で書かれます。線形のベクトル場では、発散と回転は場所によらない定数になります。</p><p>ベクトル場 F＝(P, Q, R) の各成分が1次式の場合の9つの係数を入れると、発散と回転が手順つきで表示されます。発散は p1＋q2＋r3 という対角成分の和です。回転は3成分のベクトルとして示され、渦の軸の向きを表します。9つの係数は、3つの成分関数の係数を順に入力します。対角成分の和が発散になることを、手順で確認できます。回転は3成分のベクトルとして表示されます。</p><p>この計算機は線形のベクトル場専用です。一般の場では発散と回転は点ごとに変わる関数になります。回転の各成分の符号の並びは間違えやすいところで、成分の対応を手順で確認してください。発散が0の場は湧き出しがないことを意味します。発散は対角成分の和であり、行列のトレースと同じ形をしています。回転がゼロベクトルの場は、渦のない場を表します。線形の場では発散と回転が定数になるため、場全体の性格が一目で分かります。</p></section>
 <a class="linkcard" href="vector-calculus.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">ベクトル解析（発散・回転）の考え方、発散と回転の公式、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -160,7 +161,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>
