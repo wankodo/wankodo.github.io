@@ -195,6 +195,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。気体定数は R ＝ 8.31×10<sup>3</sup> Pa・L/(mol・K)（＝ 8.31 J/(mol・K)）を使い、数値は有効数字3〜4桁を目安に表示します。ファンデルワールスの式は実在気体の近似式で、臨界点の近くや液化が始まる条件では誤差が大きくなります。体積を求めるモードでは三次方程式を数値計算で解き、気体として意味のある最も大きい解を表示します。</p>
 </section>
 
+<section class="card">
+<h2>実在気体のずれを直すファンデルワールスの式</h2>
+<p>理想気体の式は、分子に大きさがなく、分子間に力が働かないという仮定の上に成り立っています。実際の気体では、分子同士の引力が圧力を下げ、分子自体の体積が自由に動ける空間を狭めます。この2つの補正を入れたのがファンデルワールスの式で、高圧で圧縮したガスや、液化に近い条件での振る舞いをよりよく表します。定数 a・b は気体の種類ごとに決まります。</p>
+<p>定数 a [Pa・L²/mol²] と b [L/mol]、物質量 n [mol]、体積 V [L]、温度 T [K]、圧力 p [Pa] のうち求めたい量以外を入力します。結果には理想気体の式での値と、圧縮因子 Z＝pV÷(nRT) も表示されます。Z が1から離れるほど、理想気体からのずれが大きいことを示します。引力の補正が効くと圧力は理想気体より低めに出ます。</p>
+<p>ファンデルワールスの式も近似であり、臨界点の近くや液化が始まる条件では誤差が大きくなります。定数 a・b の単位系は資料によって異なるため、Pa・L 単位の値であることを確認してください。体積を求めるモードでは三次方程式を数値計算で解き、気体として意味のある最も大きい解を表示します。物質量が少ない・温度が高い条件では、理想気体の式で十分な場合も多くあります。</p>
+</section>
+
 <a class="linkcard" href="real-gases-van-der-waals.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">実在気体とファンデルワールスの式の公式・考え方・例題、代表気体の a・b の表と、高圧ガスや超臨界二酸化炭素など「現場での使われ方」を解説しています。</span>
@@ -207,7 +214,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

@@ -186,6 +186,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。標準状態（イオン濃度 1 mol/L、25 ℃）での値で、ファラデー定数は F ＝ 9.65×10<sup>4</sup> C/mol を使います。小数が出る場合は小数第4位まで表示します（非常に大きい・小さい値は指数表記）。濃度が標準状態と異なる場合、実際の電位はネルンストの式でずれるため、この計算の値とは異なることがあります。</p>
 </section>
 
+<section class="card">
+<h2>標準電極電位で電池の起電力を予測する</h2>
+<p>金属をそのイオンの水溶液に浸すと、金属の種類ごとに決まった電位が生じます。標準水素電極を0 V として測った値が標準電極電位 E° で、亜鉛は−0.76 V、銅は+0.34 V です。2つの電極を組み合わせれば、その差が電池の標準起電力になります。イオン化傾向の順序は、この電位の大小として定量化されます。金属の腐食のしやすさの予測にも使われます。</p>
+<p>正極と負極の E° [V] を入力すると起電力 E°cell＝E°（正極）−E°（負極）が求まります。ダニエル電池なら0.34−(−0.76)＝1.10 V です。起電力と授受される電子の数 n からは、ΔG°＝−nFE°cell で標準ギブズエネルギー変化も計算できます。ファラデー定数は F＝9.65×10⁴ C/mol です。起電力が正なら、その向きの反応は自発的です。</p>
+<p>E° は還元反応として表した値であり、酸化反応として書く場合は符号が逆になります。正極と負極を取り違えると起電力の符号が反転します。また標準状態（イオン濃度1 mol/L、25℃）での値なので、濃度が異なる実際の電池ではネルンストの式による補正が必要です。起電力の大きさと反応の速さは別であり、電位差があっても反応が遅い組み合わせもあります。</p>
+</section>
+
 <a class="linkcard" href="standard-electrode-potential.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">標準電極電位の表の読み方、標準水素電極を 0 V とする約束、起電力と ΔG° の関係や、電池設計・防食など「現場での使われ方」を解説しています。</span>
@@ -198,7 +205,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

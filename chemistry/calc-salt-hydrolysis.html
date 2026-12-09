@@ -181,6 +181,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。pH は小数第2位まで、濃度は有効数字3桁程度で表示します。水のイオン積は Kw ＝ 1.0×10⁻¹⁴ (mol/L)²（25 ℃）を使っています。[OH⁻] ≒ √(Kw/Ka × C)、[H⁺] ≒ √(Kw/Kb × C) の近似式による計算で、加水分解する割合がごく小さい前提です。非常に薄い水溶液や、弱酸＋弱塩基の塩には使えません。</p>
 </section>
 
+<section class="card">
+<h2>塩の水溶液が酸性・塩基性になる理由</h2>
+<p>酢酸ナトリウムの水溶液は塩基性、塩化アンモニウムの水溶液は酸性を示します。これは、弱酸や弱塩基からできたイオンが水と反応して、水酸化物イオンや水素イオンを生じるためです。この反応を加水分解といいます。強酸と強塩基の塩である塩化ナトリウムでは、どちらのイオンも水と反応しないため中性になります。塩の液性は、もとの酸と塩基の強弱で決まります。</p>
+<p>塩のモル濃度 C [mol/L] と、元の弱酸の電離定数 Ka または弱塩基の Kb [mol/L] を入力します。酢酸の Ka は1.8×10⁻⁵ mol/L、アンモニアの Kb も1.8×10⁻⁵ mol/L です。水のイオン積 Kw＝1.0×10⁻¹⁴ (mol/L)²（25℃）を使い、[OH⁻]≒√(Kw/Ka×C) などの近似式で pH を求めます。弱酸由来の塩では pH が7より大きく、弱塩基由来では7より小さくなります。</p>
+<p>近似式は加水分解する割合がごく小さい前提で、非常に薄い溶液では pH が7に近づくため誤差が目立ちます。弱酸と弱塩基の両方からできた塩では、Ka と Kb の大小で液性が決まり、この計算機の形は使えません。また炭酸ナトリウムのように多段階の加水分解をする塩では、扱いがさらに複雑になります。Ka・Kb は指数表記（1.8e-5）でも入力できます。</p>
+</section>
+
 <a class="linkcard" href="salt-hydrolysis.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">塩の加水分解と液性の公式・考え方・例題と、石けん水が塩基性になる理由など「現場での使われ方」を解説しています。</span>
@@ -193,7 +200,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

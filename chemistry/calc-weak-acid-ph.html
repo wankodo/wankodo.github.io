@@ -183,6 +183,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。pH・pOH は小数第2位まで表示します。水のイオン積は Kw ＝ 1.0×10⁻¹⁴ (mol/L)²（25 ℃）を使っています。近似式は電離度 α が小さい（目安 0.05 以下）ときに成り立つ式で、α が大きいときは厳密解の値を採用してください。どちらの解法でも水自身の電離は考えていないため、極端に薄い溶液では実際の pH はこの計算値より 7 に近づきます。</p>
 </section>
 
+<section class="card">
+<h2>弱酸の pH は濃度と Ka の両方で決まる</h2>
+<p>酢酸のような弱酸は一部しか電離しないため、同じ濃度でも塩酸より pH が高くなります。電離の程度は電離定数 Ka で表され、水素イオン濃度は近似式 [H⁺]≒√(Ka・C) で見積もれます。弱塩基のアンモニア水でも同様に、Kb から水酸化物イオン濃度を求めます。食品や洗剤の pH を考えるとき、含まれる酸・塩基の量だけでなく強弱も効いてくるのはこのためです。</p>
+<p>モル濃度 C [mol/L] と電離定数 Ka または Kb [mol/L] を入力します。Ka・Kb は1.8e-5のような指数表記で入れられます。結果には近似式による値と、二次方程式による厳密解の両方が表示されます。水のイオン積は Kw＝1.0×10⁻¹⁴ (mol/L)²（25℃）で、pH＋pOH＝14を使います。pKa から Ka への換算モードもあります。</p>
+<p>近似式が成り立つのは電離度 α が小さい（目安0.05以下）場合で、α が大きいときは厳密解を採用してください。極端に薄い溶液では水自身の電離が効いて、実際の pH は計算値より7に近づきます。Ka と Kb の取り違えや、pKa をそのまま Ka として入力する誤りも起こりやすいところです。弱酸の塩の溶液では加水分解が関わるため、この計算とは別の扱いになります。</p>
+</section>
+
 <a class="linkcard" href="weak-acid-ph.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">弱酸・弱塩基のpHの公式・考え方・例題と、水質管理や食品の品質管理など「現場での使われ方」を解説しています。</span>
@@ -195,7 +202,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>
