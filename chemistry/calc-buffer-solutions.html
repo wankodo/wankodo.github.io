@@ -186,6 +186,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。pH は小数第2位まで表示します。ヘンダーソン・ハッセルバルヒの式 pH＝pKa＋log₁₀（[塩]÷[酸]）を使い、加えた強酸・強塩基は弱酸・塩と完全に反応するものとして計算しています。加える量が塩や酸の量以上になると緩衝作用は失われるため、その場合は結果にその旨を表示します。</p>
 </section>
 
+<section class="card">
+<h2>pH が動きにくい緩衝液の仕組み</h2>
+<p>血液の pH がほぼ一定に保たれるのは、炭酸と炭酸水素イオンのような緩衝の仕組みがあるためです。弱酸とその塩が共存する溶液では、酸が加われば塩の陰イオンがそれを受け取り、塩基が加われば弱酸が中和するので、水素イオン濃度は大きく変わりません。実験室で pH を一定に保ちたい反応や、目薬・化粧品の pH 調整にも緩衝液が使われます。</p>
+<p>入力は弱酸の pKa と、弱酸・塩それぞれの物質量 [mol] です。同じ溶液の中では濃度の比と物質量の比が等しいため、体積を知らなくても pH＝pKa＋log₁₀（[塩]÷[酸]）で求まります。塩と酸が同量なら pH は pKa と等しく、酢酸系なら pKa＝4.74 付近になります。塩が多いほど pH は高く、酸が多いほど低くなります。</p>
+<p>緩衝作用には限界があり、加えた強酸が塩の量を超えれば、余った酸がそのまま pH を押し下げます。逆に強塩基が弱酸の量を超えた場合も同様です。また pKa から大きく離れた pH では、片方の成分が極端に少なくなり、緩衝の効きは弱くなります。加えた後のモードでは、強酸・強塩基が完全に反応するという前提で量を差し引きしている点も押さえておきましょう。</p>
+</section>
+
 <a class="linkcard" href="buffer-solutions.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">緩衝液の公式・考え方・例題と、血液の緩衝作用など「現場での使われ方」を解説しています。</span>
@@ -198,7 +205,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

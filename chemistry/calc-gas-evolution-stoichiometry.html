@@ -198,6 +198,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。小数が出る場合は、小数第4位まで表示します。体積の換算には標準状態（0 ℃、1.013×10⁵ Pa）のモル体積 22.4 L/mol を使います。標準状態でない条件の体積は求められません。反応が最後まで進み、反応物 A が全部反応する前提の計算です。</p>
 </section>
 
+<section class="card">
+<h2>反応式の係数から気体の発生量へ</h2>
+<p>炭酸カルシウムに塩酸を加えると二酸化炭素が発生しますが、その量は反応式の係数の比で決まります。反応物が何 mol 反応すれば気体が何 mol 生じるかは、係数 a と c の比そのものです。実験で気体を集める前に発生量を見積もれば、容器の大きさや試薬の量を無駄なく決められます。気体発生の演示実験や、工業的なガス製造の収支計算の基礎です。</p>
+<p>係数 a・c は単位のない数で、反応物の量は物質量 [mol]、質量 [g]、標準状態の体積 [L] のいずれかで入力できます。結果は発生する気体の物質量、標準状態での体積（22.4 L/mol で換算）、質量 [g] です。たとえば CaCO₃＋2HCl→CaCl₂＋H₂O＋CO₂ なら a＝1、c＝1 で、炭酸カルシウム1 mol から二酸化炭素1 mol、標準状態で22.4 L が生じます。</p>
+<p>この計算は反応物が全部反応しきる前提で、もう一方の反応物が不足する場合はそちらが上限になります。体積は標準状態（0℃、1.013×10⁵ Pa）での値であり、室温で集めた気体の体積は温度の分だけ大きくなります。水上置換で集めた場合は水蒸気圧の補正も必要です。係数を約分した反応式と、元の反応式で a・c の取り方が変わらないかも確認しましょう。</p>
+</section>
+
 <a class="linkcard" href="gas-evolution-stoichiometry.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">化学反応式と気体の発生量の公式・考え方・例題と、気体の捕集計画やセメント工場の排出量見積もりなど「現場での使われ方」を解説しています。</span>
@@ -210,7 +217,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

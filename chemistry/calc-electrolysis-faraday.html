@@ -178,6 +178,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。ファラデー定数は F ＝ 9.65×10<sup>4</sup> C/mol を使います。小数が出る場合は、小数第4位まで表示します（非常に大きい・小さい値は指数表記）。電極反応が1種類だけで、流れた電子がすべて目的の物質の析出に使われる前提の計算です。</p>
 </section>
 
+<section class="card">
+<h2>電気の量と析出する金属の量の比例</h2>
+<p>電気分解で電極に銅が析出する量は、流した電気の総量に比例します。電子1 mol 分の電気量がファラデー定数 F＝9.65×10⁴ C/mol で、これを橋渡しにすると、電流と時間から物質の量を計算できます。めっきの厚さの管理や、アルミニウムの電解製錬で必要な電力量の見積もりは、この比例関係が土台になっています。</p>
+<p>電流 I [A] と時間 t [秒] の積が電気量 Q [C] で、Q÷F が流れた電子の物質量 [mol] です。析出する物質1 mol あたりに必要な電子の数 z で割ると物質の物質量になり、モル質量 M [g/mol] を掛ければ質量 [g] が得られます。Cu²⁺ なら z＝2、Ag⁺ なら z＝1 というように、イオンの電荷がそのまま z になります。</p>
+<p>時間は分や時間ではなく秒で入れる約束なので、30分なら1800秒への換算を忘れると結果が60倍ずれます。また実際の電気分解では、水の電気分解など副反応に電子が回ることがあり、析出量は計算値より少なくなります。電流が途中で変動する場合は、平均電流で近似するか、区間ごとに分けて足し合わせる必要があります。析出量から逆に電気量を求めれば、電流計の校正にも応用できます。</p>
+</section>
+
 <a class="linkcard" href="electrolysis-faraday.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">電気分解とファラデーの法則の公式・考え方・例題と、電気めっきや電解精錬など「現場での使われ方」を解説しています。</span>
@@ -190,7 +197,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

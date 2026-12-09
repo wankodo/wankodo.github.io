@@ -207,6 +207,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。小数が出る場合は、小数第4位まで表示します。単位換算には 1 MJ＝1,000 kJ、1 kcal＝4.184 kJ を使い、食品エネルギーにはアトウォーター係数（たんぱく質 4 kcal/g、脂質 9 kcal/g、炭水化物 4 kcal/g）を使います。燃料は完全燃焼した前提の計算で、実際の機器の効率は含みません。</p>
 </section>
 
+<section class="card">
+<h2>燃料と食品のエネルギーを同じ物差しで</h2>
+<p>石炭や天然ガスの発熱量は質量あたり [MJ/kg] で、食品のエネルギーは kcal で表されることが多いように、エネルギーの表示は分野ごとに単位が違います。しかし本質はどちらも燃焼や代謝で取り出せる熱量であり、換算すれば比較できます。食品表示の熱量は、たんぱく質・脂質・炭水化物の量にアトウォーター係数を掛けて見積もるのが一般的です。</p>
+<p>燃料モードでは発熱量 [MJ/kg] と質量 [kg]、あるいは燃焼熱 [kJ/mol] と物質量 [mol] から総発熱量を求めます。換算モードではモル質量 [g/mol] を使って、質量あたりと物質量あたりを行き来します。食品モードの係数はたんぱく質4、脂質9、炭水化物4 kcal/g で、脂質が2倍以上のエネルギーを持つことが数値に表れます。1 kcal＝4.184 kJ の換算も表示されます。</p>
+<p>燃料の発熱量は完全燃焼を前提とした値で、実際のボイラーやエンジンでは排熱などの損失があり、取り出せる仕事はその一部です。食品エネルギーも消化吸収率の個人差や、食物繊維の扱いで実質が変わります。単位の取り違え、特に MJ と kJ の1000倍、kcal と kJ の約4倍の差は、桁の誤りとして現れやすいので、結果の大きさが常識的か確認する習慣が有効です。</p>
+</section>
+
 <a class="linkcard" href="fuel-food-energy.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">燃料の発熱量と食品エネルギーの公式・考え方・例題と、都市ガスや食品の栄養表示など「現場での使われ方」を解説しています。</span>
@@ -219,7 +226,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

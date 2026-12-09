@@ -194,6 +194,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。ファラデー定数は F ＝ 9.65×10<sup>4</sup> C/mol を使い、容量の換算は 1 mAh ＝ 3.6 C（1 Ah ＝ 3600 C）で行います。小数が出る場合は、小数第4位まで表示します（非常に大きい・小さい値は指数表記）。実際の電池では、取り出せる電気量は温度や放電電流の大きさ、電池の劣化によって変わります。</p>
 </section>
 
+<section class="card">
+<h2>電池容量 mAh を電気量に直す</h2>
+<p>スマートフォンの電池容量は mAh で表示されますが、これは「何 mA の電流を何時間流せるか」という電気量の表し方です。1 mAh は3.6 C に相当し、ファラデー定数で割れば、放電で移動する電子の物質量が分かります。鉛蓄電池では、放電に伴って負極の鉛が硫酸鉛に変わるため、電気量から反応する金属の質量まで計算できます。電池の設計や寿命の見積もりの基礎です。</p>
+<p>電流 I [A] と放電時間 t [秒] から電気量 Q [C] を求めるモード、容量 [mAh] から逆算するモード、電気量と電子数 z・モル質量 M [g/mol] から反応する金属の質量を求めるモードがあります。ファラデー定数は F＝9.65×10⁴ C/mol です。たとえば鉛蓄電池の負極 Pb→PbSO₄＋2e⁻ では z＝2、M＝207を使います。</p>
+<p>実際の電池で取り出せる電気量は、放電電流の大きさや温度、劣化の程度で変わります。大きな電流で放電すると、表示容量より早く電圧が下がることがあります。時間は秒で入力する約束なので、時間をそのまま入れると3600倍ずれる点に注意してください。mAh と Ah の1000倍の換算も、桁の誤りの原因になりやすいところです。</p>
+</section>
+
 <a class="linkcard" href="practical-batteries.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">実用電池と放電量の公式・考え方・例題と、乾電池や自動車の鉛蓄電池、リチウムイオン電池など「現場での使われ方」を解説しています。</span>
@@ -206,7 +213,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

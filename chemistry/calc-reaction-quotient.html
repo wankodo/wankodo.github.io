@@ -182,6 +182,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。小数が出る場合は小数第4位まで、非常に大きい・小さい値は仮数部×10の冪で表示します。Q と K の一致は、丸めの範囲（相対差 10<sup>−9</sup> 以下）で平衡と判定します。K は温度で変わるため、濃度を測った温度と同じ温度の K を使ってください。</p>
 </section>
 
+<section class="card">
+<h2>反応商 Q で平衡の向きを予測する</h2>
+<p>平衡定数 K は平衡時の濃度の比ですが、反応の途中では濃度の比はまだ K に達していません。現在の濃度から同じ形で計算した量が反応商 Q で、Q と K の大小を比べれば、反応がどちら向きに進んで平衡に近づくかが分かります。生成物を加えたり反応物を除いたりしたときに平衡が移動する現象も、Q と K の比較で統一的に説明できます。</p>
+<p>反応の型（A⇌B、A⇌2B、2A⇌B）を選び、現在の濃度 [A]・[B] [mol/L] と、その温度での平衡定数 K を入力します。Q＜K なら正反応が進み、Q＞K なら逆反応が進み、等しければ平衡です。係数が2の物質は濃度を2乗して計算するため、濃度の変化が Q に与える影響が大きくなります。</p>
+<p>入力する濃度は平衡時のものではなく、判定したい瞬間の値です。平衡時の濃度を入れれば Q＝K になって当然であり、予測にはなりません。K は温度で変わるため、濃度を測った温度と同じ温度の K を使う必要があります。また固体や純液体は Q の式に含めない約束であり、気体の場合は分圧で表す形もあります。単位系を K の定義に合わせることが大切です。QとKの比較は、ルシャトリエの原理を定量的に言い換えたものともいえます。</p>
+</section>
+
 <a class="linkcard" href="reaction-quotient.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">反応商と平衡の予測の公式・考え方・例題と、化学プロセスの条件調整など「現場での使われ方」を解説しています。</span>
@@ -194,7 +201,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

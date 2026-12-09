@@ -190,6 +190,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。気体定数は R＝8.31 J/(mol・K) を使い、絶対温度への換算は T [K] ＝ t [℃] ＋ 273 で行います。Ea は入力された [kJ/mol] を 1,000 倍して [J/mol] に直して計算します。数値は原則として小数第4位まで、非常に大きい・小さい値は仮数部×10の冪の形で表示します。頻度因子 A が温度で変わらない前提の計算です。</p>
 </section>
 
+<section class="card">
+<h2>温度が反応速度を跳ね上げる理由</h2>
+<p>冷蔵庫で食品の傷みが遅くなるのは、化学反応の進み方が温度に強く左右されるためです。分子が反応するには、活性化エネルギー Ea という壁を越えるだけのエネルギーを持つ衝突が必要で、温度を上げるとその条件を満たす分子の割合が急激に増えます。アレニウス式はこの増え方を指数関数で表し、「10℃上げると速度が約2倍」という経験則の裏側を定量的に説明します。</p>
+<p>Ea は [kJ/mol] で入力し、温度は ℃ で入れると絶対温度 K に換算されます。速度比 k2/k1 が2なら、温度を変えたことで反応が2倍速くなるという意味です。頻度因子 A は衝突の頻度などを含む係数で、速度定数 k と同じ単位を持ちます。Ea が大きい反応ほど、同じ温度上昇に対する速度比の変化も大きくなります。</p>
+<p>計算では Ea の kJ と J の換算が落とし穴で、気体定数 R＝8.31 J/(mol・K) とそろえるために1000倍が必要です（この計算機は自動で行います）。温度を ℃ のまま式に入れるのも典型的な誤りです。また A や Ea が温度範囲全体で一定という前提の近似であり、触媒を加えたり反応機構が変わったりすれば、そもそも別の Ea で扱う必要があります。</p>
+</section>
+
 <a class="linkcard" href="arrhenius-equation.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">活性化エネルギーとアレニウス式の公式・考え方・例題と、食品保存や加速寿命試験など「現場での使われ方」を解説しています。</span>
@@ -202,7 +209,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

@@ -236,6 +236,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。小数が出る場合は、小数第4位まで表示します。生成熱は発熱方向を負の値とする約束で計算しています。燃焼熱モードで使う生成熱は CO<sub>2</sub> が −394 kJ/mol、H<sub>2</sub>O（液）が −286 kJ/mol、H<sub>2</sub>O（気）が −242 kJ/mol（25 ℃での概数）で、酸素 O<sub>2</sub> は単体なので生成熱 0 として扱います。</p>
 </section>
 
+<section class="card">
+<h2>生成熱の表から反応熱を組み立てる</h2>
+<p>化合物1 mol が成分元素の単体から生成するときの熱が生成熱です。生成熱の表があれば、どんな反応の反応熱も「生成物の生成熱の合計−反応物の生成熱の合計」で求められます。これはヘスの法則の応用で、直接測れない反応の熱も計算できる強力な方法です。燃料の燃焼熱も、二酸化炭素と水の生成熱から逆算できます。</p>
+<p>生成熱は発熱方向を負の値 [kJ/mol] で入力します。たとえば二酸化炭素は−394、水（液）は−286、水（気）は−242です。各物質の生成熱には反応式の係数を掛けてから合計します。単体は生成熱0です。結果の ΔH が負なら発熱反応、正なら吸熱反応を意味します。燃料モードでは、燃料1 mol の燃焼で生じる CO₂ と H₂O の係数を入力します。</p>
+<p>符号の約束を取り違えるのが最大の誤りです。熱化学方程式で「＋394 kJ」と書かれる生成熱も、この計算機では−394と入力します。また水が液体か気体かで生成熱が44 kJ/mol 違うため、燃焼熱の値が資料によって異なる一因になります。係数を掛け忘れると、合計が物質の個数分だけずれるので、反応式を書き出してから入力すると確実です。生成熱の表は、物質の状態（気体・液体・固体）まで含めて確認することが大切です。</p>
+</section>
+
 <a class="linkcard" href="heat-of-formation-combustion.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">生成熱と燃焼熱の公式・考え方・例題と、燃料の発熱量表示など「現場での使われ方」を解説しています。</span>
@@ -248,7 +255,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

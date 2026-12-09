@@ -185,6 +185,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。通常は小数第4位まで、非常に大きい・小さい値は仮数部×10の冪の形で表示します。使用する定数は気体定数 R ＝ 0.0821 L・atm/(mol・K)（分圧 [atm]・濃度 [mol/L] の単位系）です。分圧や濃度を別の単位系で表した Kp・Kc には、その単位系に合った R で換算し直す必要があります。気体が理想気体として振る舞う前提の換算です。</p>
 </section>
 
+<section class="card">
+<h2>濃度で表す平衡定数と圧力で表す平衡定数</h2>
+<p>気体が関わる平衡では、濃度の代わりに分圧を使って平衡定数を表すことがあります。濃度平衡定数 Kc と圧平衡定数 Kp は、理想気体の状態方程式を通じて Kp＝Kc(RT)^Δn の関係で結ばれます。アンモニア合成のように気体の分子数が減る反応では、Δn が負になり、Kp と Kc の大小関係もそれに応じて変わります。</p>
+<p>温度は絶対温度 T [K] で入力し、気体定数は分圧 [atm]・濃度 [mol/L] の単位系に合わせた R＝0.0821 L・atm/(mol・K) を使います。Δn は生成物の気体成分の係数の和から反応物の和を引いた値で、固体や液体の係数は数えません。Δn＝0の反応では Kp＝Kc となり、温度によらず両者は一致します。</p>
+<p>最も多い誤りは、Δn に固体・液体まで含めてしまうことと、温度を ℃ のまま入れることです。また Kp・Kc の値は、圧力や濃度をどの単位で表すかによって数値が変わるため、Pa 単位の分圧で定義された Kp にはこの換算をそのまま使えません。使う資料の単位系を確認し、必要なら R の値を単位系に合わせて選び直すことが大切です。換算の前後で、平衡がどちらに偏るかという物理的な意味は変わりません。</p>
+</section>
+
 <a class="linkcard" href="equilibrium-constant-kp.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">圧平衡定数 Kp の公式・考え方・例題と、アンモニア合成など「現場での使われ方」を解説しています。</span>
@@ -197,7 +204,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

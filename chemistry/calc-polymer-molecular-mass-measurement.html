@@ -211,6 +211,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。気体定数は R ＝ 8.31×10^3 Pa・L/(mol・K) を使います。数値は通常は小数第4位まで、非常に大きい・小さい値は仮数部×10の冪で表示します。浸透圧法の式 πV ＝ （w／Mn）RT は希薄溶液での形で、実際の高分子溶液では濃度 0 への外挿（ビリアル展開）で Mn を求めます。粘度法の K・a は高分子・溶媒・温度で決まる定数で、[η] と K は同じ単位系でそろえてください。リストの要素はカンマ（,）または読点（、）で区切ってください。</p>
 </section>
 
+<section class="card">
+<h2>高分子の分子量は「平均」の取り方で変わる</h2>
+<p>高分子試料は長さの違う鎖の集まりなので、分子量は平均値で表します。分子の個数で平均した数平均分子量 Mn と、質量の重みで平均した質量平均分子量 Mw では、重い鎖の影響の受け方が違います。両者の比である多分散度 Mw/Mn は分布の広がりを示し、1に近いほど鎖の長さがそろっています。浸透圧法は Mn を、粘度法は粘度平均分子量を与えるなど、測定法ごとに得られる平均が異なります。</p>
+<p>分布モードでは分子量 Mi [g/mol] のリストと、分子数 Ni または質量 wi のリストをカンマ区切りで入力します。浸透圧法では浸透圧 π [Pa]、試料の質量 w [g]、溶液の体積 V [L]、絶対温度 T [K] から Mn を求めます。粘度法では固有粘度 [η] とマルク・ハウウィンク定数 K・a を入力します。Mw は Mn 以上になり、等しくなるのは分布が単一の場合だけです。</p>
+<p>浸透圧法の式 πV＝(w/Mn)RT は希薄溶液での形で、実際は濃度0への外挿が必要です。粘度法の定数 K・a は高分子・溶媒・温度の組み合わせごとに決まるため、条件の違う値を流用できません。[η] と K の単位系をそろえることも必須です。リストの要素数が2つの欄で一致しているかも、入力時の確認点になります。</p>
+</section>
+
 <a class="linkcard" href="polymer-molecular-mass-measurement.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">高分子の分子量測定の公式・考え方・例題と、樹脂の品質管理など「現場での使われ方」を解説しています。</span>
@@ -223,7 +230,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

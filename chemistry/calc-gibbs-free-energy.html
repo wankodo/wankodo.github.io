@@ -186,6 +186,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。小数が出る場合は、小数第4位まで表示し、非常に大きい・小さい値は仮数部×10の冪の形で表示します。気体定数は R ＝ 8.3 J/(mol・K) を使います。ΔH と ΔS は温度によらず一定として計算しているため、境目の温度などが実際の反応条件とずれる場合があります。</p>
 </section>
 
+<section class="card">
+<h2>反応が自発的に進むかどうかを決めるΔG</h2>
+<p>発熱反応は進みやすく、乱雑さが増える反応も進みやすい。この2つの傾向を1つの数値にまとめたのがギブズエネルギー変化 ΔG＝ΔH−TΔS です。氷が室温で溶けるのは吸熱でもエントロピーの増加が勝つためであり、温度が下がると逆転します。ΔG の符号は、反応が自発的に進む方向を予測する判定基準として、化学のあらゆる場面で使われます。</p>
+<p>ΔH は [kJ/mol]、ΔS は [J/(mol・K)]、温度 T は絶対温度 [K] で入力します。ΔG が負なら正反応が自発的、正なら逆反応が自発的、0なら平衡です。「境目の温度」モードでは ΔG＝0 になる温度を求め、ΔH と ΔS の符号の組み合わせによっては、どの温度でも自発的、あるいは決して自発的にならない場合があることも表示されます。ΔG° から平衡定数 K への換算もできます。</p>
+<p>単位の混在が最大の落とし穴で、ΔS の J を kJ に直さずに ΔH と引き算すると1000倍の誤差になります（この計算機は自動で換算します）。また ΔG が負でも反応が速いとは限らず、活性化エネルギーが高ければ見かけ上進まないことがあります。ΔH と ΔS を温度によらない定数とみなす近似のため、境目の温度は目安として読むのが適切です。</p>
+</section>
+
 <a class="linkcard" href="gibbs-free-energy.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">エンタルピー・エントロピー・ギブズエネルギーの公式・考え方・例題と、製鉄や燃料電池など「現場での使われ方」を解説しています。</span>
@@ -198,7 +205,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

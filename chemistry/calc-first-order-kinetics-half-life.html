@@ -192,6 +192,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。自然対数の定数として ln2 ＝ 0.693147… を使います。小数が出る場合は原則として小数第4位まで表示し、非常に大きい・小さい値は仮数部×10の冪の形で表示します。一次反応（速度 ＝ k[A]）であることが前提の計算で、時間の単位は k の単位とそろえてください。</p>
 </section>
 
+<section class="card">
+<h2>半減期で読む一次反応の減り方</h2>
+<p>放射性物質の崩壊や、体内での薬の代謝のように、残っている量に比例した速さで減る反応を一次反応といいます。この場合、量が半分になるまでの時間（半減期）は、初めの量によらず一定です。半減期を1回過ぎれば残りは2分の1、2回で4分の1というように、指数関数的に減っていきます。年代測定や薬の投与間隔の考え方は、この性質に基づいています。</p>
+<p>速度定数 k は時間の逆数の単位（例：min⁻¹）を持ち、半減期 t½＝ln2÷k で求まります。入力する時間 t は k の単位に合わせ、k が min⁻¹ なら分で入れてください。残存率が50%になる時刻が半減期そのもので、残存濃度は初濃度 [A]₀ [mol/L] に残存率を掛けた値です。k が大きいほど半減期は短く、速く減ります。</p>
+<p>半減期が初濃度によらないのは一次反応だけの特徴で、二次反応などでは成り立ちません。反応次数を確認せずに半減期の式を使うと、予測が大きく外れます。また時間の単位を k とそろえない誤りも頻発します。さらに、温度が変われば k 自体が変わるため、測定条件の違う k を持ち込む場合は注意が必要です。残存率の対数を時間に対して描くと直線になることが、一次反応の確認方法になります。</p>
+</section>
+
 <a class="linkcard" href="first-order-kinetics-half-life.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">一次反応と半減期の公式・考え方・例題と、医薬品の体内消失や農薬の分解など「現場での使われ方」を解説しています。</span>
@@ -204,7 +211,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

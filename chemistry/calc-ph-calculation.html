@@ -178,6 +178,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。pH は小数第2位まで表示します。水のイオン積は Kw ＝ 1.0×10⁻¹⁴ (mol/L)²（25 ℃）を使っています。強酸・強塩基（1価）が完全に電離する前提の計算で、弱酸・弱塩基には使えません。希釈モードでは水自身の電離を考えていないため、計算結果が pH 7 を超える場合はその旨を結果に注記します（酸を薄めても塩基性にはなりません）。</p>
 </section>
 
+<section class="card">
+<h2>pH は水素イオン濃度の対数表示</h2>
+<p>水溶液の酸性・塩基性の強さは、水素イオン濃度 [H⁺] で決まりますが、その値は10⁻¹から10⁻¹⁴ mol/L まで桁が大きく変わります。そこで −log₁₀[H⁺] と対数を取った pH が使われます。pH が1下がると水素イオン濃度は10倍になります。水質管理や土壌の酸度調整、プールの水の管理など、pH は身近な場面で日常的に測られる指標です。</p>
+<p>強酸（1価）のモル濃度 C [mol/L] を入力すると、完全電離の前提で [H⁺]＝C として pH を求めます。強塩基では [OH⁻] から pOH を経由し、pH＋pOH＝14の関係を使います。水のイオン積は Kw＝1.0×10⁻¹⁴ (mol/L)²（25℃）です。たとえば0.01 mol/L の塩酸は pH 2、0.01 mol/L の水酸化ナトリウムは pH 12になります。希釈モードでは希釈倍率も入力します。</p>
+<p>この計算は強酸・強塩基（1価）が完全に電離する前提で、酢酸のような弱酸には使えません。また硫酸のような2価の酸では、水素イオン濃度の扱いが変わります。極端に薄い酸では水自身の電離が無視できなくなり、pH は7を超えずに7へ近づきます。酸を薄めて塩基性になることは決してない、という結果の読み方が大切です。温度が変われば Kw も変わり、中性の pH も7からずれます。</p>
+</section>
+
 <a class="linkcard" href="ph-calculation.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">pHの計算の公式・考え方・例題と、水質管理や土壌の酸度調整など「現場での使われ方」を解説しています。</span>
@@ -190,7 +197,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

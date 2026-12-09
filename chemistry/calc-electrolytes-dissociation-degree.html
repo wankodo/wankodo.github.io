@@ -182,6 +182,13 @@ gtag('config', 'G-QQ4435VBMK');
 <p class="note">計算結果は目安です。数値は有効数字3〜4桁を目安に丸め、小さい値は仮数部×10の冪の形で表示します。電離度 α は割合（0〜1）で入力してください。電離定数 Ka は温度によって変わる値で、この計算機では入力された α と C から式 Ka ＝ Cα² ÷ (1 − α) で求めます。</p>
 </section>
 
+<section class="card">
+<h2>電離度は「どれだけイオンになったか」の割合</h2>
+<p>塩化ナトリウムは水中でほぼ完全にイオンに分かれますが、酢酸は一部しか電離しません。この割合を表すのが電離度 α で、強電解質と弱電解質の違いを数値化します。α は物質だけで決まる定数ではなく、濃度や温度でも変わります。同じ酢酸でも薄い溶液ほど α は大きくなり、電気伝導度や凝固点降下の測定から α を見積もる実験も行われます。</p>
+<p>濃度 C [mol/L] と α（0〜1の無次元量）から、生じたイオンの濃度 Cα [mol/L] が求まります。逆にイオン濃度が分かれば α＝イオン濃度÷C です。弱酸 HA では電離定数 Ka＝Cα²÷(1−α) も計算でき、α が小さいほど分母は1に近づきます。α＝0.01は、100個の分子のうち1個だけが電離している状態を意味します。</p>
+<p>α をパーセントの数値（1%なら1）で入れてしまうと、結果が100倍ずれるので、必ず割合の形で入力してください。またこの計算は1価の酸・塩基を前提としており、硫酸のように段階的に電離する物質では単純な式が当てはまりません。濃い溶液ではイオン同士の相互作用で、見かけの電離度が下がることもあります。Ka は温度で変わるため、比較するときは温度条件をそろえましょう。</p>
+</section>
+
 <a class="linkcard" href="electrolytes-dissociation-degree.html">
 <span class="lc-t">解法の解説を読む →</span>
 <span class="lc-d" style="display:block;">電解質と電離度の公式・考え方・例題と、電池の電解液や水質管理など「現場での使われ方」を解説しています。</span>
@@ -194,7 +201,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>
