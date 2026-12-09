@@ -149,6 +149,23 @@ gtag('config', 'G-QQ4435VBMK');
 <a class="linkcard" href="second-order-ode.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">二階線形微分方程式の考え方、特性方程式による解き方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">二階線形微分方程式計算機の使い方</summary>
+<p style="line-height:1.8;margin:10px 0;">この計算機は「y'' ＋ p y' ＋ q y ＝ 0 の一般解を求めます」という作りです。「p（y' の係数） 実数」、「q（y の係数） 実数」の各欄へ手元の値を入れ、「計算する」を押すと結果が表示されます。欄の並びは式の中の量の並びに対応しているので、上から順に埋めるのが自然な進め方です。</p>
+<p style="line-height:1.8;margin:10px 0;">結果の読み方で迷ったら、解説記事側の例題と見比べる手があります。同じ種類の値を「p（y' の係数） 実数」、「q（y の係数） 実数」へ入れれば、二階線形微分方程式の手計算と計算機の出力がどう対応するか確かめられます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">裏側で何を計算しているか（二階線形微分方程式）</summary>
+<p style="line-height:1.8;margin:10px 0;">仕組みを一言で言えば、「p（y' の係数） 実数」、「q（y の係数） 実数」の値を二階線形微分方程式の定義・公式へ当てはめ、条件判定と計算を順に進めるものです。本文では「特性方程式 r² ＋ p r ＋ q ＝ 0 の判別式 D ＝ p² − 4q によって、異なる実数根・重根・複素根の3つの場合に分け、一般解を表示します」という形が示されています。条件判定の段があるため、値によっては答えの形自体が変わります。</p>
+<p style="line-height:1.8;margin:10px 0;">条件によって結果の種類が変わるのは二階線形微分方程式の性質そのものです。答えが一つでない、あるいは存在しないと示された場合は故障ではなく、入力された条件に対する正直な判定として読んでください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">二階線形微分方程式を過信しないための確認</summary>
+<p style="line-height:1.8;margin:10px 0;">結果が出ない、あるいは想定と違う形で出る場合、計算機の不具合より条件不一致のほうが多いものです。解説節でも「減衰しながら振動するか、振動せずに戻るかは、判別式の符号で決まります」と触れられています。「p（y' の係数） 実数」、「q（y の係数） 実数」の条件を読み直してから再入力してみてください。</p>
+<p style="line-height:1.8;margin:10px 0;">最終的には、計算機の結果と解説記事の手順が一致して初めて安心できます。二階線形微分方程式で食い違いが残る場合は、記事側の条件の記述を正として入力を見直してください。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

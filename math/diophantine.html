@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>最大公約数を求めるユークリッドの互除法や、割り算の余りを扱う合同式の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="number-bases.html">記数法</a></li><li><a href="chinese-remainder.html">中国剰余定理の解き方</a></li><li><a href="recurring-decimal.html">循環小数を分数に直す</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">この一次不定方程式のページ、どこから読むか</summary>
+<p style="line-height:1.8;margin:10px 0;">上から順に読むのが基本形ですが、一次不定方程式を既に触ったことがある人は「公式・考え方」の小見出しだけ拾い読みしても十分です。初めての人は「「○円の品物と△円の品物を合わせてちょうど□円にする買い方は何通りか」という金額合わせの問題」、「2種類の箱や袋で、総個数や総重量をちょうど目標値にする組み合わせの問題」から入り、手順と例題を往復しながら進むと置いていかれません。</p>
+<p style="line-height:1.8;margin:10px 0;">「考え出した人」の節は一次不定方程式の来歴を知るための読み物で、計算そのものには必須ではありません。逆に「硬貨・切手の金額合わせ」、「荷物の積み合わせ」の話は、方法の使いどころを具体的にイメージする助けになるので、例題の後に一度目を通す価値があります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">仕組みの見取り図（一次不定方程式）</summary>
+<p style="line-height:1.8;margin:10px 0;">一次不定方程式の仕組みは、「公式・考え方」という切り口で段階を追う構成になっています。本文中では「拡張ユークリッドの互除法で a x ＋ b y ＝ d の解を1つ求める。 互除法の各割り算を記録し、余り＝割る数−商×割られる数の形で逆向きに代入していく」という形で示されている箇所が、その核にあたります。式や定義を暗記するより、どの量を何に置き換えているのかを追うほうが応用が利きます。</p>
+<p style="line-height:1.8;margin:10px 0;">「解き方の手順」の「d ＝ gcd(a, b) を求め、c が d で割り切れるか確認する」、「拡張ユークリッドの互除法で a x ＋ b y ＝ d の解を1つ求める」、「両辺を c/d 倍して、もとの方程式の特殊解 (x 0 , y 0 ) を得る」という並びは、その仕組みを作業に落としたものです。手順を丸暗記するのではなく、各段が「公式・考え方」のどの考え方に対応するか結び付けると、一次不定方程式の変形問題にも対応できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">一次不定方程式を自分の問題に当てはめる前に</summary>
+<p style="line-height:1.8;margin:10px 0;">特に「d ＝ gcd(a, b) を求め、c が d で割り切れるか確認する」、「拡張ユークリッドの互除法で a x ＋ b y ＝ d の解を1つ求める」、「両辺を c/d 倍して、もとの方程式の特殊解 (x 0 , y 0 ) を得る」の最初の段を省略すると、後段の計算が正しくても答えがずれることがあります。この点は一次不定方程式の読み飛ばしやすい所ですが、実は答えが存在するか、どの形で出るかを決める境目です。例題と自分の問題で条件が同じかどうか、必ず照合してください。</p>
+<p style="line-height:1.8;margin:10px 0;">答えの形にも目を向けてください。一次不定方程式では、解の個数や符号、単位の付き方そのものが意味を持ちます。数値だけ写して終わりにせず、「何が何個出たのか」まで言葉にすると理解が残ります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

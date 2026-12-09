@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>試行の回数と確率から回数の分布を考える二項分布や、平均とばらつきで確率を読む期待値・分散、正規分布の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="distributions.html">二項分布・正規分布</a></li><li><a href="entropy.html">情報量とエントロピー</a></li><li><a href="conditional-probability.html">条件付き確率</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ポアソン分布と指数分布：まず押さえる順番</summary>
+<p style="line-height:1.8;margin:10px 0;">いきなり公式へ飛ぶより、冒頭の「どんな問題に使うか」で「1時間に平均 λ 件起こる出来事が、ちょうど k 件起こる確率を求める問題」、「出来事が k 件以下（または k 件以上）起こる累積確率を求める問題」といった場面に自分の問題が重なるか確かめるのが近道です。重なれば、その先の「公式・考え方」から「解き方の手順」へ進む順番がそのままポアソン分布と指数分布の解法の流れになります。</p>
+<p style="line-height:1.8;margin:10px 0;">後半の「現場での使われ方」にある「コールセンターの人員配置と待ち行列」、「故障予測と信頼性工学」は、ポアソン分布と指数分布が教科書の外でどう働くかを示す部分です。解き方を覚える段階では飛ばしても支障ありませんが、なぜこの方法が要るのか腑に落ちないときに戻ると効きます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページが説明しているポアソン分布と指数分布の仕組み</summary>
+<p style="line-height:1.8;margin:10px 0;">見取り図として言うと、ポアソン分布と指数分布は「1時間に平均 λ 件起こる出来事が、ちょうど k 件起こる確率を求める問題」、「出来事が k 件以下（または k 件以上）起こる累積確率を求める問題」という問いに対して「公式・考え方」という道具で答えるページです。本文中では「k ＝ 0 を代入すると P(X ＝ 0) ＝ e −3 × 3 0 ／ 0! ＝ e −3 ≒ 0.0498」という形で示されている箇所が、その核にあたります。道具の名前より、入力と出力が何かをはっきりさせることが仕組み理解の第一歩になります。</p>
+<p style="line-height:1.8;margin:10px 0;">関連項目の「二項分布・正規分布」、「情報量とエントロピー」と並べてみると、ポアソン分布と指数分布の守備範囲が際立ちます。似た方法との違いは、扱える条件と出てくる答えの種類にあることが多いので、境界を知ることが仕組みを知ることにつながります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ここで止まりがち：ポアソン分布と指数分布</summary>
+<p style="line-height:1.8;margin:10px 0;">注意したいのは、ポアソン分布と指数分布の方法が万能ではない点です。本文でも「ポアソン分布： 単位時間あたり平均 λ 回起こる出来事が、ちょうど k 回起こる確率は」と断られています。当てはまらない場面では「二項分布・正規分布」、「情報量とエントロピー」のような別の項目が正解になるので、方法選びの段階で立ち止まることが大切です。</p>
+<p style="line-height:1.8;margin:10px 0;">答えの形にも目を向けてください。ポアソン分布と指数分布では、解の個数や符号、単位の付き方そのものが意味を持ちます。数値だけ写して終わりにせず、「何が何個出たのか」まで言葉にすると理解が残ります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

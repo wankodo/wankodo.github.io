@@ -182,6 +182,23 @@ gtag('config', 'G-QQ4435VBMK');
   </a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">入力欄の意味と押す順番（フーリエ変換の考え方）</summary>
+<p style="line-height:1.8;margin:10px 0;">この計算機は「数字の列を入れると、離散フーリエ変換（DFT）を計算します」という作りです。「数字の列 x n ― カンマ区切りで2〜16個」の各欄へ手元の値を入れ、「DFTを計算する」を押すと結果が表示されます。欄の並びは式の中の量の並びに対応しているので、上から順に埋めるのが自然な進め方です。</p>
+<p style="line-height:1.8;margin:10px 0;">結果の読み方で迷ったら、解説記事側の例題と見比べる手があります。同じ種類の値を「数字の列 x n ― カンマ区切りで2〜16個」へ入れれば、フーリエ変換の考え方の手計算と計算機の出力がどう対応するか確かめられます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">フーリエ変換の考え方の計算の仕組み</summary>
+<p style="line-height:1.8;margin:10px 0;">裏側の計算は「フーリエ変換、信号を周波数の成分に分ける」という節の考え方に基づいています。本文では「各周波数成分 k ＝ 0〜N−1 について、X k ＝ Σ x n ・e −2πikn/N を計算し、実部・虚部・振幅 |X k | を表で表示します」という形が示されています。フーリエ変換の考え方の定義や公式をそのまま手順化したものなので、結果の各行はその考え方の各段に対応します。</p>
+<p style="line-height:1.8;margin:10px 0;">解説記事側ではフーリエ変換の考え方の使いどころや現場での応用まで扱っています。計算機で数値を出し、記事で意味を読む、という往復がこのコーナーの想定する使い方です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">つまずきやすい境目：フーリエ変換の考え方</summary>
+<p style="line-height:1.8;margin:10px 0;">解説節でも「振幅の大きさは入力の個数にも依存するため、異なる長さのデータ同士で直接比べる場合は正規化が必要です」と触れられています。この点はフーリエ変換の考え方のつまずきどころです。入力前に条件を満たすか確かめる習慣が、結果の取り違えを防ぎます。</p>
+<p style="line-height:1.8;margin:10px 0;">最終的には、計算機の結果と解説記事の手順が一致して初めて安心できます。フーリエ変換の考え方で食い違いが残る場合は、記事側の条件の記述を正として入力を見直してください。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

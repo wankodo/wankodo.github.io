@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>等比数列や等差数列の一般項、数列の和の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="recurrence.html">漸化式</a></li><li><a href="sigma.html">Σの公式</a></li><li><a href="grouped-sequences.html">群数列</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">二階線形漸化式の読み進め方</summary>
+<p style="line-height:1.8;margin:10px 0;">読み始めは結論探しではなく、「フィボナッチ数列など、前の2項の和や定数倍の和で決まる数列の一般項を求める問題」、「特性方程式の根が異なる実数・重根・複素数のどの場合かを判別して解く問題」のどれに当てはまるかの見極めから。そこが決まると「解き方の手順」の「特性方程式 x 2 ＝ p x ＋ q を解く」、「根の形に応じた一般項の型に当てはめる」、「n ＝ 0, 1 を代入し、初項 a 0 , a 1 と一致するよう C 1 , C 2 の連立方程式を解く」という並びが、二階線形漸化式の作業手順として素直に読めるようになります。</p>
+<p style="line-height:1.8;margin:10px 0;">一通り読んだ後は、計算機ページで自分の値を入れて二階線形漸化式の結果を出すか、「世代をまたぐ人口・個体数モデル」、「分割統治アルゴリズムの計算量」の事例を思い浮かべながら手順を声に出してなぞるか、どちらかで手を動かすと定着が違います。読むだけでは手順の順番が曖昧なまま残りがちです。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">公式の裏側にある考え方：二階線形漸化式</summary>
+<p style="line-height:1.8;margin:10px 0;">二階線形漸化式の根拠は「公式・考え方」の順に積み上がっています。本文中では「大きい方を φ ＝ (1 ＋ √5)/2（黄金比、約1.618）、小さい方を ψ ＝ (1 − √5)/2（約 −0.618）と置くと、一般項の型は a n ＝ C 1 φ n ＋ C 2 ψ n です」という形で示されている箇所が、その核にあたります。途中の変形や言い換えは飾りではなく、解ける形へ問題を寄せていく操作そのものなので、一行ごとに何が変わったか確認しながら読むのがおすすめです。</p>
+<p style="line-height:1.8;margin:10px 0;">例題「問題：フィボナッチ数列 a 0 ＝ 0、a 1 ＝ 1、a n+2 ＝ a n+1 ＋ a n の一般項を求め、第10項を計算せよ」は、仕組みが実際の数字でどう動くかを見せる役割です。二階線形漸化式の一般論で分かったつもりでも、例題の数値で一度追うと、条件の置き方や答えの読み取り方の細部が見えてきます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">二階線形漸化式でつまずきやすい所</summary>
+<p style="line-height:1.8;margin:10px 0;">記号や量の取り違えも二階線形漸化式の定番の落とし穴です。本文でも「「今年の個体数は去年の繁殖と一昨年の成熟個体の両方に依存する」といったモデルは、二階の漸化式で書けます」と断られています。計算に入る前に、どの文字が何を表すかを紙の端に書き出すだけで、符号や対応のミスはかなり減ります。</p>
+<p style="line-height:1.8;margin:10px 0;">急いでいるときほど、二階線形漸化式の条件確認と検算を省きたくなります。けれど省いた分はたいてい答えの取り違えとして返ってくるので、確認は手順の一部として数えておくのが結局早道です。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

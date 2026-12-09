@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>偏微分や勾配を扱う項目、微分の応用として極値を扱う項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="partial-differentiation.html">偏微分</a></li><li><a href="multiple-integrals.html">重積分</a></li><li><a href="second-order-ode.html">二階線形微分方程式</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ラグランジュ乗数法：まず押さえる順番</summary>
+<p style="line-height:1.8;margin:10px 0;">このページは「円や直線などの制約曲線の上で、関数の最大値・最小値を求める問題」、「合計や面積など、資源の総量が決まっている中での最適な配分の問題」のような場面を入口に置いています。自分の課題がそこに近いと分かったら、次は「公式・考え方」の順に考え方を追い、最後に例題で数字の動きを確かめる読み方がラグランジュ乗数法には合います。</p>
+<p style="line-height:1.8;margin:10px 0;">例題は答えだけ追わず、「目的関数 f と制約 g ＝ 0 を書き出す」、「∇f と ∇g を計算する」、「∇f ＝ λ ∇g の成分方程式と制約を連立させる」の各段が例題のどの行に対応するか指でなぞるつもりで読んでください。ラグランジュ乗数法の手順と具体例が結び付くと、数字が変わった問題にもそのまま応用できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ラグランジュ乗数法の考え方の芯</summary>
+<p style="line-height:1.8;margin:10px 0;">ラグランジュ乗数法の仕組みは、「公式・考え方」という切り口で段階を追う構成になっています。本文中では「∇f ＝ (3, 4)、g ＝ x 2 ＋ y 2 − 25 と置くと ∇g ＝ (2x, 2y) です」という形で示されている箇所が、その核にあたります。式や定義を暗記するより、どの量を何に置き換えているのかを追うほうが応用が利きます。</p>
+<p style="line-height:1.8;margin:10px 0;">「解き方の手順」の「目的関数 f と制約 g ＝ 0 を書き出す」、「∇f と ∇g を計算する」、「∇f ＝ λ ∇g の成分方程式と制約を連立させる」という並びは、その仕組みを作業に落としたものです。手順を丸暗記するのではなく、各段が「公式・考え方」のどの考え方に対応するか結び付けると、ラグランジュ乗数法の変形問題にも対応できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">間違いやすい境目――ラグランジュ乗数法</summary>
+<p style="line-height:1.8;margin:10px 0;">本文でも「制約を満たす点だけが候補になるため、ふつうの微分で ∇f ＝ 0 と置く方法はそのままでは使えません」と断られています。この点はラグランジュ乗数法の読み飛ばしやすい所ですが、実は答えが存在するか、どの形で出るかを決める境目です。例題と自分の問題で条件が同じかどうか、必ず照合してください。</p>
+<p style="line-height:1.8;margin:10px 0;">検算の習慣もラグランジュ乗数法では効きます。出た答えをもとの条件へ戻して矛盾がないか確かめる、桁や符号の見当と合うか眺める。その一手間が、計算ミスと方法ミスの切り分けになります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

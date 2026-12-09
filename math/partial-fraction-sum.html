@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>数列の和の基本である等差数列・等比数列の和の項目や、階差数列の考え方もあわせて読むと理解が深まります。部分分数分解そのものは、積分の計算でも有理関数を積分できる形に直す道具として再び登場します。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="sigma.html">Σの公式</a></li><li><a href="induction.html">数学的帰納法</a></li><li><a href="second-order-recurrence.html">二階線形漸化式</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">読み方の道しるべ（部分分数分解による和）</summary>
+<p style="line-height:1.8;margin:10px 0;">読み始めは結論探しではなく、「Σ 1/(k(k+1)) のように、分母が連続する数の積になった分数の和」、「Σ 1/(k(k+2)) のように、分母の2つの因数に差がある分数の和」のどれに当てはまるかの見極めから。そこが決まると「解き方の手順」の「分母の因数の差を確認する」、「部分分数分解する」、「k ＝ 1 から n まで並べて書く」という並びが、部分分数分解による和の作業手順として素直に読めるようになります。</p>
+<p style="line-height:1.8;margin:10px 0;">例題は答えだけ追わず、「分母の因数の差を確認する」、「部分分数分解する」、「k ＝ 1 から n まで並べて書く」の各段が例題のどの行に対応するか指でなぞるつもりで読んでください。部分分数分解による和の手順と具体例が結び付くと、数字が変わった問題にもそのまま応用できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページが説明している部分分数分解による和の仕組み</summary>
+<p style="line-height:1.8;margin:10px 0;">部分分数分解による和の根拠は「公式・考え方」の順に積み上がっています。本文中では「望遠鏡が縮むように中間が消えて端だけが残るので、Σ[k=1→n] 1/(k(k+1)) ＝ 1 − 1/(n+1) ＝ n/(n+1) となります」という形で示されている箇所が、その核にあたります。途中の変形や言い換えは飾りではなく、解ける形へ問題を寄せていく操作そのものなので、一行ごとに何が変わったか確認しながら読むのがおすすめです。</p>
+<p style="line-height:1.8;margin:10px 0;">関連項目の「Σの公式」、「数学的帰納法」と並べてみると、部分分数分解による和の守備範囲が際立ちます。似た方法との違いは、扱える条件と出てくる答えの種類にあることが多いので、境界を知ることが仕組みを知ることにつながります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">部分分数分解による和の注意点と検算のしかた</summary>
+<p style="line-height:1.8;margin:10px 0;">つまずいたら、手順の「分母の因数の差を確認する」、「部分分数分解する」、「k ＝ 1 から n まで並べて書く」のどこで止まったかを特定するのが先です。本文でも「右辺を通分すると (1/2)・((k+2) − k)/(k(k+2)) ＝ (1/2)・2/(k(k+2)) ＝ 1/(k(k+2)) となり、分子の差 2 を打ち消すために 1/2 が必要です」と断られています。止まった段が分かれば、戻るべき小見出しも「公式・考え方」の中から自然に絞れます。</p>
+<p style="line-height:1.8;margin:10px 0;">検算の習慣も部分分数分解による和では効きます。出た答えをもとの条件へ戻して矛盾がないか確かめる、桁や符号の見当と合うか眺める。その一手間が、計算ミスと方法ミスの切り分けになります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

@@ -309,6 +309,23 @@ document.getElementById("calcBtn").addEventListener("click",calc);
  </a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">迷わない入力のしかた（テイラー展開）</summary>
+<p style="line-height:1.8;margin:10px 0;">使い方は単純で、「関数」、「n（何次まで展開するか） ― 0〜15 の整数」、「x の値 ― 近似値を知りたいときだけ（空欄でも可）」に値を入れて「展開する」を押すだけです。ただしテイラー展開では欄ごとの役割がはっきり分かれているため、値を入れる前にラベルと手元の問題の量が一致しているか一度だけ照合してください。</p>
+<p style="line-height:1.8;margin:10px 0;">値を変えて何度も試せるのが計算機の強みです。テイラー展開で一つの量だけ動かして結果の変化を眺めると、式の中でその量が果たす役割が見えてきます。入力欄の近くには「関数と、展開する次数 n（x n の項まで含めます）を選んでください」という案内も置かれています。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">テイラー展開：答えが出るまでの道筋</summary>
+<p style="line-height:1.8;margin:10px 0;">テイラー展開の根拠は下部の解説節に集約されていて、計算機はその実装です。計算の前提は下部の「テイラー展開、関数を多項式で近似する」という節にまとめられています。なぜその手順になるのか知りたいときは、結果画面と解説節を行き来しながら読むのが一番の近道です。</p>
+<p style="line-height:1.8;margin:10px 0;">解説記事側ではテイラー展開の使いどころや現場での応用まで扱っています。計算機で数値を出し、記事で意味を読む、という往復がこのコーナーの想定する使い方です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">テイラー展開の注意点と条件</summary>
+<p style="line-height:1.8;margin:10px 0;">テイラー展開で最も多い失敗は、欄の対応ミスです。特に「関数」、「n（何次まで展開するか） ― 0〜15 の整数」、「x の値 ― 近似値を知りたいときだけ（空欄でも可）」の対応を取り違えると、計算自体は進んでも別の問題を解いたことになります。結果が妙だと感じたら、まず「関数」、「n（何次まで展開するか） ― 0〜15 の整数」、「x の値 ― 近似値を知りたいときだけ（空欄でも可）」へ入れた値が手元の量と一致しているか見直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">最終的には、計算機の結果と解説記事の手順が一致して初めて安心できます。テイラー展開で食い違いが残る場合は、記事側の条件の記述を正として入力を見直してください。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>確率の基本を扱う期待値・分散や、回数の分布を扱うポアソン分布と指数分布、行列の計算の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="expected-value.html">期待値</a></li><li><a href="sampling-survey.html">標本調査</a></li><li><a href="histograms.html">度数分布とヒストグラム</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">マルコフ連鎖の読み進め方</summary>
+<p style="line-height:1.8;margin:10px 0;">時間がないときは「例題」だけ先に眺めても構いません。ただしマルコフ連鎖の例題は「問題：ある場所の天気は、晴れの翌日が晴れの確率0.8、雨の翌日が晴れの確率0.3で移り変わる。今日が晴れのとき、明後日が晴れの確率を求めよ。また、定常分布を求めよ」という設定なので、設定が自分の問題と違う場合は「どんな問題に使うか」へ戻って「今日の状態から、n 日後の各状態の確率を求める問題」、「遷移行列の掛け算で分布ベクトルを更新していく問題」との距離を測り直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">途中で記号の意味を見失ったら、「公式・考え方」あたりまで戻るのが確実です。マルコフ連鎖では記号の置き方そのものが考え方の一部なので、前に戻ることは後退ではなく、むしろ本筋の読み方です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">公式の裏側にある考え方：マルコフ連鎖</summary>
+<p style="line-height:1.8;margin:10px 0;">このページが扱うのは、遷移行列で状態の移り変わりを追い、定常分布を求めるマルコフ連鎖の手順を例題で解説という範囲です。中心にあるのは「公式・考え方」で、本文中では「π 1 ＝ q ／ (1 − p ＋ q)， π 2 ＝ 1 − π 1」という形で示されている箇所が、その核にあたります。ここを押さえれば残りの節は、その応用と具体化として読めます。</p>
+<p style="line-height:1.8;margin:10px 0;">「解き方の手順」の「状態と遷移確率を整理し、遷移行列を作る」、「初期分布をベクトルで書く」、「分布に遷移行列を掛けて1ステップ進める」という並びは、その仕組みを作業に落としたものです。手順を丸暗記するのではなく、各段が「公式・考え方」のどの考え方に対応するか結び付けると、マルコフ連鎖の変形問題にも対応できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">間違いやすい境目――マルコフ連鎖</summary>
+<p style="line-height:1.8;margin:10px 0;">本文でも「ただし p ＝ 1 かつ q ＝ 0 のときは分母が0で、どちらの状態も一度入ると出られないため、定常分布は初期状態に依存して一意に決まりません」と断られています。この点はマルコフ連鎖の読み飛ばしやすい所ですが、実は答えが存在するか、どの形で出るかを決める境目です。例題と自分の問題で条件が同じかどうか、必ず照合してください。</p>
+<p style="line-height:1.8;margin:10px 0;">例題の数字を少し変えてマルコフ連鎖を解き直すのも良い確認です。条件を変えた途端に方法が破綻するなら、理解が例題の暗記に寄っている合図なので、「公式・考え方」へ戻って理由を補ってください。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

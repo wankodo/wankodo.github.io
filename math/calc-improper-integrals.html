@@ -149,6 +149,23 @@ gtag('config', 'G-QQ4435VBMK');
 <a class="linkcard" href="improper-integrals.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">広義積分の考え方、極限としての定義と p 判定、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">広義積分計算機の使い方</summary>
+<p style="line-height:1.8;margin:10px 0;">操作の流れは、値の用意、「積分の型」、「指数 p 小数も可」への入力、「計算する」の実行、結果の確認、の四段です。広義積分では最初の「値の用意」で量の対応を間違えると後段すべてがずれるので、入力前の照合に一番時間をかける価値があります。</p>
+<p style="line-height:1.8;margin:10px 0;">結果の読み方で迷ったら、解説記事側の例題と見比べる手があります。同じ種類の値を「積分の型」、「指数 p 小数も可」へ入れれば、広義積分の手計算と計算機の出力がどう対応するか確かめられます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">広義積分：答えが出るまでの道筋</summary>
+<p style="line-height:1.8;margin:10px 0;">本文では「判定の境目は、∫₀¹ x^p dx 型では p ＝ −1（p ＞ −1 で収束）、∫₁^∞ 1/x^p dx 型では p ＝ 1（p ＞ 1 で収束）です」という形が示されています。これが広義積分計算の核で、入力された値はこの関係に沿って処理されます。式のどの部分にどの欄の値が入るか対応付けると、結果の読み違いがぐっと減ります。</p>
+<p style="line-height:1.8;margin:10px 0;">解説記事側では広義積分の使いどころや現場での応用まで扱っています。計算機で数値を出し、記事で意味を読む、という往復がこのコーナーの想定する使い方です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">広義積分で間違いやすい入力</summary>
+<p style="line-height:1.8;margin:10px 0;">条件の境目にも注意が要ります。解説節でも「また、被積分関数が正の場合の話であり、符号が振動する積分では条件収束という別の現象も起こります」と触れられています。広義積分では値が境目を越えた途端に答えの種類が変わることがあるため、境目近くの入力では結果の形まで含めて確認してください。</p>
+<p style="line-height:1.8;margin:10px 0;">検算として、出た結果をもとの条件へ戻して矛盾がないか確かめる方法があります。広義積分ではその一手が、入力ミスと方法ミスの切り分けにそのまま使えます。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

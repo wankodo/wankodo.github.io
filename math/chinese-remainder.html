@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>特殊解を求める拡張ユークリッドの互除法を使う一次不定方程式や、最大公約数を求めるユークリッドの互除法の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="diophantine.html">一次不定方程式</a></li><li><a href="binomial-theorem.html">二項定理</a></li><li><a href="number-bases.html">記数法</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">中国剰余定理を初めて読む人へ</summary>
+<p style="line-height:1.8;margin:10px 0;">このページは「x ≡ a 1 (mod m 1 )、x ≡ a 2 (mod m 2 ) のような連立合同式を解く問題」、「「○で割ると△余り、□で割ると◇余る数をすべて求めよ」という余りの条件から数を復元する問題」のような場面を入口に置いています。自分の課題がそこに近いと分かったら、次は「公式・考え方」の順に考え方を追い、最後に例題で数字の動きを確かめる読み方が中国剰余定理には合います。</p>
+<p style="line-height:1.8;margin:10px 0;">一通り読んだ後は、計算機ページで自分の値を入れて中国剰余定理の結果を出すか、「RSA暗号の復号の高速化（CRT-RSA）」、「剰余数系による並列計算」の事例を思い浮かべながら手順を声に出してなぞるか、どちらかで手を動かすと定着が違います。読むだけでは手順の順番が曖昧なまま残りがちです。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">公式の裏側にある考え方：中国剰余定理</summary>
+<p style="line-height:1.8;margin:10px 0;">土台になっているのは「公式・考え方」です。中国剰余定理は一つの公式で完結する話ではなく、条件の確認から結果の解釈までが一続きになっていて、本文中では「x ＝ 8 ＋ 15t と置くと 15t ≡ −6 ≡ 1 (mod 7)」という形で示されている箇所が、その核にあたります。その一続きのどこを今読んでいるか意識すると迷子になりません。</p>
+<p style="line-height:1.8;margin:10px 0;">「解き方の手順」の「余りを 0 以上、法未満に正規化する」、「g ＝ gcd(m 1 , m 2 ) を求め、a 2 − a 1 が g で割り切れるか確認する」、「x ＝ a 1 ＋ m 1 t と置き、t の合同式を立てる」という並びは、その仕組みを作業に落としたものです。手順を丸暗記するのではなく、各段が「公式・考え方」のどの考え方に対応するか結び付けると、中国剰余定理の変形問題にも対応できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">間違いやすい境目――中国剰余定理</summary>
+<p style="line-height:1.8;margin:10px 0;">中国剰余定理で一番多いつまずきは、条件の確認を飛ばして公式へ直行することです。本文でも「余りの情報から元のデータを復元するという発想は、リード・ソロモン符号などの誤り訂正の考え方とも通じます」と断られています。自分の問題がその条件を満たすか、先に一呼吸置いて確かめてください。</p>
+<p style="line-height:1.8;margin:10px 0;">検算の習慣も中国剰余定理では効きます。出た答えをもとの条件へ戻して矛盾がないか確かめる、桁や符号の見当と合うか眺める。その一手間が、計算ミスと方法ミスの切り分けになります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

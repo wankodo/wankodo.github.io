@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <a class="linkcard" href="markov-chains.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">マルコフ連鎖の考え方、遷移行列と定常分布、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">マルコフ連鎖：まず何を入れるか</summary>
+<p style="line-height:1.8;margin:10px 0;">この計算機は「2状態のマルコフ連鎖の分布の移り変わりを求めます」という作りです。「p（状態1→状態1 の確率） 0以上1以下」、「q（状態2→状態1 の確率） 0以上1以下」、「v（初期分布で状態1にいる確率） 0以上1以下。状態1に確定なら1、状態2に確定なら0」、「n（ステップ数） 0以上50以下の整数」の各欄へ手元の値を入れ、「計算する」を押すと結果が表示されます。欄の並びは式の中の量の並びに対応しているので、上から順に埋めるのが自然な進め方です。</p>
+<p style="line-height:1.8;margin:10px 0;">値を変えて何度も試せるのが計算機の強みです。マルコフ連鎖で一つの量だけ動かして結果の変化を眺めると、式の中でその量が果たす役割が見えてきます。入力欄の近くには「遷移行列は、行が「今の状態」、列が「次の状態」です」という案内も置かれています。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">この計算機が扱うマルコフ連鎖の範囲</summary>
+<p style="line-height:1.8;margin:10px 0;">2状態マルコフ連鎖について、nステップ後の分布と定常分布を、1ステップごとの手順つきで計算する無料の計算機ですというのがこの計算機の守備範囲です。本文では「p ＝ 1 かつ q ＝ 0 のときは、どちらの状態からも出られないため定常分布は一意に決まりません」という形が示されています。範囲の外の問題を無理に入れると、数値が出ても意味を持たないことがあるので、守備範囲の確認が仕組み理解の入口になります。</p>
+<p style="line-height:1.8;margin:10px 0;">入力値の組み合わせによっては、マルコフ連鎖の特殊なケースに当たることがあります。そのとき結果の形が普段と違って見えたら、解説節の条件の話と照らすと理由が見つかります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">マルコフ連鎖で間違いやすい入力</summary>
+<p style="line-height:1.8;margin:10px 0;">結果が出ない、あるいは想定と違う形で出る場合、計算機の不具合より条件不一致のほうが多いものです。特に「p（状態1→状態1 の確率） 0以上1以下」、「q（状態2→状態1 の確率） 0以上1以下」、「v（初期分布で状態1にいる確率） 0以上1以下。状態1に確定なら1、状態2に確定なら0」、「n（ステップ数） 0以上50以下の整数」の対応を取り違えると、計算自体は進んでも別の問題を解いたことになります。「p（状態1→状態1 の確率） 0以上1以下」、「q（状態2→状態1 の確率） 0以上1以下」、「v（初期分布で状態1にいる確率） 0以上1以下。状態1に確定なら1、状態2に確定なら0」、「n（ステップ数） 0以上50以下の整数」の条件を読み直してから再入力してみてください。</p>
+<p style="line-height:1.8;margin:10px 0;">単位や表記の約束も結果の一部です。マルコフ連鎖の表示がどの単位・どの形で出ているか確認せずに使うと、値が正しくても結論がずれることがあります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

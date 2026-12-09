@@ -239,6 +239,23 @@ gtag('config', 'G-QQ4435VBMK');
   <ul><li><a href="statistical-tests.html">t検定・カイ二乗検定</a></li><li><a href="quartiles-boxplot.html">四分位数と箱ひげ図・代表値</a></li><li><a href="central-limit-theorem.html">中心極限定理</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">相関係数と回帰直線を初めて読む人へ</summary>
+<p style="line-height:1.8;margin:10px 0;">相関係数と回帰直線が要るかどうか迷ったら、まず「身長と体重、勉強時間とテストの点数など、2つの量に「関係がありそうか」を数字で確かめたいとき（相関係数）」、「散布図に点がばらついていて、全体として右上がりか右下がりか、その傾き具合を1つの値で表したいとき」という使いどころの例と手元の問題を見比べてください。合致するものがあれば「公式・考え方」、無ければ末尾の「t検定・カイ二乗検定」、「四分位数と箱ひげ図・代表値」へ回るほうが、遠回りに見えて早い読み方です。</p>
+<p style="line-height:1.8;margin:10px 0;">「考え出した人」の節は相関係数と回帰直線の来歴を知るための読み物で、計算そのものには必須ではありません。逆に「気温と電力需要の予測」、「広告費と売上の分析」の話は、方法の使いどころを具体的にイメージする助けになるので、例題の後に一度目を通す価値があります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">公式の裏側にある考え方：相関係数と回帰直線</summary>
+<p style="line-height:1.8;margin:10px 0;">土台になっているのは「公式・考え方」です。相関係数と回帰直線は一つの公式で完結する話ではなく、条件の確認から結果の解釈までが一続きになっていて、本文中では「y ＝ a ＋ bx （b ＝ S xy ÷ S xx 、a ＝ ȳ − b x̄）」という形で示されている箇所が、その核にあたります。その一続きのどこを今読んでいるか意識すると迷子になりません。</p>
+<p style="line-height:1.8;margin:10px 0;">例題「問題：5日間について、広告費 x（万円）と売上 y（万円）を調べたら、x ＝ 1, 2, 3, 4, 5、y ＝ 2, 4, 5, 4, 5 だった。相関係数と、y の x への回」は、仕組みが実際の数字でどう動くかを見せる役割です。相関係数と回帰直線の一般論で分かったつもりでも、例題の数値で一度追うと、条件の置き方や答えの読み取り方の細部が見えてきます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">間違いやすい境目――相関係数と回帰直線</summary>
+<p style="line-height:1.8;margin:10px 0;">つまずいたら、手順の「x と y の平均 x̄・ȳ を求める」、「各組について偏差 (x − x̄) と (y − ȳ) を計算する」、「S xy ・S xx ・S yy の3つを合計で求める」のどこで止まったかを特定するのが先です。本文でも「ただし、広告を増やす時期はもともと売れる時期と重なりやすいなど、見かけの相関に惑わされない注意も必要です」と断られています。止まった段が分かれば、戻るべき小見出しも「公式・考え方」の中から自然に絞れます。</p>
+<p style="line-height:1.8;margin:10px 0;">検算の習慣も相関係数と回帰直線では効きます。出た答えをもとの条件へ戻して矛盾がないか確かめる、桁や符号の見当と合うか眺める。その一手間が、計算ミスと方法ミスの切り分けになります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

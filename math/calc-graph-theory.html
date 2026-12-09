@@ -149,6 +149,23 @@ gtag('config', 'G-QQ4435VBMK');
 <a class="linkcard" href="graph-theory.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">グラフ理論の頂点・辺・重みの考え方、ダイクストラ法の手順、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">グラフ理論と最短路（ダイクストラ法）：まず何を入れるか</summary>
+<p style="line-height:1.8;margin:10px 0;">使い方は単純で、「辺リスト 1行ごとに「頂点,頂点,重み」、改行で区切る」、「始点 距離を求める出発点の頂点名」に値を入れて「計算する」を押すだけです。ただしグラフ理論と最短路（ダイクストラ法）では欄ごとの役割がはっきり分かれているため、値を入れる前にラベルと手元の問題の量が一致しているか一度だけ照合してください。</p>
+<p style="line-height:1.8;margin:10px 0;">値を変えて何度も試せるのが計算機の強みです。グラフ理論と最短路（ダイクストラ法）で一つの量だけ動かして結果の変化を眺めると、式の中でその量が果たす役割が見えてきます。入力欄の近くには「1行に1つの辺を「頂点,頂点,重み」の形で入力してください（例：A,B,3 は「頂点Aと頂点Bを重み3の辺で結ぶ」）」という案内も置かれています。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">グラフ理論と最短路（ダイクストラ法）の計算の仕組み</summary>
+<p style="line-height:1.8;margin:10px 0;">計算の前提は下部の「最短路とダイクストラ法、地図の上の距離」という節にまとめられています。これがグラフ理論と最短路（ダイクストラ法）計算の核で、入力された値はこの関係に沿って処理されます。式のどの部分にどの欄の値が入るか対応付けると、結果の読み違いがぐっと減ります。</p>
+<p style="line-height:1.8;margin:10px 0;">表示される桁数や丸め方は、結果の読み方に直結します。グラフ理論と最短路（ダイクストラ法）の厳密な値が必要な場面では、表示値が近似である可能性を念頭に置き、解説記事の公式で確かめる余地を残してください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">グラフ理論と最短路（ダイクストラ法）で間違いやすい入力</summary>
+<p style="line-height:1.8;margin:10px 0;">条件の境目にも注意が要ります。特に「辺リスト 1行ごとに「頂点,頂点,重み」、改行で区切る」、「始点 距離を求める出発点の頂点名」の対応を取り違えると、計算自体は進んでも別の問題を解いたことになります。グラフ理論と最短路（ダイクストラ法）では値が境目を越えた途端に答えの種類が変わることがあるため、境目近くの入力では結果の形まで含めて確認してください。</p>
+<p style="line-height:1.8;margin:10px 0;">検算として、出た結果をもとの条件へ戻して矛盾がないか確かめる方法があります。グラフ理論と最短路（ダイクストラ法）ではその一手が、入力ミスと方法ミスの切り分けにそのまま使えます。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

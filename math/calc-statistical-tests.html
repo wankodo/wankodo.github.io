@@ -152,6 +152,23 @@ gtag('config', 'G-QQ4435VBMK');
 <a class="linkcard" href="statistical-tests.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">t検定・カイ二乗検定の考え方、p値の読み方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">t検定・カイ二乗検定の結果の読み方まで</summary>
+<p style="line-height:1.8;margin:10px 0;">まず「差が偶然かどうかを p値で判定します」という見出しで、この計算機が何を出すのかを確認してください。次に「モード 行いたい検定」、「入力1 カイ二乗検定では左上のセル、t検定では標本平均 x̄」、「入力2 カイ二乗検定では右上のセル、t検定では帰無仮説の平均 μ0」、「入力3 カイ二乗検定では左下のセル、t検定では標本標準偏差 s（0より大きい数）」、「入力4 カイ二乗検定では右下のセル、t検定では標本サイズ n（2以上の整数）」へ値を入れ、「計算する」で実行します。結果だけでなく手順も表示される場合は、答えの行だけでなく途中の行も読み材料になります。</p>
+<p style="line-height:1.8;margin:10px 0;">結果が複数行で出る場合は、上から順に「条件の確認」「途中の計算」「最終結果」という流れで読むとt検定・カイ二乗検定の手順が追えます。入力欄の近くには「カイ二乗検定では、2×2分割表の4セル（観測度数）を入れると、期待度数、χ 2 、自由度1のp値と、5%水準での有意判定を表示します」という案内も置かれています。急ぐ日でも最終行の直前だけは目を通すと、取り違えに気付けます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">t検定・カイ二乗検定の計算の仕組み</summary>
+<p style="line-height:1.8;margin:10px 0;">2×2分割表のカイ二乗検定（独立性）と1標本t検定を、期待度数・検定統計量・p値・有意判定まで手順つきで計算する無料の計算機ですというのがこの計算機の守備範囲です。計算の前提は下部の「t検定・カイ二乗検定と p値の読み方」という節にまとめられています。範囲の外の問題を無理に入れると、数値が出ても意味を持たないことがあるので、守備範囲の確認が仕組み理解の入口になります。</p>
+<p style="line-height:1.8;margin:10px 0;">表示される桁数や丸め方は、結果の読み方に直結します。t検定・カイ二乗検定の厳密な値が必要な場面では、表示値が近似である可能性を念頭に置き、解説記事の公式で確かめる余地を残してください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">t検定・カイ二乗検定の注意点と条件</summary>
+<p style="line-height:1.8;margin:10px 0;">解説節でも「検定を繰り返すと偶然の有意が出やすくなる多重性の問題にも注意してください」と触れられています。この点はt検定・カイ二乗検定のつまずきどころです。入力前に条件を満たすか確かめる習慣が、結果の取り違えを防ぎます。</p>
+<p style="line-height:1.8;margin:10px 0;">検算として、出た結果をもとの条件へ戻して矛盾がないか確かめる方法があります。t検定・カイ二乗検定ではその一手が、入力ミスと方法ミスの切り分けにそのまま使えます。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

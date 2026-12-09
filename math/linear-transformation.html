@@ -253,6 +253,23 @@ gtag('config', 'G-QQ4435VBMK');
 
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページの歩き方――線形変換と回転行列</summary>
+<p style="line-height:1.8;margin:10px 0;">線形変換と回転行列が要るかどうか迷ったら、まず「点を原点のまわりに角度 θ だけ回転させた先の座標を求める問題」、「図形を横に a 倍、縦に b 倍に拡大・縮小する変換を表す問題」という使いどころの例と手元の問題を見比べてください。合致するものがあれば「公式・考え方」、無ければ末尾の「行列の積」、「固有値・固有ベクトル」へ回るほうが、遠回りに見えて早い読み方です。</p>
+<p style="line-height:1.8;margin:10px 0;">後半の「現場での使われ方」にある「ゲームの描画計算」、「CADでの図形変形」は、線形変換と回転行列が教科書の外でどう働くかを示す部分です。解き方を覚える段階では飛ばしても支障ありませんが、なぜこの方法が要るのか腑に落ちないときに戻ると効きます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">公式の裏側にある考え方：線形変換と回転行列</summary>
+<p style="line-height:1.8;margin:10px 0;">このページが扱うのは、行列×ベクトルで点がどう動くかを、回転行列の計算手順と例題で解説しますという範囲です。中心にあるのは「行列×ベクトルの計算」、「回転行列」で、本文中では「点 (2, 0) に掛ける：x′ ＝ 0 × 2 ＋ (−1) × 0 ＝ 0、y′ ＝ 1 × 2 ＋ 0 × 0 ＝ 2」という形で示されている箇所が、その核にあたります。ここを押さえれば残りの節は、その応用と具体化として読めます。</p>
+<p style="line-height:1.8;margin:10px 0;">関連項目の「行列の積」、「固有値・固有ベクトル」と並べてみると、線形変換と回転行列の守備範囲が際立ちます。似た方法との違いは、扱える条件と出てくる答えの種類にあることが多いので、境界を知ることが仕組みを知ることにつながります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">線形変換と回転行列を自分の問題に当てはめる前に</summary>
+<p style="line-height:1.8;margin:10px 0;">特に「変換を表す行列を用意する」、「点の座標を行列に掛ける」、「変換を続けるときは行列の積にまとめる」の最初の段を省略すると、後段の計算が正しくても答えがずれることがあります。この点は線形変換と回転行列の読み飛ばしやすい所ですが、実は答えが存在するか、どの形で出るかを決める境目です。例題と自分の問題で条件が同じかどうか、必ず照合してください。</p>
+<p style="line-height:1.8;margin:10px 0;">急いでいるときほど、線形変換と回転行列の条件確認と検算を省きたくなります。けれど省いた分はたいてい答えの取り違えとして返ってくるので、確認は手順の一部として数えておくのが結局早道です。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

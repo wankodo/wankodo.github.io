@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>ジョルダン標準形は、固有値・固有ベクトルの項目で扱う対角化の続きです。対角化は固有ベクトルが十分に取れる場合の標準形であり、取れない場合まで含めて必ず行き着ける形がジョルダン標準形だと捉えると、線形代数の全体像がつながります。行列のランクと線形独立の項目も、固有ベクトルの本数を考える土台としてあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="eigenvalues.html">固有値・固有ベクトル</a></li><li><a href="quadratic-forms.html">二次形式と主軸変換</a></li><li><a href="determinant.html">行列式</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ジョルダン標準形を初めて読む人へ</summary>
+<p style="line-height:1.8;margin:10px 0;">いきなり公式へ飛ぶより、冒頭の「どんな問題に使うか」で「固有値が重解の行列が、対角化できるかジョルダン細胞になるかを判定する問題」、「行列のジョルダン標準形を求める問題」といった場面に自分の問題が重なるか確かめるのが近道です。重なれば、その先の「公式・考え方」から「解き方の手順」へ進む順番がそのままジョルダン標準形の解法の流れになります。</p>
+<p style="line-height:1.8;margin:10px 0;">後半の「現場での使われ方」にある「連立線形微分方程式の解の形の決定」、「制御工学の状態方程式の解析」は、ジョルダン標準形が教科書の外でどう働くかを示す部分です。解き方を覚える段階では飛ばしても支障ありませんが、なぜこの方法が要るのか腑に落ちないときに戻ると効きます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ジョルダン標準形の考え方の芯</summary>
+<p style="line-height:1.8;margin:10px 0;">ジョルダン標準形の仕組みは、「公式・考え方」という切り口で段階を追う構成になっています。本文中では「2×2行列では、固有方程式 λ² − tλ ＋ Δ ＝ 0（t はトレース、Δ は行列式）の判別式 D ＝ t² − 4Δ で場合が分かれます」という形で示されている箇所が、その核にあたります。式や定義を暗記するより、どの量を何に置き換えているのかを追うほうが応用が利きます。</p>
+<p style="line-height:1.8;margin:10px 0;">「連立線形微分方程式の解の形の決定」、「制御工学の状態方程式の解析」といった現場の話は、ジョルダン標準形が抽象論で終わらない証拠として置かれています。仕組みの理解が怪しいときは、現場の事例から逆にたどると、どの量を求めている計算なのかがはっきりします。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ここで止まりがち：ジョルダン標準形</summary>
+<p style="line-height:1.8;margin:10px 0;">ジョルダン標準形で一番多いつまずきは、条件の確認を飛ばして公式へ直行することです。本文でも「対角化はその特別な場合で、固有ベクトルが足りずに対角化できない行列でも、ジョルダン標準形には必ず変形できます」と断られています。自分の問題がその条件を満たすか、先に一呼吸置いて確かめてください。</p>
+<p style="line-height:1.8;margin:10px 0;">急いでいるときほど、ジョルダン標準形の条件確認と検算を省きたくなります。けれど省いた分はたいてい答えの取り違えとして返ってくるので、確認は手順の一部として数えておくのが結局早道です。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

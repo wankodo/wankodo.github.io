@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>対称行列の対角化の土台になる固有値・固有ベクトルの項目、標準形に直した先の形を扱う二次曲線の項目もあわせて読むと理解が深まります。主軸変換は「固有値で対角化する」ことが、図形では「主軸に合わせて回転させる」ことに対応する、というつながりが要点です。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="jordan-form.html">ジョルダン標準形</a></li><li><a href="linear-transformation.html">線形変換と回転行列</a></li><li><a href="eigenvalues.html">固有値・固有ベクトル</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">二次形式と主軸変換：まず押さえる順番</summary>
+<p style="line-height:1.8;margin:10px 0;">このページは「二次形式を対称行列で表し、その固有値を求める問題」、「回転角を求めて主軸変換し、標準形 λ1 X² ＋ λ2 Y² に直す問題」のような場面を入口に置いています。自分の課題がそこに近いと分かったら、次は「公式・考え方」の順に考え方を追い、最後に例題で数字の動きを確かめる読み方が二次形式と主軸変換には合います。</p>
+<p style="line-height:1.8;margin:10px 0;">読み終えたら、末尾の「ジョルダン標準形」、「線形変換と回転行列」が次の一歩の候補です。二次形式と主軸変換と地続きの項目なので、ここで得た手順のどこが共通でどこが違うか比べると、理解が単発で終わりません。対応する計算機へのリンクから、自分の数字で試すのも同じくらい有効です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページが説明している二次形式と主軸変換の仕組み</summary>
+<p style="line-height:1.8;margin:10px 0;">本文中では「λ ＝ ((a＋c) ± √((a−c)² ＋ 4b²)) / 2」という形で示されている箇所が、その核にあたります。これが二次形式と主軸変換の出発点で、「公式・考え方」の各節はその式や考え方が成り立つ理由と、使い分けの条件を掘り下げています。結論だけ拾うと条件の部分が抜け落ちるので、理由の段落も一緒に読んでください。</p>
+<p style="line-height:1.8;margin:10px 0;">「解き方の手順」の「二次形式を対称行列で表す」、「固有方程式を立てる」、「固有値を求める」という並びは、その仕組みを作業に落としたものです。手順を丸暗記するのではなく、各段が「公式・考え方」のどの考え方に対応するか結び付けると、二次形式と主軸変換の変形問題にも対応できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ここで止まりがち：二次形式と主軸変換</summary>
+<p style="line-height:1.8;margin:10px 0;">記号や量の取り違えも二次形式と主軸変換の定番の落とし穴です。本文でも「回転後の標準形は f ＝ λ1 X² ＋ λ2 Y² （λ1 は大きい方の固有値）となり、形は ac − b² （＝ λ1 λ2）の符号で決まります」と断られています。計算に入る前に、どの文字が何を表すかを紙の端に書き出すだけで、符号や対応のミスはかなり減ります。</p>
+<p style="line-height:1.8;margin:10px 0;">検算の習慣も二次形式と主軸変換では効きます。出た答えをもとの条件へ戻して矛盾がないか確かめる、桁や符号の見当と合うか眺める。その一手間が、計算ミスと方法ミスの切り分けになります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

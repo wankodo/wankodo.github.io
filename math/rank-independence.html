@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>掃き出し法そのものの手順は連立方程式の解法の項目、逆行列や行列式の項目、ベクトルの一次結合の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="inverse-matrix.html">逆行列・掃き出し法</a></li><li><a href="determinant.html">行列式</a></li><li><a href="matrix-multiplication.html">行列の積</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">読み方の道しるべ（行列のランクと線形独立）</summary>
+<p style="line-height:1.8;margin:10px 0;">読み始めは結論探しではなく、「連立方程式に解があるか、解が1つに決まるか、無数にあるかを判定する問題」、「ベクトルの組が線形独立か線形従属かを判定する問題」のどれに当てはまるかの見極めから。そこが決まると「解き方の手順」の「判定したいベクトルを列に並べて行列を作る」、「ガウス消去（掃き出し法）で階段形にする」、「0でない行の数を数える」という並びが、行列のランクと線形独立の作業手順として素直に読めるようになります。</p>
+<p style="line-height:1.8;margin:10px 0;">途中で記号の意味を見失ったら、「公式・考え方」あたりまで戻るのが確実です。行列のランクと線形独立では記号の置き方そのものが考え方の一部なので、前に戻ることは後退ではなく、むしろ本筋の読み方です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">行列のランクと線形独立の考え方の芯</summary>
+<p style="line-height:1.8;margin:10px 0;">行列のランクと線形独立の仕組みは、「公式・考え方」という切り口で段階を追う構成になっています。本文中では「ランク ＝ 行基本変形で作った階段形の、0でない行の数（＝ピボットの数）」という形で示されている箇所が、その核にあたります。式や定義を暗記するより、どの量を何に置き換えているのかを追うほうが応用が利きます。</p>
+<p style="line-height:1.8;margin:10px 0;">関連項目の「逆行列・掃き出し法」、「行列式」と並べてみると、行列のランクと線形独立の守備範囲が際立ちます。似た方法との違いは、扱える条件と出てくる答えの種類にあることが多いので、境界を知ることが仕組みを知ることにつながります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">間違いやすい境目――行列のランクと線形独立</summary>
+<p style="line-height:1.8;margin:10px 0;">つまずいたら、手順の「判定したいベクトルを列に並べて行列を作る」、「ガウス消去（掃き出し法）で階段形にする」、「0でない行の数を数える」のどこで止まったかを特定するのが先です。特に「判定したいベクトルを列に並べて行列を作る」、「ガウス消去（掃き出し法）で階段形にする」、「0でない行の数を数える」の最初の段を省略すると、後段の計算が正しくても答えがずれることがあります。止まった段が分かれば、戻るべき小見出しも「公式・考え方」の中から自然に絞れます。</p>
+<p style="line-height:1.8;margin:10px 0;">分からない箇所を残したまま進むより、「逆行列・掃き出し法」、「行列式」の前提項目へ一度戻るほうが行列のランクと線形独立は速く身に付きます。前提が埋まると、今まで暗記に見えた手順が理由のある流れに変わります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

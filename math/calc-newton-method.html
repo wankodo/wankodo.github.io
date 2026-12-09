@@ -326,6 +326,23 @@ document.getElementById("calcBtn").addEventListener("click",calc);
  </a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">入力欄の意味と押す順番（ニュートン法）</summary>
+<p style="line-height:1.8;margin:10px 0;">操作の流れは、値の用意、「モード」、「a（√a の a） ― 正の数」、「x³ の係数」、「x² の係数」、「x の係数」への入力、「計算する」の実行、結果の確認、の四段です。ニュートン法では最初の「値の用意」で量の対応を間違えると後段すべてがずれるので、入力前の照合に一番時間をかける価値があります。</p>
+<p style="line-height:1.8;margin:10px 0;">入力をやり直すときは、全部消す前にどの欄の値を変えるのか決めてください。ニュートン法では一つの量の変更が結果へどう響くかを見ること自体が学習になるので、変更前後の結果を並べて眺めるのがおすすめです。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">この計算機が扱うニュートン法の範囲</summary>
+<p style="line-height:1.8;margin:10px 0;">裏側の計算は「ニュートン法、接線で解に近づく」という節の考え方に基づいています。本文では「モード （A）平方根 √a を求める （B）一般：多項式 f(x) ＝ 0 を解く」という形が示されています。ニュートン法の定義や公式をそのまま手順化したものなので、結果の各行はその考え方の各段に対応します。</p>
+<p style="line-height:1.8;margin:10px 0;">解説記事側ではニュートン法の使いどころや現場での応用まで扱っています。計算機で数値を出し、記事で意味を読む、という往復がこのコーナーの想定する使い方です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">結果がおかしいときの見直し（ニュートン法）</summary>
+<p style="line-height:1.8;margin:10px 0;">解説節でも「初期値を変えて反復の様子を比べると、収束の速さや到達する解が初期値に依存することが分かります」と触れられています。この点はニュートン法のつまずきどころです。入力前に条件を満たすか確かめる習慣が、結果の取り違えを防ぎます。</p>
+<p style="line-height:1.8;margin:10px 0;">検算として、出た結果をもとの条件へ戻して矛盾がないか確かめる方法があります。ニュートン法ではその一手が、入力ミスと方法ミスの切り分けにそのまま使えます。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

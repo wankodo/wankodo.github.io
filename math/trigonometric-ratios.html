@@ -4,13 +4,13 @@
 <script>try{var _t=localStorage.getItem("ido_theme_v1");if(_t==="andy"||_t==="kuma")document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>三角比の公式と解き方・例題｜数学ツール集</title>
+<title>三角比 sin・cos・tan の公式と辺・角の求め方｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="三角比（sin・cos・tan）の使い方を、公式・手順・例題で解説。測量や地図作り、工事現場の勾配など、実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="sin・cos・tanの定義と公式を使って、直角三角形の辺や角を求める手順を例題で解説。測量や地図作り、工事現場の勾配など、三角比の現場での使われ方も紹介します。対応する計算機で数値を入れて確かめられます。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
-<meta property="og:title" content="三角比｜数学ツール集">
-<meta property="og:description" content="三角比 sin・cos・tan を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:title" content="三角比 sin・cos・tan の公式と辺・角の求め方｜数学ツール集">
+<meta property="og:description" content="sin・cos・tanの定義と公式を使って、直角三角形の辺や角を求める手順を例題で解説。測量や地図作り、工事現場の勾配など、三角比の現場での使われ方も紹介します。対応する計算機で数値を入れて確かめられます。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/trigonometric-ratios.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/trigonometric-ratios.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -229,6 +229,23 @@ gtag('config', 'G-QQ4435VBMK');
 
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページの歩き方――三角比</summary>
+<p style="line-height:1.8;margin:10px 0;">時間がないときは「例題」だけ先に眺めても構いません。ただし三角比の例題は「問題：建物から20m離れた場所から屋上を見上げた角度が45°で、目の高さが1.5mのとき、建物の高さは約何mか」という設定なので、設定が自分の問題と違う場合は「どんな問題に使うか」へ戻って「角度と1辺の長さから、他の辺の長さを求める問題（「見上げる角度」「仰角」などの言葉が出てくる）」、「建物の高さや木の高さなど、直接測れない高さを求める問題」との距離を測り直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">読み終えたら、末尾の「三平方の定理」が次の一歩の候補です。三角比と地続きの項目なので、ここで得た手順のどこが共通でどこが違うか比べると、理解が単発で終わりません。対応する計算機へのリンクから、自分の数字で試すのも同じくらい有効です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">三角比の考え方の芯</summary>
+<p style="line-height:1.8;margin:10px 0;">見取り図として言うと、三角比は「角度と1辺の長さから、他の辺の長さを求める問題（「見上げる角度」「仰角」などの言葉が出てくる）」、「建物の高さや木の高さなど、直接測れない高さを求める問題」という問いに対して「有名角の値（30°・45°・60°）」という道具で答えるページです。本文中では「sin θ ＝ 対辺 ÷ 斜辺」という形で示されている箇所が、その核にあたります。道具の名前より、入力と出力が何かをはっきりさせることが仕組み理解の第一歩になります。</p>
+<p style="line-height:1.8;margin:10px 0;">このページの説明は、定義・手順・例題・応用という順で三角比を多方向から照らす作りです。どこか一か所で腑に落ちなくても、別の節の言い換えで開けることがあるので、詰まったら節を変えて読み直してみてください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">読み違えやすい点（三角比）</summary>
+<p style="line-height:1.8;margin:10px 0;">三角比で一番多いつまずきは、条件の確認を飛ばして公式へ直行することです。特に「直角三角形を描き、θ の位置を確認する」、「分かっている辺と知りたい辺のペアに合う三角比を選ぶ」、「三角比の式に、角度と分かっている辺をあてはめる」の最初の段を省略すると、後段の計算が正しくても答えがずれることがあります。自分の問題がその条件を満たすか、先に一呼吸置いて確かめてください。</p>
+<p style="line-height:1.8;margin:10px 0;">例題の数字を少し変えて三角比を解き直すのも良い確認です。条件を変えた途端に方法が破綻するなら、理解が例題の暗記に寄っている合図なので、「有名角の値（30°・45°・60°）」へ戻って理由を補ってください。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

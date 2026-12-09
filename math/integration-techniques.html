@@ -182,6 +182,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>積分の基本は「積分（不定積分・定積分）」の項目、微分の公式は「いろいろな関数の微分」の項目もあわせてどうぞ。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="differentiation-rules.html">いろいろな関数の微分</a></li><li><a href="integration-applications.html">積分の応用（体積・曲線の長さ）</a></li><li><a href="laplace-transform.html">ラプラス変換</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">この置換積分・部分積分のページ、どこから読むか</summary>
+<p style="line-height:1.8;margin:10px 0;">時間がないときは「例題」だけ先に眺めても構いません。ただし置換積分・部分積分の例題は「問題：∫ x cos x dx を求めよ」という設定なので、設定が自分の問題と違う場合は「どんな問題に使うか」へ戻って「∫(2x＋1) 3 dx のように「関数の中に関数」が入った形（置換積分）」、「∫ e 2x dx、∫ 1／(3x＋1) dx など、中身が a x ＋ b の基本関数の積分（置換積分）」との距離を測り直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">後半の「現場での使われ方」にある「確率分布と信号処理」、「物理の仕事と重心」は、置換積分・部分積分が教科書の外でどう働くかを示す部分です。解き方を覚える段階では飛ばしても支障ありませんが、なぜこの方法が要るのか腑に落ちないときに戻ると効きます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">仕組みの見取り図（置換積分・部分積分）</summary>
+<p style="line-height:1.8;margin:10px 0;">このページが扱うのは、置換積分と部分積分の公式と、どちらを選ぶかの見分け方を例題で解説しますという範囲です。中心にあるのは「公式・考え方」で、本文中では「置換積分：u ＝ a x ＋ b と置く／部分積分：∫ f g′ dx ＝ f g − ∫ f′ g dx」という形で示されている箇所が、その核にあたります。ここを押さえれば残りの節は、その応用と具体化として読めます。</p>
+<p style="line-height:1.8;margin:10px 0;">関連項目の「いろいろな関数の微分」、「積分の応用（体積・曲線の長さ）」と並べてみると、置換積分・部分積分の守備範囲が際立ちます。似た方法との違いは、扱える条件と出てくる答えの種類にあることが多いので、境界を知ることが仕組みを知ることにつながります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ここで止まりがち：置換積分・部分積分</summary>
+<p style="line-height:1.8;margin:10px 0;">置換積分・部分積分を自分の数字に当てはめる前に、「∫(2x＋1) 3 dx のように「関数の中に関数」が入った形（置換積分）」、「∫ e 2x dx、∫ 1／(3x＋1) dx など、中身が a x ＋ b の基本関数の積分（置換積分）」の場面と条件が本当に一致するか見直してください。本文でも「ただし n ＝ −1 のときだけは形が変わり、対数 log|a x ＋ b| が答えになります」と断られています。似て見える問題でも、条件が一つ違うだけで使う方法が変わります。</p>
+<p style="line-height:1.8;margin:10px 0;">例題の数字を少し変えて置換積分・部分積分を解き直すのも良い確認です。条件を変えた途端に方法が破綻するなら、理解が例題の暗記に寄っている合図なので、「公式・考え方」へ戻って理由を補ってください。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

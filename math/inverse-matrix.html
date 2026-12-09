@@ -262,6 +262,23 @@ gtag('config', 'G-QQ4435VBMK');
 
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">読み方の道しるべ（逆行列・掃き出し法）</summary>
+<p style="line-height:1.8;margin:10px 0;">逆行列・掃き出し法が要るかどうか迷ったら、まず「連立一次方程式の解を、機械的な手順で確実に求める問題」、「行列で表された変換を「元に戻す」変換を求める問題」という使いどころの例と手元の問題を見比べてください。合致するものがあれば「公式・考え方」、無ければ末尾の「行列の積」、「行列式」へ回るほうが、遠回りに見えて早い読み方です。</p>
+<p style="line-height:1.8;margin:10px 0;">後半の「現場での使われ方」にある「構造計算・回路計算の連立方程式」、「産業連関表とレオンチェフ逆行列」は、逆行列・掃き出し法が教科書の外でどう働くかを示す部分です。解き方を覚える段階では飛ばしても支障ありませんが、なぜこの方法が要るのか腑に落ちないときに戻ると効きます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">逆行列・掃き出し法で扱っている中身</summary>
+<p style="line-height:1.8;margin:10px 0;">見取り図として言うと、逆行列・掃き出し法は「連立一次方程式の解を、機械的な手順で確実に求める問題」、「行列で表された変換を「元に戻す」変換を求める問題」という問いに対して「行の基本変形（3つだけ）」、「拡大行列で逆行列を作る」、「2×2 の逆行列の公式」という道具で答えるページです。本文中では「(x, y) ＝ A −1 × (5, 13)：x ＝ 3 × 5 ＋ (−1) × 13 ＝ 15 − 13 ＝ 2」という形で示されている箇所が、その核にあたります。道具の名前より、入力と出力が何かをはっきりさせることが仕組み理解の第一歩になります。</p>
+<p style="line-height:1.8;margin:10px 0;">このページの説明は、定義・手順・例題・応用という順で逆行列・掃き出し法を多方向から照らす作りです。どこか一か所で腑に落ちなくても、別の節の言い換えで開けることがあるので、詰まったら節を変えて読み直してみてください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">逆行列・掃き出し法を自分の問題に当てはめる前に</summary>
+<p style="line-height:1.8;margin:10px 0;">本文でも「逆行列 は、行列 A に対して A A −1 ＝ A −1 A ＝ E（単位行列）を満たす行列 A −1 のことです」と断られています。この点は逆行列・掃き出し法の読み飛ばしやすい所ですが、実は答えが存在するか、どの形で出るかを決める境目です。例題と自分の問題で条件が同じかどうか、必ず照合してください。</p>
+<p style="line-height:1.8;margin:10px 0;">検算の習慣も逆行列・掃き出し法では効きます。出た答えをもとの条件へ戻して矛盾がないか確かめる、桁や符号の見当と合うか眺める。その一手間が、計算ミスと方法ミスの切り分けになります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

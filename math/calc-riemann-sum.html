@@ -153,6 +153,23 @@ gtag('config', 'G-QQ4435VBMK');
 <a class="linkcard" href="riemann-sum.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">区分求積法の考え方、右端近似・左端近似の式と定積分との関係、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">区分求積法：まず何を入れるか</summary>
+<p style="line-height:1.8;margin:10px 0;">区分求積法の入力は「係数 a x² の係数、小数可」、「係数 b x の係数、小数可」、「係数 c 定数項、小数可」、「区間の左端 p 小数可」、「区間の右端 q p より大きい値、小数可」が中心です。入力欄は「係数 a x² の係数、小数可」、「係数 b x の係数、小数可」、「係数 c 定数項、小数可」、「区間の左端 p 小数可」、「区間の右端 q p より大きい値、小数可」で、ラベルに書かれた量の対応をそのまま守ることが正確な結果への近道です。値を入れたら「計算する」を押し、出てきた結果が求めていた量かどうか、見出しの「多項式の右端近似・左端近似と定積分の厳密値を求めます」と照らして読み取ってください。</p>
+<p style="line-height:1.8;margin:10px 0;">入力をやり直すときは、全部消す前にどの欄の値を変えるのか決めてください。区分求積法では一つの量の変更が結果へどう響くかを見ること自体が学習になるので、変更前後の結果を並べて眺めるのがおすすめです。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">この計算機が扱う区分求積法の範囲</summary>
+<p style="line-height:1.8;margin:10px 0;">本文では「多項式 f(x) ＝ ax² ＋ bx ＋ c の係数 a・b・c（小数可）と区間 [p, q]、分割数 n を入力してください」という形が示されています。これが区分求積法計算の核で、入力された値はこの関係に沿って処理されます。式のどの部分にどの欄の値が入るか対応付けると、結果の読み違いがぐっと減ります。</p>
+<p style="line-height:1.8;margin:10px 0;">表示される桁数や丸め方は、結果の読み方に直結します。区分求積法の厳密な値が必要な場面では、表示値が近似である可能性を念頭に置き、解説記事の公式で確かめる余地を残してください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">区分求積法の注意点と条件</summary>
+<p style="line-height:1.8;margin:10px 0;">符号の付け忘れや桁の取り違えは、区分求積法でも定番の入力ミスです。解説節でも「面積ではなく符号つきの積分を近似しているため、関数が負の部分では短冊の寄与も負になります」と触れられています。結果の符号や大きさが見当と合うか、表示直後に一度眺めるだけで多くは防げます。</p>
+<p style="line-height:1.8;margin:10px 0;">答えを写すときは、数値だけでなく「何の値か」まで添えてください。区分求積法では似た量が複数並ぶことがあり、ラベルなしの数値は後で読み違えの元になります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

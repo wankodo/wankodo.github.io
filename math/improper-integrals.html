@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>有限区間の積分を計算する定積分の項目（原始関数の求め方が土台になります）や、無限に続く和の収束・発散を調べる級数の収束判定の項目と深く関係します。実際、広義積分と級数には「積分判定法」という橋渡しがあり、片方の収束・発散からもう片方を判定できます。あわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="integration.html">定積分</a></li><li><a href="riemann-sum.html">区分求積法</a></li><li><a href="mean-value-theorem.html">平均値の定理</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページの歩き方――広義積分</summary>
+<p style="line-height:1.8;margin:10px 0;">このページは「∫₁^∞ 1/x^p dx のような、無限区間の積分の収束・発散を判定する問題」、「∫₀¹ x^p dx のような、端点で関数が発散する積分を計算する問題」のような場面を入口に置いています。自分の課題がそこに近いと分かったら、次は「公式・考え方」の順に考え方を追い、最後に例題で数字の動きを確かめる読み方が広義積分には合います。</p>
+<p style="line-height:1.8;margin:10px 0;">「考え出した人」の節は広義積分の来歴を知るための読み物で、計算そのものには必須ではありません。逆に「確率分布の正規化（指数分布・パレート分布）」、「所得分布のパレート分布」の話は、方法の使いどころを具体的にイメージする助けになるので、例題の後に一度目を通す価値があります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">公式の裏側にある考え方：広義積分</summary>
+<p style="line-height:1.8;margin:10px 0;">本文中では「1/x² の原始関数は −1/x なので、∫₁^R 1/x² dx ＝ [−1/x]（1 から R）＝ −1/R − (−1) ＝ 1 − 1/R となります」という形で示されている箇所が、その核にあたります。これが広義積分の出発点で、「公式・考え方」の各節はその式や考え方が成り立つ理由と、使い分けの条件を掘り下げています。結論だけ拾うと条件の部分が抜け落ちるので、理由の段落も一緒に読んでください。</p>
+<p style="line-height:1.8;margin:10px 0;">「解き方の手順」の「問題のある端を文字に置き換える」、「原始関数を使って定積分を計算する」、「極限を取る」という並びは、その仕組みを作業に落としたものです。手順を丸暗記するのではなく、各段が「公式・考え方」のどの考え方に対応するか結び付けると、広義積分の変形問題にも対応できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">広義積分でつまずきやすい所</summary>
+<p style="line-height:1.8;margin:10px 0;">広義積分で一番多いつまずきは、条件の確認を飛ばして公式へ直行することです。本文でも「普通の定積分のままでは計算できないので、極限を使って定義し直し、収束するか発散するかと、収束する場合の値を求めます」と断られています。自分の問題がその条件を満たすか、先に一呼吸置いて確かめてください。</p>
+<p style="line-height:1.8;margin:10px 0;">計算機で出した結果と手計算が合わないときは、入力の対応ミスを疑うのが先です。広義積分の各量が計算機のどの欄に対応するか、ラベルと本文の記号を照らしてから再入力してみてください。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

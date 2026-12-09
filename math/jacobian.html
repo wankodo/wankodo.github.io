@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>重積分そのものを扱う項目や、行列式を扱う項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="multiple-integrals.html">重積分</a></li><li><a href="newton-method.html">ニュートン法</a></li><li><a href="lagrange-multipliers.html">ラグランジュ乗数法</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">重積分の変数変換（ヤコビアン）を初めて読む人へ</summary>
+<p style="line-height:1.8;margin:10px 0;">いきなり公式へ飛ぶより、冒頭の「どんな問題に使うか」で「円盤や扇形の領域上の二重積分を、極座標変換で計算する問題」、「線形変換で領域を写したときの、面積の拡大率を求める問題」といった場面に自分の問題が重なるか確かめるのが近道です。重なれば、その先の「公式・考え方」から「解き方の手順」へ進む順番がそのまま重積分の変数変換（ヤコビアン）の解法の流れになります。</p>
+<p style="line-height:1.8;margin:10px 0;">一通り読んだ後は、計算機ページで自分の値を入れて重積分の変数変換（ヤコビアン）の結果を出すか、「画像のワーピングと地図投影」、「ロボット工学のヤコビ行列」の事例を思い浮かべながら手順を声に出してなぞるか、どちらかで手を動かすと定着が違います。読むだけでは手順の順番が曖昧なまま残りがちです。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">重積分の変数変換（ヤコビアン）の考え方の芯</summary>
+<p style="line-height:1.8;margin:10px 0;">土台になっているのは「公式・考え方」です。重積分の変数変換（ヤコビアン）は一つの公式で完結する話ではなく、条件の確認から結果の解釈までが一続きになっていて、本文中では「線形変換 x ＝ a u ＋ b v、y ＝ c u ＋ d v の場合、ヤコビアンは定数 a d − b c で、その絶対値がそのまま面積の拡大率になります」という形で示されている箇所が、その核にあたります。その一続きのどこを今読んでいるか意識すると迷子になりません。</p>
+<p style="line-height:1.8;margin:10px 0;">「解き方の手順」の「領域の形に合った変換を選ぶ」、「偏微分 ∂x/∂u、∂x/∂v、∂y/∂u、∂y/∂v の4つを計算する」、「ヤコビアン J ＝ ∂x/∂u ・ ∂y/∂v − ∂x/∂v ・ ∂y/∂u を求め、絶対値を取る」という並びは、その仕組みを作業に落としたものです。手順を丸暗記するのではなく、各段が「公式・考え方」のどの考え方に対応するか結び付けると、重積分の変数変換（ヤコビアン）の変形問題にも対応できます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">重積分の変数変換（ヤコビアン）の注意点と検算のしかた</summary>
+<p style="line-height:1.8;margin:10px 0;">重積分の変数変換（ヤコビアン）で一番多いつまずきは、条件の確認を飛ばして公式へ直行することです。本文でも「ヤコビアンを掛け忘れるのが、この単元で一番多い間違いです」と断られています。自分の問題がその条件を満たすか、先に一呼吸置いて確かめてください。</p>
+<p style="line-height:1.8;margin:10px 0;">検算の習慣も重積分の変数変換（ヤコビアン）では効きます。出た答えをもとの条件へ戻して矛盾がないか確かめる、桁や符号の見当と合うか眺める。その一手間が、計算ミスと方法ミスの切り分けになります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>

@@ -151,6 +151,23 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>関連項目</h2><p>成功回数の分布全体の平均や分散を扱う二項分布の項目、分布の代表値として結果の平均像を計算する期待値の項目、順番の数 nCr そのものの計算に使う二項定理の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="probability-basics.html">確率の基本</a></li><li><a href="mean-variance.html">平均・分散・標準偏差</a></li><li><a href="permutations-combinations.html">順列・組合せの公式と解き方・例題</a></li></ul></section>
 </div>
 
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">独立試行と反復試行の確率：まず押さえる順番</summary>
+<p style="line-height:1.8;margin:10px 0;">いきなり公式へ飛ぶより、冒頭の「どんな問題に使うか」で「サイコロを n 回投げて、特定の目がちょうど r 回出る確率を求める問題」、「コインを n 回投げて、表がちょうど r 回出る確率を求める問題」といった場面に自分の問題が重なるか確かめるのが近道です。重なれば、その先の「公式・考え方」から「解き方の手順」へ進む順番がそのまま独立試行と反復試行の確率の解法の流れになります。</p>
+<p style="line-height:1.8;margin:10px 0;">途中で記号の意味を見失ったら、「公式・考え方」あたりまで戻るのが確実です。独立試行と反復試行の確率では記号の置き方そのものが考え方の一部なので、前に戻ることは後退ではなく、むしろ本筋の読み方です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">公式の裏側にある考え方：独立試行と反復試行の確率</summary>
+<p style="line-height:1.8;margin:10px 0;">本文中では「P ＝ nCr × p^r × (1−p)^(n−r)」という形で示されている箇所が、その核にあたります。これが独立試行と反復試行の確率の出発点で、「公式・考え方」の各節はその式や考え方が成り立つ理由と、使い分けの条件を掘り下げています。結論だけ拾うと条件の部分が抜け落ちるので、理由の段落も一緒に読んでください。</p>
+<p style="line-height:1.8;margin:10px 0;">例題「問題：サイコロを5回投げるとき、1の目がちょうど2回出る確率を求めよ」は、仕組みが実際の数字でどう動くかを見せる役割です。独立試行と反復試行の確率の一般論で分かったつもりでも、例題の数値で一度追うと、条件の置き方や答えの読み取り方の細部が見えてきます。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">独立試行と反復試行の確率でつまずきやすい所</summary>
+<p style="line-height:1.8;margin:10px 0;">独立試行と反復試行の確率を自分の数字に当てはめる前に、「サイコロを n 回投げて、特定の目がちょうど r 回出る確率を求める問題」、「コインを n 回投げて、表がちょうど r 回出る確率を求める問題」の場面と条件が本当に一致するか見直してください。本文でも「製品を全部検査できないとき、一部を抜き取って検査し「不良品が k 個以下ならロット全体を合格とする」という判定ルールが使われます」と断られています。似て見える問題でも、条件が一つ違うだけで使う方法が変わります。</p>
+<p style="line-height:1.8;margin:10px 0;">検算の習慣も独立試行と反復試行の確率では効きます。出た答えをもとの条件へ戻して矛盾がないか確かめる、桁や符号の見当と合うか眺める。その一手間が、計算ミスと方法ミスの切り分けになります。</p>
+</details>
+</section>
 <footer>
   <div class="wrap">
     <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>
