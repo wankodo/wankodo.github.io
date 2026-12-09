@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="マルコフ連鎖｜数学ツール集">
 <meta property="og:description" content="マルコフ連鎖の遷移行列でnステップ後の分布と定常分布を求める方法を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/markov-chains.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/markov-chains.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/markov-chains.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1><span class="accent">マルコフ連鎖</span></h1><p>数学解法辞典 ― 確率・統計（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>信用格付けの遷移とリスク管理</h3><p>銀行や格付機関では、企業の信用格付け（AAA、AA、…、デフォルト）が1年でどう移るかを集計した「格付遷移行列」が使われます。これはまさにマルコフ連鎖の遷移行列で、数年後の格付けの分布や、デフォルトに至る確率を見積もって、貸出のリスク管理や引当金の計算に役立てています。</p><h3>検索エンジンの PageRank</h3><p>Google の検索順位を決める仕組みとして知られる PageRank は、「リンクをランダムにたどる閲覧者」が長期的にはどのページにどれだけの割合で滞在するかを計算したもので、これはリンク構造を遷移行列とみたマルコフ連鎖の定常分布です。「重要なページからリンクされるページは重要」という考え方を、定常分布として数式化したものと言えます。</p><h3>在庫・天気などの推移予測</h3><p>在庫量の水準や天気のような「今日の状態から明日が確率で決まる」現象の予測にもマルコフ連鎖が使われます。過去のデータから遷移確率を推定し、数ステップ先の分布を求めることで、「来週、欠品状態に陥る確率は何%か」のような見通しを立てます。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>アンドレイ・マルコフ</strong>（1856〜1922、ロシアの数学者）</p><p><strong>アンドレイ・マルコフ</strong>（1856〜1922、ロシアの数学者）が1906年頃から研究しました。確率変数が独立でなくても大数の法則が成り立つことを示す研究の中で生まれたもので、前の状態に依存して次が決まる連鎖を扱いました。プーシキンの長編詩『エフゲニー・オネーギン』の文字の連なり（母音と子音の並び）を数えて分析したことでも知られ、文章のような一見ランダムでない並びにも、状態の遷移として確率モデルが当てはまることを示しました。</p></section>
 <a class="linkcard" href="calc-markov-chains.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">マルコフ連鎖 計算機：p、q、初期分布、ステップ数を入れると、1ステップごとの分布の手順つきで n ステップ後の分布と定常分布を計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>確率の基本を扱う期待値・分散や、回数の分布を扱うポアソン分布と指数分布、行列の計算の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>確率の基本を扱う期待値・分散や、回数の分布を扱うポアソン分布と指数分布、行列の計算の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="expected-value.html">期待値</a></li><li><a href="sampling-survey.html">標本調査</a></li><li><a href="histograms.html">度数分布とヒストグラム</a></li></ul></section>
 </div>
 
 <footer>

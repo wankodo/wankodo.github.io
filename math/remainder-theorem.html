@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="剰余の定理｜数学ツール集">
 <meta property="og:description" content="多項式を x−a で割った余りは P(a) に等しい、剰余の定理を公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/remainder-theorem.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/remainder-theorem.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/remainder-theorem.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>剰余の<span class="accent">定理</span></h1><p>数学解法辞典 ― 方程式（高校）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>通信の誤り検出符号 CRC</h3><p>イーサネットや ZIP 形式などで使われる誤り検出符号 CRC（巡回冗長検査）は、送信データを多項式とみなし、あらかじめ決めた多項式で割った余りを検査データとして添えて送る仕組みです。受信側でも同じ割り算を行い、余りを比べることで、通信の途中でデータが化けていないかを検出します。「多項式の割り算の余り」を誤り検出に使う、剰余の考え方の代表的な応用です（実際の CRC では係数を 0 と 1 に限った有限体上の多項式で計算します）。</p><h3>ホーナー法による多項式の高速計算</h3><p>組立除法とまったく同じ「掛けて足す」の繰り返しは、ホーナー法と呼ばれ、コンピュータで多項式の値 P(a) を計算する標準的な手法です。次数 n の多項式を素朴に計算するより乗算の回数を大幅に減らせるため、コンピュータグラフィックスの曲線計算や数値計算のライブラリなど、多項式の値を大量に評価する場面で広く使われています。剰余の定理の余りと P(a) が一致するのは、この計算が組立除法そのものだからです。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line">特定の個人ではなく、<strong>秦九韶</strong>（13世紀、中国の数学者）／<strong>ホーナー</strong>（19世紀、イギリスの数学者）／<strong>ベズー</strong>（フランスの数学者）らに連なる方法</p><p>剰余の定理に単独の考案者はいません。組立除法と同じ計算方法は、13世紀の中国の数学者<strong>秦九韶</strong>が著書『数書九章』（1247年）の中で高次方程式を解くために用いており、ヨーロッパでは19世紀にイギリスの数学者<strong>ホーナー</strong>が広めたため、ホーナー法の名で知られています。また、P(a) ＝ 0 であることと P(x) が x−a で割り切れることの同値は、フランスの数学者<strong>ベズー</strong>の名でも知られ、因数定理として教科書に載っています。多項式の割り算と代入を結びつける考え方が、時代と地域を越えて少しずつ整えられてきた定理です。</p></section>
 <a class="linkcard" href="calc-remainder-theorem.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">剰余の定理 計算機：多項式の係数と a を入れると、組立除法の手順つきで、x−a で割った余り（＝P(a)）と商を計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>因数分解の項目や、高次方程式を因数定理で解く項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>因数分解の項目や、高次方程式を因数定理で解く項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="higher-equations.html">高次方程式</a></li><li><a href="quadratic-inequality.html">二次不等式</a></li><li><a href="discriminant.html">判別式</a></li></ul></section>
 </div>
 
 <footer>

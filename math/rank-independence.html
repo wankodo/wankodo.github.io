@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="行列のランクと線形独立｜数学ツール集">
 <meta property="og:description" content="行列のランクを掃き出し法で求め、ベクトルの組の線形独立・従属を判定する方法を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/rank-independence.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/rank-independence.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/rank-independence.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>行列の<span class="accent">ランク</span>と線形独立</h1><p>数学解法辞典 ― 線形代数（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>連立方程式の解の判定と制御工学</h3><p>大規模な連立方程式を解く前に、解があるか・1つに決まるかをランクで判定するのは数値計算の基本です。制御工学では、システムの状態をどれだけ観測・制御できるか（可観測性・可制御性）を、行列のランクで判定します。ランクが不足していれば、センサーや操作量をいくら増やしても届かない状態がある、という設計上の警告になります。</p><h3>センサーの実質的な情報量</h3><p>温度・圧力・加速度など多数のセンサーを並べても、互いに強く連動して動くセンサー同士は実質1台分の情報しか持ちません。各センサーの時系列を並べた行列のランク（の近似）を見れば、「見かけの台数」と「実質の情報の個数」の差が分かります。冗長なセンサーの削減や、故障で情報が欠けていないかの確認に使われます。</p><h3>データの実質的な次元と圧縮</h3><p>大量の変数を持つデータでも、ランクが小さければデータは低次元の構造の上に乗っています。この考え方は、特異値分解（SVD）による画像圧縮や、推薦システムの「行列の欠けた部分を埋める」処理（行列補完）の土台です。ユーザーの評価行列を低ランクで近似することで、まだ見ていない作品への評価を予測します。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>ゲオルク・フロベニウス</strong>（1849〜1917、ドイツの数学者）</p><p>階数（ランク）の概念と用語は、<strong>ゲオルク・フロベニウス</strong>（1849〜1917、ドイツの数学者）が1879年に導入しました。行列式の理論を整理する中で、行列の「実質の大きさ」を測る量として階数を定義したのです。線形独立・従属の考え方は、19世紀に線形代数が形作られていく中で確立したもので、特定の1人の発明ではありません。ベクトルや行列の言葉が整うにつれて、多くの数学者の手で少しずつ明確になっていきました。</p></section>
 <a class="linkcard" href="calc-rank-independence.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">行列のランクと線形独立 計算機：3×3行列の9成分を入れると、ガウス消去の行操作の手順つきでランクを計算し、列ベクトルの線形独立・従属を判定します。</span></a>
-<section class="card"><h2>関連項目</h2><p>掃き出し法そのものの手順は連立方程式の解法の項目、逆行列や行列式の項目、ベクトルの一次結合の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>掃き出し法そのものの手順は連立方程式の解法の項目、逆行列や行列式の項目、ベクトルの一次結合の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="inverse-matrix.html">逆行列・掃き出し法</a></li><li><a href="determinant.html">行列式</a></li><li><a href="matrix-multiplication.html">行列の積</a></li></ul></section>
 </div>
 
 <footer>

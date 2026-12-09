@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="グラフ理論と最短路（ダイクストラ法）｜数学ツール集">
 <meta property="og:description" content="グラフ理論の頂点・辺・重みと、ダイクストラ法で始点から各頂点への最短距離を求める方法を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/graph-theory.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/graph-theory.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/graph-theory.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>グラフ理論と<span class="accent">最短路（ダイクストラ法）</span></h1><p>数学解法辞典 ― 離散数学（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>カーナビや地図アプリの経路探索</h3><p>カーナビや地図アプリが「最短時間のルート」を提示できるのは、道路網を頂点（交差点）と辺（道路）からなるグラフとして表し、辺の重みを距離や所要時間として最短路を計算しているからです。その基礎にあるのがダイクストラ法で、渋滞情報で重みが変われば、計算し直して別のルートを提案できます。</p><h3>インターネットのルーティング（OSPF）</h3><p>インターネットの経路制御プロトコル OSPF は、各ルーターがネットワーク全体のつながり方を把握し、ダイクストラ法で宛先までの最短経路を計算して通信経路を決めています。回線の状態が変わると重みを見直して再計算するため、障害時にも別ルートへ切り替えられます。</p><h3>物流の配送ルート最適化の基礎</h3><p>配送計画では、拠点と届け先を頂点、道路を辺とするグラフの最短路計算が基礎になります。倉庫から各届け先までの最短距離や所要時間を先に求めておくことで、複数の届け先を回る順序の最適化（巡回計画）の土台ができます。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>レオンハルト・オイラー</strong>／<strong>エドガー・ダイクストラ</strong>（1930〜2002、オランダの計算機科学者）</p><p>グラフ理論の起源は、レオンハルト・オイラーが1736年に解いた<strong>ケーニヒスベルクの橋の問題</strong>とされます。7つの橋をすべて1回ずつ渡って戻れるかという問題を、土地を点・橋を線に置き換えて考えることで解き、「つながり方」だけを扱う新しい数学の分野が始まりました。</p><p>ダイクストラ法は、オランダの計算機科学者<strong>エドガー・ダイクストラ</strong>（1930〜2002）が1956年に考案し、1959年に発表した最短路の解法です。重みが正のグラフで最短距離を効率よく確定できるこの方法は、経路探索の基礎として今も広く使われています。</p></section>
 <a class="linkcard" href="calc-graph-theory.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">グラフ理論と最短路（ダイクストラ法） 計算機：辺リストと始点を入れると、始点から全頂点への最短距離を手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>状態と状態の移り変わりを矢印の図で表すマルコフ連鎖の項目も、状態遷移図という形のグラフを使っています。「点と線でつながりを表す」という見方は、離散数学のあちこちに現れます。あわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>状態と状態の移り変わりを矢印の図で表すマルコフ連鎖の項目も、状態遷移図という形のグラフを使っています。「点と線でつながりを表す」という見方は、離散数学のあちこちに現れます。あわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="markov-chains.html">マルコフ連鎖</a></li><li><a href="sequences.html">等差数列・等比数列</a></li><li><a href="expected-value.html">期待値</a></li></ul></section>
 </div>
 
 <footer>

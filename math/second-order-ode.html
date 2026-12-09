@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="二階線形微分方程式｜数学ツール集">
 <meta property="og:description" content="y''＋p y'＋q y＝0 を特性方程式で解く方法を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/second-order-ode.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/second-order-ode.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/second-order-ode.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>二階<span class="accent">線形微分方程式</span></h1><p>数学解法辞典 ― 微分・積分（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>車のサスペンション設計</h3><p>車のサスペンションは、ばねとダンパー（減衰器）の組み合わせで表され、その動きは二階線形微分方程式になります。特性方程式の根の形から、段差を越えたあと車体が何回揺れて収まるか、揺れが速く収まるか（過減衰・臨界減衰・不足減衰）を判定し、乗り心地と安定性のバランスを設計します。</p><h3>建物の耐震設計</h3><p>地震で建物がどう揺れるかも、建物を質量・ばね・ダンパーで近似した振動の方程式で解析します。固有周期（β に対応する量）が地震の揺れの周期と重なると共振して揺れが大きくなるため、固有周期をずらす設計や、ダンパーで減衰を加える設計にこの計算が使われます。</p><h3>楽器の弦と電気回路</h3><p>楽器の弦の振動は、張力と線密度から決まる固有振動数の重ね合わせとして解析され、音の高さの設計に結びつきます。また、抵抗・コイル・コンデンサからなるRLC回路の電流も同じ形の方程式で表され、共振周波数の設計に使われます。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>レオンハルト・オイラー</strong>（1707〜1783）／<strong>ダランベール</strong>（1717〜1783）</p><p><strong>レオンハルト・オイラー</strong>（1707〜1783）は、定数係数の線形微分方程式を特性方程式で解く方法を確立しました。指数関数を試すという発想と、複素数の根を三角関数で表すオイラーの公式が、この解法の土台になっています。弦の振動の問題は、<strong>ダランベール</strong>（1717〜1783）ら同時代の数学者が競って研究したテーマで、振動現象の数学的な理解がこの時代に大きく進みました。</p></section>
 <a class="linkcard" href="calc-second-order-ode.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">二階線形微分方程式 計算機：p と q を入れると、特性方程式と判別式の手順つきで一般解を計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>微分方程式を代数の計算に直すラプラス変換の項目や、2次方程式の解の公式・判別式の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>微分方程式を代数の計算に直すラプラス変換の項目や、2次方程式の解の公式・判別式の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="differential-equations.html">微分方程式の基礎</a></li><li><a href="partial-differentiation.html">偏微分</a></li><li><a href="taylor.html">テイラー展開</a></li></ul></section>
 </div>
 
 <footer>

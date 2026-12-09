@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="独立試行と反復試行の確率｜数学ツール集">
 <meta property="og:description" content="同じ試行を繰り返したとき成功がちょうど r 回起こる確率を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/repeated-trials.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/repeated-trials.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/repeated-trials.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>独立試行と<span class="accent">反復試行</span>の確率</h1><p>数学解法辞典 ― 確率・統計（高校）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>工場の抜き取り検査の合格判定</h3><p>製品を全部検査できないとき、一部を抜き取って検査し「不良品が k 個以下ならロット全体を合格とする」という判定ルールが使われます。不良率 p が分かれば、抜き取った n 個の中に不良品がちょうど r 個含まれる確率は反復試行の公式で計算でき、「本当は不良率が高いロットを誤って合格させる確率」を見積もって、抜き取り個数や合格ライン k を設計します。</p><h3>薬の治験・ワクチンの有効性評価</h3><p>薬やワクチンの効果を確かめる治験では、投与したグループとしないグループで、症状が改善した人数や発症した人数を比べます。「効果がないのに、偶然これだけの差が出る確率」は、成功回数の確率を積み上げる反復試行（二項分布）の計算で評価され、有効性を判定する統計的な裏付けになっています。</p><h3>通信のビット誤り率とガチャの確率設計</h3><p>デジタル通信では、ビットが誤って届く確率（ビット誤り率）から、データをまとめたブロック全体が誤る確率を見積もります。これも「n 回の送信で誤りがちょうど r 回起こる確率」という反復試行の形です。同じ形は、くじやガチャで「n 回引いて当たりがちょうど r 回出る確率」の設計にも使われ、提供割合の表示や期待値の計算の土台になっています。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>ヤコブ・ベルヌーイ</strong>（1654〜1705、スイスの数学者）</p><p>スイスの数学者<strong>ヤコブ・ベルヌーイ</strong>（1654〜1705）が基礎を築きました。彼の死後の1713年に出版された著書『推測術』の中で、反復試行の確率の積み上げである二項分布の基礎が論じられ、試行回数を大きくすると成功の割合が成功確率に近づくという<strong>大数の法則</strong>も示されました。確率論が「偶然を数で扱う学問」として形になった出発点のひとつです。</p></section>
 <a class="linkcard" href="calc-repeated-trials.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">独立試行と反復試行の確率 計算機：試行回数 n、成功回数 r、成功確率 p を入れると、nCr × p^r × (1−p)^(n−r) を手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>成功回数の分布全体の平均や分散を扱う二項分布の項目、分布の代表値として結果の平均像を計算する期待値の項目、順番の数 nCr そのものの計算に使う二項定理の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>成功回数の分布全体の平均や分散を扱う二項分布の項目、分布の代表値として結果の平均像を計算する期待値の項目、順番の数 nCr そのものの計算に使う二項定理の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="probability-basics.html">確率の基本</a></li><li><a href="mean-variance.html">平均・分散・標準偏差</a></li><li><a href="permutations-combinations.html">順列・組合せの公式と解き方・例題</a></li></ul></section>
 </div>
 
 <footer>

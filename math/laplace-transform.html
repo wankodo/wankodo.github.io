@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="ラプラス変換｜数学ツール集">
 <meta property="og:description" content="微分方程式を代数の計算に直すラプラス変換を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/laplace-transform.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/laplace-transform.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/laplace-transform.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1><span class="accent">ラプラス</span>変換</h1><p>数学解法辞典 ― 微分・積分（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>自動制御とロボットの姿勢制御</h3><p>工場の自動制御やロボットの姿勢制御では、モーターや機械の動きを表す微分方程式をラプラス変換し、「伝達関数」と呼ばれる s の分数式の形で設計します。伝達関数の分母の根（極）の位置を見ることで、機械が安定するか、目標値にどれくらいの速さで追いつくかを、実際に動かす前に判定できます。</p><h3>電気回路の過渡現象の解析</h3><p>回路のスイッチを入れた直後、電流や電圧はすぐには安定せず、しばらく変化し続けます。この過渡現象は微分方程式で表されますが、ラプラス変換を使えば代数の計算で電流の時間変化を求められます。回路設計の現場で標準的に使われる道具です。</p><h3>機械の振動・応答の設計</h3><p>ばねやダンパーを持つ機械に外力が加わったときの応答も、同じ枠組みで扱えます。入力と出力の関係を伝達関数として表しておくことで、共振を避ける設計や、応答を速くする調整を計算の上で進められます。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>ピエール＝シモン・ラプラス</strong>（1749〜1827、フランスの数学者）／<strong>オリヴァー・ヘヴィサイド</strong>（1850〜1925）</p><p><strong>ピエール＝シモン・ラプラス</strong>（1749〜1827）はフランスの数学者で、確率論の著書などでこの変換を体系的に使いました。その名が変換の名前になっています。後に<strong>オリヴァー・ヘヴィサイド</strong>（1850〜1925）が、電気回路の計算にこの考え方を実用的に広め、工学の現場で使われる道具として定着させました。</p></section>
 <a class="linkcard" href="calc-laplace-transform.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">ラプラス変換 計算機：基本的な関数の変換と代表的な形の逆変換を、変換表の手順つきで計算します。指定した s での数値も表示します。</span></a>
-<section class="card"><h2>関連項目</h2><p>微分方程式そのものの解き方は二階線形微分方程式の項目、積分の計算方法は積分の手法や部分積分・置換積分の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>微分方程式そのものの解き方は二階線形微分方程式の項目、積分の計算方法は積分の手法や部分積分・置換積分の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="fourier.html">フーリエ変換の考え方</a></li><li><a href="differentiation-rules.html">いろいろな関数の微分</a></li><li><a href="newton-method.html">ニュートン法</a></li></ul></section>
 </div>
 
 <footer>

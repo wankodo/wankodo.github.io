@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="グラム・シュミットの直交化と最小二乗法｜数学ツール集">
 <meta property="og:description" content="グラム・シュミットの直交化と最小二乗法による直線あてはめを、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/least-squares.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/least-squares.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/least-squares.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>グラム・シュミットの<span class="accent">直交化</span>と最小二乗法</h1><p>数学解法辞典 ― 線形代数（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>GPSの測位計算</h3><p>GPS受信機は、複数の衛星までの距離の測定値から自分の位置を割り出します。測定には誤差がつきものなので、衛星の数だけある方程式はぴったりは解けません。そこで最小二乗法で「最も確からしい位置」を求めるのが測位計算の心臓部です。衛星が増えるほど、誤差が平均化されて精度が上がります。</p><h3>測量の網平均とセンサーの校正</h3><p>土地の測量では、基準点同士の距離や角度を何重にも測って、全体が最もよくつじつまの合う位置を最小二乗法で決めます（網平均）。また、センサーの出力と真の値の関係を測定データから直線で校正するキャリブレーションも、同じあてはめ計算です。</p><h3>機械学習の線形回帰と計算の安定化</h3><p>データから予測式を作る線形回帰は、最小二乗法そのものです。説明変数が多い場合、正規方程式をそのまま解くと数値誤差が膨らみやすいため、設計行列を直交化するQR分解（グラム・シュミットの直交化を行列にまとめたもの）経由で解くのが実務の標準です。直交化は、最小二乗計算を安定させる道具として今も現役です。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>ヨルゲン・ペデルセン・グラム</strong>（1850〜1916、デンマーク）／<strong>エアハルト・シュミット</strong>（1876〜1959、ドイツ）／<strong>カール・フリードリヒ・ガウス</strong>（1777〜1855）／ほか</p><p>直交化は<strong>ヨルゲン・ペデルセン・グラム</strong>（1850〜1916、デンマーク）と<strong>エアハルト・シュミット</strong>（1876〜1959、ドイツ）の名を取った方法です。最小二乗法は、<strong>カール・フリードリヒ・ガウス</strong>（1777〜1855）が小惑星ケレスの軌道計算（1801年）に使い、<strong>アドリアン＝マリ・ルジャンドル</strong>（1752〜1833）が1805年に最初に出版しました。どちらが先に思いついたかは、ガウスとルジャンドルの間で論争にもなった話として知られています。</p></section>
 <a class="linkcard" href="calc-least-squares.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">グラム・シュミットの直交化と最小二乗法 計算機：3次元ベクトル2本の直交化と、データへの最小二乗直線のあてはめを、内積や正規方程式の手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>内積と射影の項目、行列のランクと線形独立の項目、相関係数と回帰直線の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>内積と射影の項目、行列のランクと線形独立の項目、相関係数と回帰直線の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="linear-transformation.html">線形変換と回転行列</a></li><li><a href="quadratic-forms.html">二次形式と主軸変換</a></li><li><a href="jordan-form.html">ジョルダン標準形</a></li></ul></section>
 </div>
 
 <footer>

@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="数値積分（台形公式・シンプソン公式）｜数学ツール集">
 <meta property="og:description" content="台形公式とシンプソン公式で積分を数値的に近似する方法を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/numerical-integration.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/numerical-integration.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/numerical-integration.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1><span class="accent">数値積分</span>（台形公式・シンプソン公式）</h1><p>数学解法辞典 ― 微分・積分（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>船の排水量を出す「シンプソンの法則」</h3><p>造船では、船体の断面積を長さ方向にいくつか測り、シンプソン公式で積分して船体の体積、つまり排水量を求めます。船体は数式で書けない曲面なので、測った断面積からの数値積分が唯一の実務的な方法であり、「シンプソンの法則（第一法則）」の名で今も使われています。</p><h3>センサーデータからの積算量</h3><p>電力センサーが一定間隔で測った電力（kW）を時間で積分すれば消費電力量（kWh）になります。流量から総流量、加速度から速度変化を求めるのも同じです。等間隔の測定列に台形公式を適用する処理は、計測機器やデータロガーの内部で日常的に動いています。</p><h3>CADや地図の面積計算</h3><p>CADソフトやGIS（地理情報システム）が曲線で囲まれた土地や部品の面積を出すときも、境界を細かく区切って数値積分する考え方が土台にあります。式で書けない形の面積や体積を、測った点列から出すための標準的な道具です。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>トーマス・シンプソン</strong>（1710〜1761、イギリスの数学者）／<strong>ヨハネス・ケプラー</strong>（1571〜1630）</p><p>シンプソン公式は<strong>トーマス・シンプソン</strong>（1710〜1761、イギリスの数学者）が1743年に発表した近似法の本で広めました。<strong>ヨハネス・ケプラー</strong>（1571〜1630）は1615年にワイン樽の体積を測る本で、よく似た考え方の近似を使っていました。台形公式自体は古くから知られる基本的な近似で、特定の発明者はいません。シンプソン自身もこの公式の考案者というより、広めた人と位置づけられています。</p></section>
 <a class="linkcard" href="calc-numerical-integration.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">数値積分（台形公式・シンプソン公式） 計算機：関数と区間と分割数を入れると、台形公式とシンプソン公式の近似値と、正確な値との誤差を手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>定積分と面積の項目、積分の応用（体積・弧長）の項目、区分求積法の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>定積分と面積の項目、積分の応用（体積・弧長）の項目、区分求積法の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="integration-applications.html">積分の応用（体積・曲線の長さ）</a></li><li><a href="integration-techniques.html">置換積分・部分積分</a></li><li><a href="differentiation-rules.html">いろいろな関数の微分</a></li></ul></section>
 </div>
 
 <footer>

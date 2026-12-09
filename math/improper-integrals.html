@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="広義積分｜数学ツール集">
 <meta property="og:description" content="広義積分の極限としての定義、p判定による収束・発散の判定と値の求め方を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/improper-integrals.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/improper-integrals.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/improper-integrals.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>広義<span class="accent">積分</span></h1><p>数学解法辞典 ― 微分・積分（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>確率分布の正規化（指数分布・パレート分布）</h3><p>確率密度関数は「全体を積分すると 1」であることが約束です。待ち時間のモデルである指数分布は 0 から ∞ までの区間で定義され、その全体の積分が 1 になることは広義積分の計算で確かめられます。区間が無限に続く以上、この確認は広義積分なしにはできません。逆に、密度の形が決まっているときに「全体で 1」になるよう定数を決める計算も、広義積分の収束が前提です。</p><h3>所得分布のパレート分布</h3><p>所得や資産の分布を表すパレート分布は、裾（大きな値の側）が 1/x^p の形でゆっくり減っていく分布です。裾の減り方が遅いと広義積分が発散側に近づき、理論上の平均が存在しない（発散する）場合すらあります。「一部の富裕層が全体を大きく左右する」現象を、収束・発散の言葉で捉えられるのがこの分布の特徴です。</p><h3>無限遠まで及ぶポテンシャル（重力・電場）</h3><p>重力や電場のポテンシャルは、基準点を無限遠において定義されます。たとえば天体の重力から脱出するために必要なエネルギー（脱出速度の計算の土台）は、表面から無限遠までの広義積分で求めます。この積分が収束するからこそ、「無限遠まで行くのに必要なエネルギーは有限」という結論が得られます。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line">特定の個人ではなく、微積分全体の厳密化の中で生まれた定義</p><p>広義積分には、特定の考案者はいません。無限に続く区間の積分は、ニュートンやライプニッツによる微積分の創始以来、形式的な計算としては扱われてきましたが、当初は「なぜその値になるのか」の根拠が曖昧でした。19世紀にコーシーらが極限の考え方を厳密に整えていく流れの中で、広義積分も「端を文字に置き換え、極限を取る」という定義としてきちんと位置づけられました。誰か一人の発明ではなく、微積分全体の厳密化の中で生まれた定義です。</p></section>
 <a class="linkcard" href="calc-improper-integrals.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">広義積分 計算機：∫₀¹ x^p dx 型と ∫₁^∞ 1/x^p dx 型について、指数 p を入れると収束・発散の判定と値を手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>有限区間の積分を計算する定積分の項目（原始関数の求め方が土台になります）や、無限に続く和の収束・発散を調べる級数の収束判定の項目と深く関係します。実際、広義積分と級数には「積分判定法」という橋渡しがあり、片方の収束・発散からもう片方を判定できます。あわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>有限区間の積分を計算する定積分の項目（原始関数の求め方が土台になります）や、無限に続く和の収束・発散を調べる級数の収束判定の項目と深く関係します。実際、広義積分と級数には「積分判定法」という橋渡しがあり、片方の収束・発散からもう片方を判定できます。あわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="integration.html">定積分</a></li><li><a href="riemann-sum.html">区分求積法</a></li><li><a href="mean-value-theorem.html">平均値の定理</a></li></ul></section>
 </div>
 
 <footer>

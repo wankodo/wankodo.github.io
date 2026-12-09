@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="二階線形漸化式｜数学ツール集">
 <meta property="og:description" content="a_{n+2}＝p a_{n+1}＋q a_n を特性方程式で解く二階線形漸化式を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/second-order-recurrence.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/second-order-recurrence.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/second-order-recurrence.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>二階<span class="accent">線形漸化式</span></h1><p>数学解法辞典 ― 数列（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>世代をまたぐ人口・個体数モデル</h3><p>「今年の個体数は去年の繁殖と一昨年の成熟個体の両方に依存する」といったモデルは、二階の漸化式で書けます。一般項が分かれば、特性根の大きさから「増え続けるか、頭打ちか、振動するか」が読み取れ、長期の見通しを立てられます。フィボナッチのウサギの繁殖モデルがその原型です。</p><h3>分割統治アルゴリズムの計算量</h3><p>大きな問題を小さい問題に分割して解くアルゴリズムでは、計算回数が漸化式で表されます。問題を半分ずつに割るタイプではフィボナッチ型に近い漸化式が現れることもあり、特性方程式で一般項を出すことで、入力サイズ n に対して計算量がどの速さで増えるかを見積もります。</p><h3>黄金比と自然・デザイン</h3><p>フィボナッチ数列の隣り合う項の比は黄金比 φ に近づきます。ヒマワリの種や松ぼっくりのらせんの本数がフィボナッチ数に一致する背景にはこの収束があり、黄金比は建築やデザインの比率としても長く使われてきました。その出発点がこの漸化式と特性方程式です。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>フィボナッチ</strong>（1170年頃〜1250年頃）／<strong>ジャック・フィリップ・マリー・ビネ</strong>（1786〜1856、フランス）／<strong>アブラーム・ド・モアブル</strong></p><p><strong>フィボナッチ</strong>（レオナルド・ピサーノ、1170年頃〜1250年頃）が『算盤の書』（1202）で、ウサギの繁殖の問題とともにフィボナッチ数列を紹介しました。一般項の公式（ビネの公式）は、フランスの<strong>ジャック・フィリップ・マリー・ビネ</strong>（1786〜1856）が1843年に発表したもので、<strong>アブラーム・ド・モアブル</strong>が1730年に先に同じ公式を得ていたことも知られています。</p></section>
 <a class="linkcard" href="calc-second-order-recurrence.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">二階線形漸化式 計算機：p、q と初項 a<sub>0</sub>、a<sub>1</sub>、求める n を入れると、特性方程式の手順つきで一般項と第 n 項を計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>等比数列や等差数列の一般項、数列の和の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>等比数列や等差数列の一般項、数列の和の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="recurrence.html">漸化式</a></li><li><a href="sigma.html">Σの公式</a></li><li><a href="grouped-sequences.html">群数列</a></li></ul></section>
 </div>
 
 <footer>
