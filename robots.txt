@@ -1,10 +1,10 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wankodo.github.io/sitemap.xml
-Sitemap: https://wankodo.github.io/mobility-simulator/sitemap.xml
-Sitemap: https://wankodo.github.io/money-tools/sitemap.xml
-Sitemap: https://wankodo.github.io/uranai/sitemap.xml
-Sitemap: https://wankodo.github.io/insurance/sitemap.xml
-Sitemap: https://wankodo.github.io/history/sitemap.xml
-Sitemap: https://wankodo.github.io/ai-connector-recipes/sitemap.xml
+Sitemap: https://yorozu-dougubako.github.io/sitemap.xml
+Sitemap: https://yorozu-dougubako.github.io/mobility-simulator/sitemap.xml
+Sitemap: https://yorozu-dougubako.github.io/money-tools/sitemap.xml
+Sitemap: https://yorozu-dougubako.github.io/uranai/sitemap.xml
+Sitemap: https://yorozu-dougubako.github.io/insurance/sitemap.xml
+Sitemap: https://yorozu-dougubako.github.io/history/sitemap.xml
+Sitemap: https://yorozu-dougubako.github.io/ai-connector-recipes/sitemap.xml
