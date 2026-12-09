@@ -146,6 +146,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inA">a（1つ目の極）<span class="fl-note"> b と異なる値</span></label><input type="number" id="inA" inputmode="decimal" step="any" placeholder="例：1"></div>
 <div class="field"><label for="inB">b（2つ目の極）<span class="fl-note"> a と異なる値</span></label><input type="number" id="inB" inputmode="decimal" step="any" placeholder="例：3"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">積分値は、閉曲線 C が反時計回りで、a と b の両方を内部に含む場合の値です。極が実数でない場合や、極が1つだけの場合には対応していません。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>留数と閉曲線積分、極のまわりの情報</h2><p>留数は、複素関数の極（発散する点）のまわりでの振る舞いを表す量で、閉曲線に沿った積分が、内部の極の留数の和に 2πi を掛けたものになるという留数定理の主役です。実数の積分を複素数の世界に持ち込んで計算する強力な方法の基礎になっています。</p><p>分子の係数 p・q と2つの実数の極 a・b を入れると、各極での留数と、両方の極を内部に含む反時計回りの閉曲線に沿った積分値が手順つきで表示されます。留数は、各極の近くで関数を部分分数に分けたときの係数として読み取れます。極 a と b は異なる実数で入力します。留数の符号は分子の係数と極の位置で決まります。積分値は留数の和に 2πi を掛けた形で表示されます。</p><p>積分値は、閉曲線が両方の極を内部に含み、反時計回りである場合の値です。極が1つだけ内部にある場合は、その極の留数だけが効きます。極が複素数の場合や、2位以上の極を持つ関数はこの計算機では扱いません。a と b が等しい場合は2位の極になるため入力できません。留数の和に 2πi を掛ける公式は、閉曲線の向きが反時計回りであることが前提です。時計回りの場合は符号が反転します。極の位置と閉曲線の内外関係が、積分値を決める要素です。部分分数分解が留数計算の実務的な手順になります。</p></section>
 <a class="linkcard" href="residue.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">複素積分と留数の考え方、留数の定義と留数定理、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -155,7 +156,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

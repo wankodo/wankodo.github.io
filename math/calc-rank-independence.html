@@ -151,6 +151,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inH">3行2列 a<sub>32</sub><span class="fl-note"> 数値</span></label><input type="number" id="inH" inputmode="decimal" placeholder="例：8"></div>
 <div class="field"><label for="inI">3行3列 a<sub>33</sub><span class="fl-note"> 数値</span></label><input type="number" id="inI" inputmode="decimal" placeholder="例：9"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">数値は小数第4位まで表示します（消去の途中の丸め誤差は表示上のものです）。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>行列のランクと線形独立</h2><p>行列のランクは、行基本変形で得られる階段形のピボットの数で、行列が持つ独立な情報の量を表します。3×3行列でランクが3なら列ベクトルは線形独立で逆行列が存在し、ランクが3未満なら線形従属で、ベクトル同士に依存関係があります。連立方程式の解の存在と一意性の判定に直結します。</p><p>9成分を入れると、ガウス消去の行操作の手順、最終的な階段形、ランクと線形独立・従属の判定が表示されます。部分ピボット選択により、数値的に安定な消去が行われます。数値は小数第4位まで表示され、途中の丸めは表示上のものです。成分は行ごとに左から右へ入力します。消去の手順を追うと、ピボットが現れる位置とランクの関係が見えてきます。単位行列のランクは3です。</p><p>ランクは行基本変形で変わりませんが、階段形そのものは手順によって異なります。ピボットが0に近い場合は、丸め誤差でランクの判定が微妙になることがあります。線形従属であることは、ある列が他の列の組み合わせで表せることを意味し、その係数は消去の結果から読み取れます。ランクが3未満の行列は、平面や直線へ図形をつぶす変換に対応します。連立方程式の解が一意に決まるのは、係数行列のランクが未知数の個数に等しい場合です。消去の過程で現れるピボットの位置が、独立な列を示します。</p></section>
 <a class="linkcard" href="rank-independence.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">行列のランクと線形独立の考え方、階段形の作り方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -160,7 +161,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

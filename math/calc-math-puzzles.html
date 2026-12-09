@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="modeSel">モード<span class="fl-note"> ハノイの塔か魔方陣か</span></label><select id="modeSel" style="width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;"><option value="hanoi">ハノイの塔</option><option value="magic">魔方陣</option></select></div>
 <div class="field"><label for="inA">n<span class="fl-note"> ハノイは円盤の枚数（1〜20）、魔方陣は一辺の数（奇数 3〜9）</span></label><input type="number" id="inA" inputmode="numeric" step="1" placeholder="例：3"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">この計算機は奇数次の魔方陣だけを扱います。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>ハノイの塔と魔方陣、遊びの中の数学</h2><p>ハノイの塔は、円盤をルールに従って移すパズルで、最小手数が 2^n−1 になることが漸化式から導けます。魔方陣は、縦・横・斜めの和がすべて等しくなる数の配置で、奇数次では Siamese 法という規則的な作り方があります。どちらも、再帰や規則性の発見という数学の考え方を遊びの中で体験できる題材です。</p><p>ハノイの塔モードでは円盤の枚数 n から最小手数が表示され、n が5以下なら全手順も列挙されます。魔方陣モードでは一辺の数 n（奇数3から9）から、構成した方陣と定和が示されます。定和は 1 から n² までの合計を n で割った値です。ハノイの塔では n を1増やすごとに最小手数がほぼ2倍になります。魔方陣では定和が一辺の数の関数として決まり、配置の規則性と合わせて確認できます。</p><p>ハノイの塔の手数は n が1増えるごとにほぼ2倍になり、n＝20でも約104万手になります。魔方陣はこの計算機では奇数次のみ対応で、偶数次は別の構成法が必要です。魔方陣の解は回転や反転で得られるものも含め複数存在し、表示されるのはそのうちの1つです。ハノイの塔の最小手数の漸化式は、最大の円盤を1回動かす前後で問題が半分になる構造を持ちます。魔方陣の定和は、全体の合計を行数で割ることで求まります。どちらも、規則性を見つけることが解法の中心です。</p></section>
 <a class="linkcard" href="math-puzzles.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">ハノイの塔の再帰構造と最小手数 2^n − 1、魔方陣の定和と Siamese 法による構成、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

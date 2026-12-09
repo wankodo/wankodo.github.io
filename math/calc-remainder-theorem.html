@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inCoeffs">多項式の係数（高い次数からカンマ区切り）<span class="fl-note"> 例：1,-2,3,-5</span></label><input type="text" id="inCoeffs" inputmode="decimal" placeholder="例：1,-2,3,-5"></div>
 <div class="field"><label for="inA">a（割る式 x−a の a）<span class="fl-note"> 小数可</span></label><input type="number" id="inA" inputmode="decimal" step="any" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>剰余の定理と組立除法</h2><p>剰余の定理は、多項式 P(x) を x−a で割った余りが P(a) に等しいという定理です。割り算をしなくても代入だけで余りが分かり、余りが0なら x−a が因数であること（因数定理）も分かります。高次方程式の解の候補を試す作業の効率を大きく上げる道具です。</p><p>多項式の係数を高い次数からカンマ区切りで入れ、a を指定すると、組立除法の手順と余り、商の係数が表示されます。対応は最大6次までです。係数の並びでは、欠けている次数の係数を0として入れる必要があります。たとえば x³−2x²＋3x−5 なら「1,-2,3,-5」です。係数は高い次数から順にカンマで区切って入力します。a の符号は割る式 x−a の a に対応します。余りと P(a) の値が一致することが定理の主張です。</p><p>割る式が x＋a の形の場合は、a の符号を反転して入力します（x−(−a) と読むため）。組立除法の最後の数が余り、それ以外が商の係数です。余りが0でない場合、その a は方程式 P(x)＝0 の解ではありません。組立除法は、係数だけを並べて掛けて足す操作の繰り返しです。余りが0になる a が方程式の解の候補であり、高次方程式の因数分解への入り口になります。欠けた次数の係数を0として入れることが、係数の並びを正しく保つ条件です。</p></section>
 <a class="linkcard" href="remainder-theorem.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">剰余の定理の考え方、因数定理との関係、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

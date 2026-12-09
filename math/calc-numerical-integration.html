@@ -146,6 +146,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inB">上端 b<span class="fl-note"> a より大きい値</span></label><input type="number" id="inB" inputmode="decimal" placeholder="例：1"></div>
 <div class="field"><label for="inC">分割数 n<span class="fl-note"> 1〜100の整数。シンプソン公式には偶数が必要</span></label><input type="number" id="inC" inputmode="numeric" step="1" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">数値は小数第4位まで表示します。1/x を選んだときは a に 0 より大きい値が必要です。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>数値積分、台形公式とシンプソン公式</h2><p>原始関数が求められない積分や、測定データしかない場合には、区間を細かく分けて近似する数値積分が使われます。台形公式は各区間を台形で、シンプソン公式は放物線で近似するため、同じ分割数でもシンプソン公式のほうが一般に精度が高くなります。分割を細かくするほど誤差は小さくなります。</p><p>関数と区間 [a, b]、分割数 n を入れると、台形公式の近似値と、n が偶数の場合はシンプソン公式の近似値、さらに正確な値と誤差が表示されます。n を増やして誤差の減り方を比べると、公式ごとの収束の速さが見えてきます。分割数10以下では分点の関数値も列挙されます。分割数を増やして誤差の減り方を比べると、公式ごとの精度の差が見えてきます。シンプソン公式を使う場合は分割数を偶数にしてください。</p><p>シンプソン公式には偶数の分割数が必要です。1/x のように区間内で発散する関数では、そのままでは近似が意味を持ちません（この計算機では a に正の値が必要です）。関数の変化が激しい区間では、分割を細かくしても誤差が残りやすい点に注意してください。分割数を2倍にすると、台形公式の誤差はおよそ4分の1、シンプソン公式では16分の1になります。関数の曲がり方が大きい区間では誤差が残りやすいため、区間を分けて適応的に細かくする方法も使われます。</p></section>
 <a class="linkcard" href="numerical-integration.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">数値積分（台形公式・シンプソン公式）の考え方、係数の並び方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -155,7 +156,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

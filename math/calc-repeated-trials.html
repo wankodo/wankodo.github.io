@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inR">成功回数 r<span class="fl-note"> 0以上 n 以下の整数</span></label><input type="number" id="inR" inputmode="numeric" step="1" placeholder="例：2"></div>
 <div class="field"><label for="inP">1回の成功確率 p<span class="fl-note"> 0〜1（例：1/6 なら約0.1667）</span></label><input type="number" id="inP" inputmode="decimal" step="any" placeholder="例：0.5"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>反復試行の確率、成功回数の数え方</h2><p>反復試行は、同じ条件の試行を繰り返すもので、n 回中ちょうど r 回成功する確率は、成功する回の選び方 nCr と、各回の確率の積を掛けて求めます。コイン投げやサイコロ、製品の検査など、独立な繰り返しの確率計算の基本形で、二項分布の確率そのものです。</p><p>試行回数 n、成功回数 r、1回の成功確率 p を入れると、nCr・p の r 乗・(1−p) の (n−r) 乗の各値を含む手順と確率が表示されます。p は小数で入力し、1/6なら約0.1667と入れます。r は0以上 n 以下の整数です。成功確率 p は0から1の小数で入力します。試行回数と成功回数の大小関係を満たす入力が必要です。確率が最大になる r は期待値の近くにあります。</p><p>この確率は「ちょうど r 回」であって「r 回以上」ではありません。以上・以下の確率が欲しい場合は、該当する r についての確率を足し合わせます。各試行が独立で、成功確率が毎回同じであることが前提です。p の入力をパーセント表示と混同しないよう注意してください。成功回数の期待値は np、分散は np(1−p) です。r が期待値に近いほど確率が大きくなります。n を増やすと分布は平均のまわりに相対的に集中していきます。確率の合計が、すべての r について1になることも確認できます。</p></section>
 <a class="linkcard" href="repeated-trials.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">独立試行と反復試行の確率の考え方、nCr × p^r × (1−p)^(n−r) の各因子の意味、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

@@ -148,6 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inQ">区間の右端 q<span class="fl-note"> p より大きい値、小数可</span></label><input type="number" id="inQ" inputmode="decimal" step="any" placeholder="例：2"></div>
 <div class="field"><label for="inN">分割数 n<span class="fl-note"> 1〜10000 の整数</span></label><input type="number" id="inN" inputmode="numeric" step="1" placeholder="例：4"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>区分求積法、短冊の和から積分へ</h2><p>区分求積法は、区間を細かい短冊に分け、各短冊の面積の和で曲線下の面積を近似し、分割を細かくした極限として定積分を定義する方法です。右端近似と左端近似は、短冊の高さを区間の右端・左端の関数値で取る方法で、単調な関数では真の値を上下から挟みます。積分の定義そのものに触れる考え方です。</p><p>2次関数の係数と区間、分割数 n を入れると、右端近似・左端近似と定積分の厳密値が手順つきで表示されます。n を大きくすると2つの近似が厳密値に近づいていく様子を確認できます。短冊の幅は (q−p)/n です。n は1から10000までの整数です。分割数を増やすと、右端近似と左端近似が厳密値に近づいていきます。区間の幅と分割数から短冊の幅が決まります。係数を変えて関数の形と近似の関係を試せます。</p><p>関数が区間内で増減を変える場合、右端近似と左端近似のどちらが大きいかは一概には言えません。近似の誤差は分割数にほぼ反比例して減ります。面積ではなく符号つきの積分を近似しているため、関数が負の部分では短冊の寄与も負になります。分割数を増やすと、右端近似と左端近似の差は小さくなっていきます。単調な関数では、2つの近似が真の値を挟むため、誤差の上限も見積もれます。区分求積法の極限が定積分であることが、面積と原始関数を結びつけます。</p></section>
 <a class="linkcard" href="riemann-sum.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">区分求積法の考え方、右端近似・左端近似の式と定積分との関係、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -157,7 +158,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

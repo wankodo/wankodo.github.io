@@ -150,6 +150,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inP">目的関数の p（x の係数）</label><input type="number" id="inP" inputmode="decimal" step="any" placeholder="例：3"></div>
 <div class="field"><label for="inQ">目的関数の q（y の係数）</label><input type="number" id="inQ" inputmode="decimal" step="any" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">条件を満たす点がない場合は、その旨を表示します。領域が開いていて最大値が存在しない可能性がある場合は、結果に注意を添えます。数値は小数第4位まで表示します。</p></section>
+<section class="card" data-adsense-desc="1"><h2>線形計画法、領域の頂点で最適値が決まる</h2><p>線形計画法は、一次不等式で表される制約のもとで、一次式の目的関数の最大・最小を求める方法です。最適値は領域の頂点のいずれかで得られるため、頂点候補をすべて調べれば答えが決まります。生産計画や資源配分の最適化で使われる、実用性の高い数学です。</p><p>x と y が0以上という前提で、制約2本と目的関数の係数を入れると、領域の頂点候補と各点での目的関数の値、最大値・最小値が手順つきで表示されます。条件を満たす点がない場合はその旨が示されます。領域が開いている場合は、最大値が存在しない可能性への注意が添えられます。制約の右辺を大きくすると領域が広がり、最大値は増えるか変わらないかのどちらかです。頂点候補ごとの目的関数の値を比べる過程が手順に示されます。</p><p>頂点で最適値が得られるのは目的関数も制約も一次式の場合の性質です。係数の符号によっては、最大値を与える頂点が軸の上になることもあります。個数の問題では整数条件が加わり、頂点の解をそのまま使えない場合があります（整数計画法）。数値は小数第4位まで表示されます。目的関数の等高線を平行移動させていくと、領域と最後に接する点が最適解になります。制約を増やすと領域は狭くなり、最適値は悪化するか変わらないかのどちらかです。頂点候補の列挙は、制約の境界線同士の交点を調べる作業です。</p></section>
 <a class="linkcard" href="locus-region.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">軌跡と不等式の表す領域の記事：軌跡・領域の考え方と、線形計画法の手順・例題を解説しています。</span></a>
 </div>
 
@@ -159,7 +160,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

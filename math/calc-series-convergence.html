@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inMode">級数の種類<span class="fl-note"> 判定したい級数を選んでください</span></label><select id="inMode"><option value="geo">等比級数 Σ r^n（n＝0〜∞）</option><option value="p">p級数 Σ 1/n^p（n＝1〜∞）</option><option value="fact">Σ x^n/n!（n＝0〜∞）に比判定</option></select></div>
 <div class="field"><label for="inA">パラメータ（r、p、または x）<span class="fl-note"> 選んだ級数に応じて、公比 r、指数 p、変数 x の値を入れます。実数</span></label><input type="number" id="inA" inputmode="decimal" step="any" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">対応しているのは等比級数、p級数、Σ x^n/n! の3種類だけです。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>級数の収束判定と代表的な3つの型</h2><p>無限級数が収束するか発散するかは、項がどれだけ速く小さくなるかで決まります。等比級数は公比の絶対値、p級数は指数 p が境目になり、Σ x^n/n! は階乗の速い増加のおかげですべての x で収束して e^x を与えます。収束半径の考え方も、こうした判定の積み重ねの上にあります。</p><p>級数の種類とパラメータを入れると、収束・発散の判定と、収束する場合の和や理由が表示されます。等比級数 Σ r^n は |r| が1より小さいとき収束し、p級数 Σ 1/n^p は p が1より大きいとき収束します。比判定の考え方も手順に示されます。パラメータの意味は選んだ級数によって変わります。境目の値を入力して、判定が発散になることを確認すると、収束条件の意味が明確になります。</p><p>項が0に近づくことは収束の必要条件ですが、十分条件ではありません。調和級数 Σ 1/n は項が0に近づいても発散します。境目の値（|r|＝1、p＝1）では発散する点に注意してください。対応しているのは代表的な3種類だけで、一般の級数には比較判定など別の方法が必要です。比判定では、隣り合う項の比の極限が1より小さいかどうかを見ます。階乗を含む級数では比が0に近づくため、すべての x で収束します。収束する級数では、項を十分先まで足せば誤差を小さくできます。</p></section>
 <a class="linkcard" href="series-convergence.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">級数の収束判定と収束半径の考え方、比判定やp級数の判定方法、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

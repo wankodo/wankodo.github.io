@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inA">p（y' の係数）<span class="fl-note"> 実数</span></label><input type="number" id="inA" inputmode="decimal" step="any" placeholder="例：-3"></div>
 <div class="field"><label for="inB">q（y の係数）<span class="fl-note"> 実数</span></label><input type="number" id="inB" inputmode="decimal" step="any" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">扱うのは定数係数の同次形 y'' ＋ p y' ＋ q y ＝ 0 だけです。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>二階線形微分方程式と特性方程式</h2><p>y&#x27;&#x27;＋p y&#x27;＋q y＝0 の形の微分方程式は、ばねの振動や電気回路の応答を表す基本モデルです。解を指数関数の形と仮定すると特性方程式 r²＋p r＋q＝0 が得られ、その根の種類によって解の姿が決まります。減衰しながら振動するか、振動せずに戻るかは、判別式の符号で決まります。</p><p>係数 p と q を入れると、特性方程式の判別式による場合分けと一般解が表示されます。異なる実数根なら指数関数の和、重根なら t を掛けた項が加わり、複素根なら指数関数に三角関数が掛かった減衰振動の形になります。任意定数は初期条件で決まります。判別式の符号で3つの場合に分かれます。重根の場合は t を掛けた項が現れる点が、他の場合との違いです。一般解の任意定数は初期条件で決まります。</p><p>扱うのは定数係数の同次形だけです。右辺に外力の項がある場合は、特解を別に求めて加える必要があります。複素根の場合の実数解は、実部と虚部を使って書き直した形で表示されます。p と q の符号が、系の安定性（解が減衰するか発散するか）を左右します。判別式が負の場合の解は、減衰しながら振動する形になります。p が正で q が正なら、解は時間とともに減衰して0に近づきます。特性方程式の根の実部が、減衰か発散かを決める要素です。</p></section>
 <a class="linkcard" href="second-order-ode.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">二階線形微分方程式の考え方、特性方程式による解き方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

@@ -146,6 +146,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inC">v（初期分布で状態1にいる確率）<span class="fl-note"> 0以上1以下。状態1に確定なら1、状態2に確定なら0</span></label><input type="number" id="inC" inputmode="decimal" step="any" placeholder="例：1"></div>
 <div class="field"><label for="inD">n（ステップ数）<span class="fl-note"> 0以上50以下の整数</span></label><input type="number" id="inD" inputmode="numeric" step="1" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">定常分布は、十分長く繰り返したときに分布が落ち着く先です。p ＝ 1 かつ q ＝ 0 のときは、どちらの状態からも出られないため定常分布は一意に決まりません。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>マルコフ連鎖、状態の移り変わりと定常分布</h2><p>マルコフ連鎖は、次の状態が現在の状態だけで決まる確率的な移り変わりのモデルです。天気の移り変わりや、顧客がブランドを乗り換える様子、ウェブページの重要度計算などに使われます。長く繰り返すと分布が一定の形に落ち着くことが多く、それが定常分布です。</p><p>状態1から状態1へ留まる確率 p、状態2から状態1へ移る確率 q、初期分布 v、ステップ数 n を入れると、各ステップ後の分布と定常分布が表示されます。遷移行列は行が今の状態、列が次の状態です。ステップを進めるほど分布は定常分布に近づいていきます。初期分布 v は状態1にいる確率であり、状態1に確定している場合は1、状態2に確定している場合は0と入れます。ステップ数を増やすと分布の変化が小さくなっていきます。</p><p>p＝1かつ q＝0のときは、どちらの状態からも出られず、定常分布は一意に決まりません。定常分布は「十分長く繰り返した先」の分布であり、有限ステップの分布とは一般に一致しません。確率は0以上1以下で、行ごとの合計が1になる形で入力します。定常分布では、1ステップ進めても分布が変わりません。初期分布の影響はステップを重ねるほど薄れていきます。遷移確率の行ごとの合計が1であることが、確率の保存を表しています。状態の数が増えても考え方は同じです。</p></section>
 <a class="linkcard" href="markov-chains.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">マルコフ連鎖の考え方、遷移行列と定常分布、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -155,7 +156,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

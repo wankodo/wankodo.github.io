@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inS">標本の合計 s<span class="fl-note"> 標本について調べた値の合計（0以上）</span></label><input type="number" id="inS" inputmode="decimal" step="any" placeholder="例：6"></div>
 <div class="field"><label for="inPop">母集団の大きさ N<span class="fl-note"> 全体の個数（正の整数）</span></label><input type="number" id="inPop" inputmode="decimal" step="any" placeholder="例：20000"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>標本調査、一部から全体を推定する</h2><p>標本調査は、全体の一部を抜き取って調べ、その結果から全体の様子を推定する方法です。全数調査が難しい場合に使われ、世論調査や品質検査、生物の個体数推定などが代表例です。推定の精度は標本の大きさと、偏りのない抜き取り方に左右されます。</p><p>標本数 n、標本の合計 s、母集団の大きさ N を入れると、標本の平均と母集団全体の推定合計が手順つきで表示されます。推定合計は「標本の平均×N」で計算されます。たとえば不良品の個数のように、合計が個数を表す場合にも同じ計算が使えます。標本の平均が先に求まり、それに母集団の大きさを掛けて推定合計が得られます。標本数が母集団に近いほど、推定は実態に近づきます。</p><p>推定値はあくまで目安で、標本の取り方に偏りがあると全体像とずれます。標本数が小さいほど推定のばらつきは大きくなります。合計 s は0以上、標本数と母集団の大きさは正の整数で入力してください。推定の誤差の大きさ自体を評価するには、標準誤差の考え方が必要になります。標本平均に母集団の大きさを掛ける推定は、比率による推定と同じ考え方です。標本が全体を代表していない場合、標本数を増やしても偏りは解消しません。無作為に抜き取ることが、推定の妥当性の前提です。</p></section>
 <a class="linkcard" href="sampling-survey.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">標本調査の考え方、標本の平均から全体を推定する公式、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

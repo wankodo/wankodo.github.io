@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inA">λ（ラムダ）<span class="fl-note"> 単位時間あたりの平均回数、0より大きい数</span></label><input type="number" id="inA" inputmode="decimal" step="any" placeholder="例：3"></div>
 <div class="field"><label for="inB">k または t<span class="fl-note"> ポアソン分布では回数 k（0以上の整数）、指数分布では時間 t（0以上）</span></label><input type="number" id="inB" inputmode="decimal" step="any" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">λ は「1時間に平均○件」のような、考える時間あたりの平均回数です。時間の長さを変えるときは λ も比例させて入力してください。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>ポアソン分布と指数分布、出来事の回数と待ち時間</h2><p>ポアソン分布は、一定の平均ペースでランダムに起こる出来事が、単位時間にちょうど k 回起こる確率を表します。電話の着信数や事故の件数のモデルになります。指数分布は、次の出来事までの待ち時間の分布で、両者は同じ現象の表裏です。待ち時間に「記憶がない」性質を持つことが指数分布の特徴です。</p><p>ポアソンモードでは平均回数 λ と回数 k から、ちょうど k 回の確率と k 回以下の累積確率が、指数モードでは λ と時間 t から、待ち時間が t 以下・t 超になる確率と平均待ち時間 1/λ が表示されます。λ は考える時間あたりの平均回数です。λ は平均回数であり、整数でなくても構いません。ポアソンモードの k は回数、指数モードの t は時間を表し、同じ入力欄でも意味が変わります。</p><p>時間の長さを変える場合は λ も比例させて入力し直す必要があります。ポアソン分布では平均と分散がどちらも λ に等しくなります。出来事同士が独立で、ペースが一定という前提が崩れる場合（混雑時間帯など）は、モデルとのずれが生じます。λ が大きいとポアソン分布は正規分布に近づきます。指数分布の平均待ち時間は 1/λ で、中央値はそれより小さくなります。出来事のペースが一定という前提のもとで、回数と待ち時間の分布が結びついています。</p></section>
 <a class="linkcard" href="poisson-distribution.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">ポアソン分布と指数分布の公式、無記憶性、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

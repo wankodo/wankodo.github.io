@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inB">b（2bxy の b）<span class="fl-note"> xy の係数は 2b。例えば xy の係数が 2 なら b ＝ 1</span></label><input type="number" id="inB" inputmode="decimal" step="any" placeholder="例：1"></div>
 <div class="field"><label for="inC">c（y² の係数）</label><input type="number" id="inC" inputmode="decimal" step="any" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">分類は ac − b² の符号で判定します（正なら楕円型、負なら双曲型、0 なら放物型）。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>二次形式と主軸変換、曲線の分類</h2><p>二次形式 f(x, y)＝a x²＋2b xy＋c y² は、対称行列で表される2変数の2次式で、その等高線は楕円・双曲線・放物線状の曲線になります。座標軸を回転させて xy の項を消す主軸変換により、曲線の本当の軸の向きと形が明らかになります。最適化における2階条件の判定にも使われます。</p><p>係数 a・b・c を入れると、固有値・回転角・標準形と、楕円型／双曲型／放物型の分類が手順つきで表示されます。ここでの b は xy の係数の半分である点に注意してください。分類は ac−b² の符号で決まり、正なら楕円型、負なら双曲型、0なら放物型です。b の入力は xy の係数の半分である点が、この計算機で最も注意すべき約束です。分類の判定は ac−b² の符号で行われます。</p><p>b の入力は「2bxy の b」であり、xy の係数が2なら b＝1 と入れます。ここを取り違えると分類まで変わってしまいます。固有値の符号がそろっていれば原点で極値を取り、符号が混ざれば鞍点になります。回転角は主軸の向きを表し、90°ずれた軸も対になる軸です。主軸変換後の標準形では、曲線の軸が座標軸に一致し、形の分類が一目で分かります。固有値の符号の組み合わせが、原点が極値か鞍点かを決めます。回転角は、xy の項を消す条件から求まります。</p></section>
 <a class="linkcard" href="quadratic-forms.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">二次形式と主軸変換の考え方、固有値と回転角の求め方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

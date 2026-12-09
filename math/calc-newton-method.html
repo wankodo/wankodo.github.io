@@ -318,7 +318,8 @@ if(modeSel.value==="sqrt")calcSqrt();else calcPoly();
 document.getElementById("calcBtn").addEventListener("click",calc);
 })();
 </script>
- <a class="linkcard" href="newton-method.html">
+ <section class="card" data-adsense-desc="1"><h2>ニュートン法、接線で解に近づく</h2><p>ニュートン法は、方程式 f(x)＝0 の解を、接線との交点を次の近似とする反復で求める数値計算法です。解の近くから始めれば、誤差が急速に小さくなる二次収束を示します。平方根の計算や、公式では解けない方程式の近似解を計算機で求める際の標準的な方法です。</p><p>平方根モードでは正の数 a に対して √a の反復表が、一般モードでは3次以下の多項式と初期値 x0 から反復の様子が表示されます。近似値が安定してくる過程と、収束の速さを確認できます。反復は最大50回で、変化が十分小さくなれば収束とみなします。初期値を変えて反復の様子を比べると、収束の速さや到達する解が初期値に依存することが分かります。平方根モードでは正の数を入力します。</p><p>初期値の選び方によっては発散したり、別の解に収束したりします。導関数が0に近い点では次の近似が大きく跳びます。重解の近くでは収束が遅くなります。得られた近似値は、もとの方程式に代入して残差を確認するのが確実な検算です。初期値を解に近づけるほど、収束までの反復回数は減ります。平方根の計算では、近似値と a を近似値で割った値の平均を取る操作がニュートン法に対応します。反復表の変化の小さくなり方から、二次収束の速さを実感できます。</p></section>
+<a class="linkcard" href="newton-method.html">
  <span class="lc-t">解法の解説を読む →</span>
  <span class="lc-d" style="display:block;">ニュートン法の考え方・更新式・例題と、コンピュータの数値計算アルゴリズムとしての「現場での使われ方」を解説しています。</span>
  </a>
@@ -330,7 +331,7 @@ document.getElementById("calcBtn").addEventListener("click",calc);
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

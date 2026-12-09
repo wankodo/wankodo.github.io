@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="typeSel">型</label><select id="typeSel" style="width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;"><option value="1">1/(k(k+1))</option><option value="2">1/(k(k+2))</option><option value="3">1/((2k−1)(2k+1))</option></select></div>
 <div class="field"><label for="inN">n<span class="fl-note"> 1以上の整数（100まで）</span></label><input type="number" id="inN" inputmode="numeric" step="1" placeholder="例：9"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">小数表示は小数第10位までで丸めます。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>部分分数分解と望遠鏡和</h2><p>1/(k(k＋1)) のような分数は、1/k − 1/(k＋1) という差の形に分解できます。こうして書き直すと、和を取る際に途中の項が次々と打ち消し合い、両端だけが残ります。これを望遠鏡和と呼び、級数の和を有限の式で表すための代表的な技法です。無限級数の収束を調べる場面でも使われます。</p><p>和の型と n を選ぶと、部分分数分解と打ち消し合いの様子、和が既約分数と小数の両方で表示されます。型は1/(k(k＋1))、1/(k(k＋2))、1/((2k−1)(2k＋1)) の3つです。n を大きくすると和が一定の値に近づいていく様子も読み取れます。n を増やすと和が収束先に近づいていく様子を確認できます。分解の形と打ち消しの範囲は、選んだ型によって変わります。</p><p>分解の際の係数を落とす誤りに注意してください。1/(k(k＋2)) は (1/2)(1/k − 1/(k＋2)) となり、係数1/2が付きます。打ち消しで残る項の個数は型によって異なり、ずれる幅の分だけ両端に項が残ります。n は1以上100までの整数です。n を無限に大きくすると、1/(k(k＋1)) の和は1に収束します。打ち消し合いの構造が見えれば、無限級数の和も有限の計算で求まります。型ごとに残る項の個数が異なる点が、計算の注意点です。</p></section>
 <a class="linkcard" href="partial-fraction-sum.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">部分分数分解による和の考え方、望遠鏡和の仕組み、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>
