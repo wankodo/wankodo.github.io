@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inData">辺リスト<span class="fl-note"> 1行ごとに「頂点,頂点,重み」、改行で区切る</span></label><textarea id="inData" rows="7" style="width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);" placeholder="例：&#10;A,B,2&#10;A,C,5&#10;B,C,1"></textarea></div>
 <div class="field"><label for="inStart">始点<span class="fl-note"> 距離を求める出発点の頂点名</span></label><input type="text" id="inStart" placeholder="例：A"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した内容はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>最短路とダイクストラ法、地図の上の距離</h2><p>グラフは頂点と辺で関係を表す構造で、道路網や通信ネットワークのモデルになります。重みつきグラフで始点から各頂点への最短距離を求める代表的な算法がダイクストラ法で、「まだ確定していない頂点のうち、暫定距離が最小のものを確定する」操作を繰り返します。カーナビの経路探索の基礎にもなっています。</p><p>辺を1行に1つ「頂点,頂点,重み」の形で入れ、始点を指定すると、全頂点への最短距離が確定と更新の手順つきで表示されます。グラフは無向として扱われ、頂点は8個まで、重みは正の数だけ使えます。到達できない頂点はその旨が示されます。辺リストの頂点名は自由に付けられますが、始点の名前と表記をそろえる必要があります。重みは距離や時間など、合計に意味のある量として解釈します。</p><p>ダイクストラ法は負の重みの辺があると正しく働きません。確定した頂点の距離が後から短くなる可能性があるためです。辺の本数や直線距離ではなく、重みの合計が最小の経路を探している点も重要です。同じ距離の経路が複数ある場合、距離は同じでも経路は1つとは限りません。辺の重みがすべて等しい場合は、単なる辺の本数の最小化になります。最短距離が確定する順序は、始点に近い頂点から順に広がっていく様子に対応します。経路そのものが必要な場合は、確定の過程で「どこから来たか」を記録します。</p></section>
 <a class="linkcard" href="graph-theory.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">グラフ理論の頂点・辺・重みの考え方、ダイクストラ法の手順、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

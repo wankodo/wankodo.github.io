@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inMode">積分の型</label><select id="inMode" style="width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;"><option value="zero">∫₀¹ x^p dx 型（0 の近くで大きくなりうる型）</option><option value="inf">∫₁^∞ 1/x^p dx 型（無限区間の型）</option></select></div>
 <div class="field"><label for="inP">指数 p<span class="fl-note"> 小数も可</span></label><input type="number" id="inP" inputmode="decimal" step="any" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">判定の境目は、∫₀¹ x^p dx 型では p ＝ −1（p ＞ −1 で収束）、∫₁^∞ 1/x^p dx 型では p ＝ 1（p ＞ 1 で収束）です。境目ちょうどのときはどちらも対数発散します。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>広義積分、無限や特異点を含む積分</h2><p>広義積分は、積分区間が無限に伸びる場合や、被積分関数が端点で発散する場合に、極限として定義される積分です。無限に長い図形でも面積が有限になることがあり、確率分布の裾の重さや、収束の境目を調べる場面で現れます。判定の鍵は、端の近くで関数がどれだけ速く減衰するかです。</p><p>積分の型と指数 p を入れると、収束・発散の判定と、収束する場合の値が、端を文字に置いて極限を取る手順つきで表示されます。∫₀¹ x^p dx 型は p が −1 より大きいとき、∫₁^∞ 1/x^p dx 型は p が1より大きいときに収束します。境目ちょうどではどちらも対数的に発散します。指数 p を境目の前後で少しずつ変えると、判定が切り替わる様子を確認できます。収束する場合の値は、境目に近づくほど大きくなります。</p><p>境目の値では「ぎりぎり収束する」のではなく発散する点が重要です。また、被積分関数が正の場合の話であり、符号が振動する積分では条件収束という別の現象も起こります。この計算機は代表的な2つの型専用で、一般の関数の広義積分は比較判定など別の方法が必要です。収束する広義積分の値は、有限区間の積分の極限として得られます。∫₁^∞ 1/x² dx の値が1になることは、無限に伸びる図形の面積が有限である具体例です。p を境目に近づけると、収束する値が際限なく大きくなります。</p></section>
 <a class="linkcard" href="improper-integrals.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">広義積分の考え方、極限としての定義と p 判定、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

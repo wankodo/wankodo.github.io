@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inVal">測定値<span class="fl-note"> 小数可、0は不可</span></label><input type="number" id="inVal" inputmode="decimal" step="any" placeholder="例：3.75"></div>
 <div class="field"><label for="inDigits">有効数字の桁数<span class="fl-note"> 1〜15の整数</span></label><input type="number" id="inDigits" inputmode="numeric" step="1" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>有効数字と、測定値に含まれる幅</h2><p>測定値は無限に正確な数ではなく、測れた桁までの情報しか持っていません。有効数字は、その信頼できる桁数を表す約束事で、近似値がどこまで意味を持つかを示します。たとえば3.75と3.750では、末尾の0がある分だけ細かく測れていることが伝わります。実験や工作の寸法表示で桁数をそろえるのは、この情報量をそろえるためです。</p><p>測定値と残したい有効数字の桁数を入れると、指定桁数に四捨五入した近似値と、その近似値になりうる真の値の範囲が表示されます。範囲は下限以上・上限未満で、幅は最後の桁の1単位分です。近似値だけを見るのではなく、この幅ごと読むことで、もとの数がどの程度の精度で分かっているかが分かります。</p><p>0に近い数や、0.0042のように先頭に0が並ぶ数では、先頭の0は有効数字に数えません。また、測定値が0のときは桁の位置が定まらないため、この計算機では扱えません。四捨五入で桁上がりが起きると有効数字の見え方が変わることもあるので、結果の桁数が指定どおりになっているか確かめてください。たとえば測定値3.75を有効数字2桁に丸めると3.8となり、真の値は3.75以上3.85未満の範囲にあったことが分かります。末尾に0が付く近似値では、その0が有効数字かどうかで精度の伝わり方が変わるため、表記の仕方にも意味があります。</p></section>
 <a class="linkcard" href="approx-significant.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">近似値と有効数字の考え方、誤差と真の値の範囲の求め方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

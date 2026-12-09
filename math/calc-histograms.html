@@ -143,6 +143,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>階級と度数から、相対度数・累積度数・平均を求めます</h2><p>1行に1つの階級を「下限,上限,度数」の形で入力してください（例：60,80,16 は「60以上80未満が16個」）。相対度数・累積度数・累積相対度数と、階級値を使った平均を手順つきで表示します。</p>
 <div class="field"><label for="inData">階級と度数<span class="fl-note"> 1行ごとに「下限,上限,度数」、改行で区切る</span></label><textarea id="inData" rows="6" style="width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);" placeholder="例：&#10;40,60,10&#10;60,80,16&#10;80,100,10"></textarea></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>度数分布表から分布の姿を読む</h2><p>度数分布表とヒストグラムは、データを階級に分けて数えることで、分布の形を一目で捉えるための道具です。相対度数は全体に対する割合、累積度数は「その階級以下が何個か」を示し、中央値の位置の見当をつけるのにも役立ちます。テストの得点分布や身長の分布の整理で使われます。</p><p>階級を1行に1つ「下限,上限,度数」の形で入れると、各階級の相対度数・累積度数・累積相対度数と、階級値を使った平均が表示されます。階級値は下限と上限の真ん中の値で、その階級のデータを代表させたものです。累積相対度数が0.5を超える階級に中央値が含まれます。階級は下限の小さい順に入力すると、累積度数の増え方が読みやすくなります。度数の合計がデータの総数と一致することが、入力の確認になります。</p><p>階級値で求めた平均は近似で、もとのデータから直接求めた平均とは一般に一致しません。階級の幅が広いほど誤差は大きくなります。また「60以上80未満」のように上限を含まない約束を守らないと、境界のデータが二重に数えられます。階級の取り方で分布の見え方が変わる点も意識してください。相対度数の合計は1、累積相対度数の最後は1になります。階級の幅がそろっていない場合は、度数そのものではなく密度で比べる必要があります。分布の山の位置や裾の長さが、データの特徴を物語ります。</p></section>
 <a class="linkcard" href="histograms.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">度数分布とヒストグラムの考え方、相対度数と階級値、ヒストグラムの読み方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -152,7 +153,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

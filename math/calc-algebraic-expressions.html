@@ -147,6 +147,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inB2">式2の y の係数<span class="fl-note"> 小数可</span></label><input type="number" id="inB2" inputmode="decimal" step="any" placeholder="例：-4"></div>
 <div class="field"><label for="inOp">計算の選択<span class="fl-note"> 加法か減法か</span></label><select id="inOp" style="width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;"><option value="add">加法（式1＋式2）</option><option value="sub">減法（式1−式2）</option></select></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>同類項をそろえる、式の整理の基本</h2><p>文字を含む式の加法・減法では、x の項は x の項同士、y の項は y の項同士でしかまとめられません。これが同類項の考え方で、単位の違う量を足せないのと同じ理屈です。式を整理しておくと、その後の代入や方程式の計算が見通しやすくなり、係数の対応も一目で分かるようになります。</p><p>入力は式1と式2それぞれの x・y の係数で、定数項のない a x＋b y の形を扱います。加法なら係数同士を足し、減法なら式2の係数の符号をすべて反転させてから足します。結果の係数が0になった項は消え、負の係数はマイナス記号つきで表示されるので、項が何個残ったかを確認してください。</p><p>減法で式2の後ろの項だけ符号を変え忘れるのが定番の間違いです。かっこを外すときは、式2全体にかかっているマイナスが全項に及ぶことを意識してください。また、この計算機は x と y の1次式専用で、x² のような次数の違う項や定数項は扱えません。そういう式では、同じ文字・同じ次数の項ごとに分けて整理する必要があります。係数が分数や小数の場合も手順は同じで、同類項の係数をそのまま足し引きします。結果に現れる係数の符号を見れば、もとの2式のどちらが優勢だったかも読み取れます。文字の部分は計算の対象ではなく、項の種類を示すラベルとして扱うのがコツです。</p></section>
 <a class="linkcard" href="algebraic-expressions.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">式の計算の考え方、同類項のまとめ方と減法で符号を変えるルール、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -156,7 +157,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

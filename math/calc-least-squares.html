@@ -150,6 +150,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inF">u2 の第3成分<span class="fl-note"> 直交化モード用</span></label><input type="number" id="inF" inputmode="decimal" placeholder="例：0"></div>
 <div class="field"><label for="inData">データ列（x,y の組）<span class="fl-note"> あてはめモード用。「x,y」をセミコロンで区切る</span></label><input type="text" id="inData" placeholder="例：0,1.1; 1,2.9; 2,5.2; 3,6.8"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">数値は小数第4位まで表示します。使わないモードの入力欄は空欄のままで構いません。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>直交化と最小二乗法、近似の2つの形</h2><p>グラム・シュミットの直交化は、ベクトルの組から互いに直交する組を作り直す手順で、正規直交基底の構成に使われます。最小二乗法は、データとの誤差の2乗和を最小にする直線をあてはめる方法で、回帰分析の基礎です。どちらも「射影」という考え方でつながっており、最も近い近似を探す問題として統一的に理解できます。</p><p>直交化モードでは3次元ベクトル u1・u2 から直交する v1・v2 と正規化した e1・e2 が、あてはめモードでは「x,y」の組のデータから直線 y＝a x＋b の係数が、手順つきで表示されます。使わないモードの欄は空欄で構いません。あてはめた直線はデータの平均の点を通ります。</p><p>直交化では、u2 が u1 と平行だと直交成分がゼロベクトルになり、正規化できません。最小二乗法の直線は y 方向の誤差を最小にするもので、x と y を入れ替えると別の直線になります。外れ値の影響を受けやすい点も、結果を読むときに意識してください。直交化で得られた正規直交ベクトルは、座標軸の取り替えの基底として使えます。最小二乗法の直線は、残差の2乗和を最小にするという意味で最適な直線です。データの散らばりが大きいほど、直線のまわりの残差も大きくなります。</p></section>
 <a class="linkcard" href="least-squares.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">グラム・シュミットの直交化と最小二乗法の考え方、正規方程式、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -159,7 +160,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

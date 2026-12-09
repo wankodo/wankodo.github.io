@@ -148,6 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inB">b（部分積分では使いません）</label><input type="number" id="inB" inputmode="decimal" step="any" placeholder="例：1"></div>
 <div class="field"><label for="inN">n（置換積分・累乗のとき）</label><input type="number" id="inN" inputmode="decimal" step="any" placeholder="例：3"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">答えは不定積分なので積分定数 + C を付けています。n = -1 の場合は対数の形になるため、案内を表示します。</p></section>
+<section class="card" data-adsense-desc="1"><h2>置換積分と部分積分、積分の2つの技法</h2><p>置換積分は合成関数の微分の逆向きで、中身を新しい変数に置き換えて積分を簡単な形にします。部分積分は積の微分の逆向きで、片方を微分して簡単になる場合に威力を発揮します。微分と違って積分には万能の手順がなく、関数の形を見て技法を選ぶ判断が求められます。</p><p>種類を選んで係数を入れると、不定積分が積分定数つきで表示されます。置換積分では (a x＋b) の累乗や、指数・三角・逆数の形を扱い、中身の微分 a で割る操作が現れます。部分積分では x e^{ax} と x sin(ax) の形に対応します。使わない欄は空欄で構いません。係数 a が1の場合とそれ以外の場合で、結果に付く係数の違いを確認できます。中身の微分で割る操作が、置換積分の要です。</p><p>不定積分には必ず積分定数 C が付き、微分すると消える定数分の不定さがあります。n＝−1 の累乗の積分は対数の形になり、累乗の公式は使えません。また、得られた原始関数を微分して元に戻るか確かめるのが、積分の検算として最も確実な方法です。置換積分では、中身の微分が外側に掛かっている形を見抜くことが鍵です。部分積分では、微分して簡単になる側を u に選ぶのが定石です。どちらの技法でも、結果を微分して元の関数に戻るか確かめる検算が有効です。</p></section>
 <a class="linkcard" href="integration-techniques.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">置換積分と部分積分の公式・手順・例題を解説しています。</span></a>
 </div>
 
@@ -157,7 +158,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

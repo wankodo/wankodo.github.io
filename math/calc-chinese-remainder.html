@@ -148,6 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inE">a<sub>3</sub>（3つ目の余り）<span class="fl-note"> 整数、空欄でも可（m<sub>3</sub> とセットで）</span></label><input type="number" id="inE" inputmode="numeric" step="1" placeholder="例：2"></div>
 <div class="field"><label for="inF">m<sub>3</sub>（3つ目の法）<span class="fl-note"> 2以上の整数、空欄でも可（a<sub>3</sub> とセットで）</span></label><input type="number" id="inF" inputmode="numeric" step="1" placeholder="例：7"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">法同士が互いに素でなくても、解があるかどうかを判定して計算します。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>余りの条件を同時に満たす数を探す</h2><p>「3で割ると2余り、5で割ると3余る数」のように、複数の余りの条件を同時に満たす整数を探す問題は、中国剰余定理で解けます。カレンダーの周期や、大きな数を小さな法での余りの組で表す計算機の内部処理など、周期の重なりを扱う場面で現れる考え方です。解は一定の間隔で繰り返すため、1つの解と周期で全体を表せます。</p><p>余りと法の組を2つ、必要なら3つまで入れると、条件を合成していく手順と、x ≡ X (mod M) という形の解が表示されます。これは「M で割ると X 余る数がすべて解」という意味で、最小の正の解だけでなく、そこに M の倍数を足した数もすべて条件を満たします。余りは法の範囲に自動で直されます。</p><p>法同士が互いに素でない場合は、条件が矛盾して解が存在しないことがあります。そのときは「解なし」と表示されます。法は2以上の整数で、3つ目の条件を使うときは余りと法をセットで入れてください。解の周期 M は法の最小公倍数になるため、法が互いに素な場合の積とは異なることがあります。解の間隔 M が分かれば、範囲を限った問題では候補を列挙できます。たとえば100以下の数で条件を満たすものを探す場合は、最小の解に M を繰り返し足して範囲内を調べます。法が大きいほど解の間隔も広がります。</p></section>
 <a class="linkcard" href="chinese-remainder.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">中国剰余定理の考え方、解がある条件と逐次合成のやり方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -157,7 +158,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

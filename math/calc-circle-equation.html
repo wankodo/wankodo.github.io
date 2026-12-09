@@ -160,6 +160,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="posY">点の y 座標 y0</label><input type="number" id="posY" inputmode="decimal" step="any" placeholder="例：2"></div>
 </div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">半径は正の数で入力してください。一般形では l²＋m²−4n ≦ 0 のとき円になりません。数値は小数第4位まで表示します。</p></section>
+<section class="card" data-adsense-desc="1"><h2>円の方程式が持つ中心と半径の情報</h2><p>円は「中心から距離 r の点の集まり」であり、その方程式 (x−a)²＋(y−b)²＝r² には中心 (a, b) と半径 r がそのまま読み取れる形で入っています。展開した一般形 x²＋y²＋l x＋m y＋n＝0 は見た目が素っ気ないものの、直線との交点計算などでは扱いやすい形です。2つの形を行き来できることが円の問題の基本になります。</p><p>モードは3つあり、中心と半径から標準形・一般形を作る、一般形の係数から平方完成で中心と半径を取り出す、点が円の内側・円周上・外側のどこにあるかを判定する、という使い方です。点の判定では中心からの距離と半径の大小を比べるので、距離が半径より小さいほど内側、という読み方になります。</p><p>一般形の係数を入れても、l²＋m²−4n が0以下だと実在する円にはなりません。半径の2乗にあたる量が負になるためです。また半径は正の数で入力してください。平方完成では x と y の項をそれぞれまとめ、定数項の移し忘れに注意すると、中心の符号の取り違えを防げます。一般形から中心を読む際、x の係数 l の半分にマイナスを付けたものが中心の x 座標になります。点と円の位置判定は、距離の2乗と半径の2乗の比較で行うと、平方根を避けて正確に判定できます。</p></section>
 <a class="linkcard" href="circle-equation.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">円の方程式の記事：公式・手順・例題と、基地局やCNCなど現場での使われ方を解説しています。</span></a>
 </div>
 
@@ -169,7 +170,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

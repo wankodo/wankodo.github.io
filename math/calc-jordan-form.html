@@ -146,6 +146,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inC">c（2行1列）</label><input type="number" id="inC" inputmode="decimal" step="any" placeholder="例：0"></div>
 <div class="field"><label for="inD">d（2行2列）</label><input type="number" id="inD" inputmode="decimal" step="any" placeholder="例：2"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">固有値が重解のときは、行列が λI そのものかどうかで対角形かジョルダン細胞かが決まります。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>ジョルダン標準形、対角化できない場合の姿</h2><p>行列は、基底を取り替えることでできるだけ単純な形にできます。対角化できる場合は対角行列になりますが、固有ベクトルが不足する場合は、対角のすぐ上に1が並ぶジョルダン細胞を含む形が最も単純な姿です。微分方程式の解に t e^{λt} のような項が現れるのは、この構造と関係しています。</p><p>2×2行列の成分を入れると、固有方程式と判別式から、異なる固有値で対角形になるか、重解でジョルダン細胞になるか、複素固有値になるかが手順つきで判定されます。重解の場合でも、行列が λI そのものなら対角形のままです。表示される標準形は、もとの行列と相似な最も単純な形です。</p><p>ジョルダン標準形は基底の取り方によらず（細胞の並び順を除いて）一意に決まります。ただし変換行列そのものは一意ではありません。複素固有値の場合は実数の範囲では対角化できず、回転を含むブロック形になります。この計算機は2×2専用で、大きな行列では細胞の組み合わせが増えます。ジョルダン細胞が現れる行列を繰り返し掛けると、固有値の累乗に項の番号を掛けた成分が現れます。これが微分方程式の解に t の因子が付く理由です。対角化できるかどうかは、固有ベクトルの本数が行列のサイズに足りるかで決まります。</p></section>
 <a class="linkcard" href="jordan-form.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">ジョルダン標準形の考え方、ジョルダン細胞の形、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -155,7 +156,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

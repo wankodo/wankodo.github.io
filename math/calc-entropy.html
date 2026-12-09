@@ -143,6 +143,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>確率分布から、自己情報量とエントロピー（ビット）を求めます</h2><p>各事象の確率をカンマ区切りで入力してください（例：0.5,0.25,0.25）。各事象の自己情報量 −log₂(p) と、エントロピー H ＝ −Σ p·log₂(p) を手順つきで表示します。確率の合計は1が原則で、1との差が0.001以内ならそのまま計算します。確率0の事象は、寄与0として扱います。</p>
 <div class="field"><label for="inData">確率のリスト<span class="fl-note"> カンマ区切り、合計が1になるように</span></label><textarea id="inData" rows="3" style="width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);" placeholder="例：0.5,0.25,0.25"></textarea></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>情報量とエントロピー、不確かさのものさし</h2><p>自己情報量 −log₂(p) は、確率 p の出来事が起こったときに得られる情報の量をビットで表します。珍しい出来事ほど情報量は大きく、確実な出来事（p＝1）の情報量は0です。エントロピーはその平均で、分布全体の不確かさの大きさを示します。圧縮や通信の限界を決める情報理論の中心概念です。</p><p>各事象の確率をカンマ区切りで入れると、各事象の自己情報量とエントロピーが手順つきで表示されます。たとえば公平なコインのエントロピーは1ビット、4択が等確率なら2ビットです。分布が偏るほどエントロピーは小さくなり、結果が予測しやすくなります。確率の個数が事象の数に対応します。等確率の分布を入力すると、エントロピーが事象数の対数になることを数値で確認できます。</p><p>確率の合計は1が原則で、大きく外れると計算できません。確率0の事象は寄与0として扱われます。対数の底が2なら単位はビット、自然対数ならナットと呼ばれ、数値が変わります。この計算機は底2です。また、エントロピーは平均の不確かさであり、個々の結果の情報量とは区別してください。事象の数が増え、等確率の分布ではエントロピーは事象数の対数になります。分布が1つの事象に集中するとエントロピーは0に近づきます。符号化の理論では、エントロピーが1事象あたりの平均符号長の下限を与えます。</p></section>
 <a class="linkcard" href="entropy.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">情報量とエントロピーの考え方、自己情報量とエントロピーの公式、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -152,7 +153,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

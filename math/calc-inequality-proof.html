@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="modeSel">モード</label><select id="modeSel" style="width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;"><option value="sumprod">和が固定のとき積の最大値（x + y ＝ S）</option><option value="prodsum">積が固定のとき和の最小値（xy ＝ P）</option><option value="recip">x + c/x の最小値</option></select></div>
 <div class="field"><label for="inA">値（モードにより 和 S／積 P／定数 c）<span class="fl-note"> 正の数</span></label><input type="number" id="inA" inputmode="decimal" step="any" placeholder="例：10"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">相加相乗平均は、正の数に対してだけ使えます。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>相加相乗平均、和と積の関係</h2><p>相加相乗平均の関係 (a＋b)/2 ≧ √(ab) は、正の数について、算術平均が幾何平均以上であることを述べます。等号は a＝b のときに成り立ちます。和が一定なら積は2数が等しいときに最大、積が一定なら和は等しいときに最小、という最適化の結論がこの1つの不等式から導けます。柵の材料が一定のときに面積を最大にするような問題の背景にあります。</p><p>モードを選んで正の値を入れると、和が固定の場合の積の最大値、積が固定の場合の和の最小値、x＋c/x の最小値が、等号が成り立つ x・y の値とともに表示されます。最大値・最小値だけでなく、それを与える値まで示されるので、答えの形を確認できます。入力する値はモードによって和・積・定数のいずれかを表します。等号が成り立つ x・y の値まで表示されるため、最適な配分の形が具体的に分かります。</p><p>相加相乗平均は正の数に対してだけ使えます。負の数が混ざると不等式の向きや意味が崩れます。x＋c/x の形では、x が正であることが前提で、最小値は x＝√c のときに得られます。等号条件を満たす値が定義域の中にあるかも、応用問題では確認が必要です。x＋c/x の形は、面積が一定の長方形の周の長さの最小化などに現れます。等号が成り立つのは2数が等しいときであり、最適な配分が均等になる場面の数学的な裏付けです。3数以上の相加相乗平均へも拡張できます。</p></section>
 <a class="linkcard" href="inequality-proof.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">等式・不等式の証明と相加相乗平均の考え方、証明の型、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

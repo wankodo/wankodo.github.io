@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inB">b（右辺の値）<span class="fl-note"> 小数可</span></label><input type="number" id="inB" inputmode="decimal" step="any" placeholder="例：2"></div>
 <div class="field"><label for="typeSel">種類<span class="fl-note"> 方程式か不等式か</span></label><select id="typeSel" style="width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;"><option value="eq">方程式 |x − a| ＝ b</option><option value="lt">不等式 |x − a| ＜ b</option><option value="gt">不等式 |x − a| ＞ b</option></select></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>絶対値を「距離」として読む</h2><p>絶対値 |x−a| は、数直線上で x と a がどれだけ離れているかを表す量です。符号を取り除く記号として覚えるだけだと場合分けが機械的になりますが、距離として読むと、方程式は「a からちょうど b 離れた点」、不等式は「a の近く」か「a から遠く」かという図形的な意味に置き換わります。誤差が許容範囲内か、目標値からどれだけずれているかといった場面でも、ずれの大きさだけを取り出す考え方として使われます。</p><p>この計算機では中心 a と右辺 b を入れ、等号・小なり・大なりのいずれかを選びます。b が正なら、等号では a の左右に解が1つずつ現れ、小なりでは a を中心とする区間、大なりではその外側の2つの範囲が解になります。答えの区間の端を含むかどうかは、不等号に等号が付くかどうかで決まるため、表示された範囲の開閉をそのまま読み取ってください。</p><p>注意したいのは右辺 b の符号です。距離は負にならないので、|x−a|＝b や |x−a|＜b は b が負なら解がなく、逆に |x−a|＞b は b が負ならすべての実数が解になります。両辺をそのまま2乗したり、絶対値を外して符号を落としたりすると、この場合分けを見落とします。まず b の符号を確認するのが確実な手順です。数直線に中心 a と解の範囲を描いてみると、等号の解が左右対称に並ぶことや、不等式の解が区間とその外側に分かれることが一目で分かります。図と式を行き来する習慣が、絶対値の問題を安定して解く近道です。</p></section>
 <a class="linkcard" href="absolute-value.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">絶対値を含む方程式・不等式の考え方、「a からの距離」としての読み方、公式と例題、「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

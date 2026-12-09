@@ -152,6 +152,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inN2">n<span class="fl-note"> 0〜20の整数</span></label><input type="number" id="inN2" inputmode="numeric" step="1" placeholder="例：4"></div>
 </div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">n が 21 以上では計算できません（項の数と数値が大きくなりすぎるため）。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>二項係数は「選び方」の数でもある</h2><p>(a＋b) の n 乗を展開すると、各項の係数に二項係数 nCk が現れます。これは n 個の因数から b を取る k 個を選ぶ場合の数と一致し、展開と組合せが同じ構造を持つことを示しています。確率でコインを n 回投げて表が k 回出る確率を数えるときにも、同じ係数が登場します。</p><p>係数モードでは n と k から nCk を、展開モードでは a・b・n から各項の数値と合計を表示します。展開の項は a の指数が減り、b の指数が増えていく順に並び、両端の項は a の n 乗と b の n 乗です。合計が (a＋b) の n 乗と一致するかを見ると、検算になります。</p><p>n は0から20までの整数に限られます。n が大きくなると項数も係数も急激に増えるためです。また k が n を超える組合せは存在しないので、k は0以上 n 以下で入れてください。負の数を底に含む展開では項の符号が交互に変わる点も、結果を読むときに意識するとよいでしょう。係数の並びはパスカルの三角形の行そのもので、両端が1、内側は上の2数の和になっています。展開モードで a＝b＝1とすると各項が二項係数そのものになり、その合計が2の n 乗になることも確認できます。</p></section>
 <a class="linkcard" href="binomial-theorem.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">二項定理の考え方、一般項の使い方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -161,7 +162,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

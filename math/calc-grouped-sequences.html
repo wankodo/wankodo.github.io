@@ -144,6 +144,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inM">群の番号 m<span class="fl-note"> 1〜1000の整数</span></label><input type="number" id="inM" inputmode="numeric" step="1" placeholder="例：10"></div>
 <div class="field"><label for="inType">もとの数列<span class="fl-note"> 自然数列か奇数列か</span></label><select id="inType" style="width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);"><option value="natural">自然数列 1,2,3,…</option><option value="odd">奇数列 1,3,5,…</option></select></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>群数列、区切りの位置を数える</h2><p>群数列は、数列を1個、2個、3個…と区切って群を作る問題で、「第何群の何番目か」を問う形で出題されます。鍵になるのは、第 m 群までの総項数が三角数 m(m＋1)/2 になることです。カレンダーや座席の配置のように、区切りごとに個数が増える並びの位置計算に応用できます。</p><p>群の番号 m と、もとの数列が自然数列か奇数列かを選ぶと、その群の初項・末項・項数と、第 m 群までの総項数が手順つきで表示されます。初項は「前の群までの総項数の次」として求められます。奇数列の場合は、項の値が位置の2倍から1を引いたものになります。群の番号が小さいうちは、実際に数列を書き出して区切ることで結果を確認できます。総項数の増え方が群の番号そのものである点が、計算の骨格です。</p><p>群の番号と、もとの数列での位置を取り違えないことが大切です。ある数が第何群に入るかを知りたい場合は、総項数の表と比べて、その数を超える最初の群を探します。この計算機は群の大きさが1ずつ増える標準形専用で、区切り方が異なる群数列にはそのまま使えません。第 m 群の末項までの総項数が三角数になることから、群の初項は三角数に1を足した位置の項です。奇数列の場合は、位置を2倍して1を引く換算が加わります。群の番号を増やしていくと、初項の増え方がだんだん大きくなる様子が見えます。</p></section>
 <a class="linkcard" href="grouped-sequences.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">群数列の考え方、第 m 群までの総項数の公式、初項・末項の求め方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -153,7 +154,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

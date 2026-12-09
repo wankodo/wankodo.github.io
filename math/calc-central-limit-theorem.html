@@ -146,6 +146,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inN">標本の大きさ n<span class="fl-note"> 正の整数。取り出すデータの個数</span></label><input type="number" id="inN" inputmode="numeric" step="1" placeholder="例：36"></div>
 <div class="field"><label for="inX">標本平均の値 x̄<span class="fl-note"> 確率を知りたい標本平均の値</span></label><input type="number" id="inX" inputmode="decimal" step="any" placeholder="例：172"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">確率は標準正規分布の累積分布関数 Φ(z) の近似計算で求めています（小数第4位程度の精度）。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>標本平均が正規分布に近づく理由</h2><p>中心極限定理は、もとの集団がどんな分布でも、標本平均の分布は標本を大きくするほど正規分布に近づく、という定理です。アンケートや品質検査で平均値のばらつきを評価できるのは、この性質のおかげです。平均のばらつきは1件ごとのばらつきより小さく、その度合いは標準誤差 σ÷√n で表されます。</p><p>母平均 μ、母標準偏差 σ、標本の大きさ n、調べたい標本平均の値 x̄ を入れると、標準誤差と z 値、そして標本平均がその値以下になる確率が表示されます。z が正なら平均より大きい側、負なら小さい側に位置し、絶対値が大きいほど起こりにくいずれであることを意味します。</p><p>この近似が頼りになるのは n がある程度大きいときで、n が小さい場合やもとの分布が強く偏っている場合は誤差が残ります。また σ には集団全体の標準偏差を入れる必要があり、標本から求めた標準偏差で代用する場合は近似がさらに重なります。確率の小数第4位程度は目安として読んでください。標本の大きさを4倍にすると標準誤差は半分になります。精度を2倍にするには4倍のデータが必要だという、この平方根の効き方が調査設計の基本的な制約です。z の絶対値が2を超えるずれは、およそ5%以下の確率でしか起こりません。</p></section>
 <a class="linkcard" href="central-limit-theorem.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">中心極限定理の考え方、標準誤差と z 値、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -155,7 +156,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

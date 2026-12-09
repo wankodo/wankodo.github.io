@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inA">a（指数の実部）／ x（対数の実部）<span class="fl-note"> 実数</span></label><input type="number" id="inA" inputmode="decimal" step="any" placeholder="例：0"></div>
 <div class="field"><label for="inB">b（指数の虚部、ラジアン）／ y（対数の虚部）<span class="fl-note"> 実数</span></label><input type="number" id="inB" inputmode="decimal" step="any" placeholder="例：1"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">ln の計算で (x, y) ＝ (0, 0) の場合は対数が定義できないため計算できません。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>オイラーの公式、指数関数と三角関数の橋</h2><p>オイラーの公式 e^{iθ}＝cosθ＋i sinθ は、指数関数と三角関数を結びつけ、複素数の回転を指数の言葉で書けるようにします。θ＝π のとき e^{iπ}＋1＝0 という有名な等式が得られます。交流回路や波動の計算で、振動を複素指数関数で表すのはこの公式のおかげです。</p><p>モードは2つで、e^{a＋bi} の計算では e^a (cos b＋i sin b) の値が、複素対数 ln(x＋yi) の主値では ln r＋iθ の形が表示されます。角度 b はラジアンで入力し、偏角 θ はラジアンと度の両方で示されます。a が大きくなると絶対値 e^a が急速に増える点も結果から読み取れます。</p><p>複素対数は多価で、偏角に2πの整数倍を加えたものもすべて対数になります。ここで表示されるのは偏角を −π から π の範囲に収めた主値です。原点 (0, 0) の対数は定義できません。また b を度数で入れてしまう誤りに注意してください。入力はラジアンです。b を0から2πまで動かすと、e^{ib} は単位円を一周します。複素数の積が偏角の和になることは、指数法則 e^{iθ}e^{iφ}＝e^{i(θ+φ)} として自然に表されます。主値の偏角が −π と π の境目で跳ぶことは、対数の多価性の現れです。</p></section>
 <a class="linkcard" href="euler-formula.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">オイラーの公式と複素指数関数の考え方、複素対数の主値の求め方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

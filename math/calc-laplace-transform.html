@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inA">パラメータ a または ω<span class="fl-note"> e^{a t}、sin(ωt)、cos(ωt) とその逆変換で使います</span></label><input type="number" id="inA" inputmode="decimal" step="any" placeholder="例：2"></div>
 <div class="field"><label for="inS">s の値<span class="fl-note"> 順変換で F(s) の数値を出すために使います</span></label><input type="number" id="inS" inputmode="decimal" step="any" placeholder="例：3"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">対応しているのは変換表の基本的な形だけです。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>ラプラス変換、微分方程式を代数に変える</h2><p>ラプラス変換は、時間の関数 f(t) を s の関数 F(s) に変換し、微分を s 倍という代数操作に置き換える方法です。微分方程式が通常の方程式に変わるため、回路や制御系の応答計算で広く使われます。変換表の基本形を組み合わせるのが実務の進め方です。</p><p>変換の種類を選ぶと、順変換では変換結果の式と指定した s での数値が、逆変換ではもとの時間の関数が表示されます。e^{at} や sin(ωt) などではパラメータ a・ω を入れます。分母が0になる s では値が定まらないため計算できません。対応しているのは変換表の基本的な形です。順変換では s の値を変えると数値が変わりますが、式そのものは変わりません。逆変換の結果は時間 t の関数として表示されます。</p><p>ラプラス変換は t が0以上の範囲の関数を対象とし、初期条件の扱いが結果に影響します。s の値が収束域の外にあると、積分としての変換は発散しますが、式としての表示はそのまま得られます。逆変換では、部分分数分解などで基本形に分けてから表を引くのが一般的な手順です。微分が s 倍に、積分が s で割る操作に対応するため、微分方程式は s の方程式に変わります。初期条件は変換の過程で自然に組み込まれます。逆変換では、式を基本形の和に分解してから表を引くのが標準的な手順です。</p></section>
 <a class="linkcard" href="laplace-transform.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">ラプラス変換の考え方、変換表、微分方程式への応用、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

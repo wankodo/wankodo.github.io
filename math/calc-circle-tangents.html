@@ -156,6 +156,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inB2">第2円の中心の y 座標 b₂</label><input type="number" id="inB2" inputmode="decimal" step="any" placeholder="例：0"></div>
 <div class="field"><label for="inR2">第2円の半径 r₂<span class="fl-note"> 正の数</span></label><input type="number" id="inR2" inputmode="decimal" step="any" placeholder="例：3"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">数値は小数第2位まで表示します（割り切れる場合は整数で表示）。接線の方程式は一般形 Ax＋By＋C＝0 で表示します。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>接線は半径と直交する</h2><p>円の接線は、接点で半径と垂直に交わるという性質を持ちます。円外の点から引いた2本の接線の長さは等しく、点と中心と接点が作る直角三角形から三平方の定理で求められます。2つの円の位置関係も、中心間距離と半径の和・差の比較で決まり、共通接線の本数がそれに応じて変わります。</p><p>モードAでは円の中心・半径と円外の点を入れると、接線の長さと接線の方程式が一般形で表示されます。モードBでは2円の中心と半径から、離れている・外接する・交わる・内接する・一方が他方を含む、といった位置関係と共通接線の本数が出ます。中心間距離が半径の和と等しければ外接、差の絶対値と等しければ内接です。</p><p>点が円の内部にある場合、接線は引けません。円周上の点からは接線が1本だけ引けます。半径は正の数で入れてください。また接線の方程式は、傾きで表せない縦の直線になる場合もあるため、一般形 Ax＋By＋C＝0 の形で表示されます。傾きの形に直すときは B が0でないか確認が必要です。円外の点から引いた2本の接線と中心を結ぶ線は、図形に対称性を与えます。接線の長さは点と中心の距離の2乗から半径の2乗を引いたものの平方根で、点が遠いほど接線は長くなります。共通接線の本数は、2円が離れているとき4本、交わるとき2本、含むとき0本です。</p></section>
 <a class="linkcard" href="circle-tangents.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">円の接線の方程式と2円の位置関係の考え方、接線の公式、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -165,7 +166,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

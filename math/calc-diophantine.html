@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inB">b（y の係数）<span class="fl-note"> 0以外の整数</span></label><input type="number" id="inB" inputmode="numeric" step="1" placeholder="例：5"></div>
 <div class="field"><label for="inC">c（右辺）<span class="fl-note"> 整数</span></label><input type="number" id="inC" inputmode="numeric" step="1" placeholder="例：1"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">a または b が 0 の場合は、一次不定方程式として扱えないため計算できません。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>整数解を探す一次不定方程式</h2><p>a x＋b y＝c の形で、x と y に整数だけを許す方程式を一次不定方程式といいます。硬貨の組み合わせや、周期の異なる2つの事象が重なるタイミングなど、個数や回数を数える問題で現れます。解が存在するかどうかは、a と b の最大公約数が c を割り切るかで決まります。</p><p>係数 a・b と右辺 c を入れると、拡張ユークリッドの互除法による手順、特殊解と一般解、そして x が0以上で最小の解が表示されます。一般解は、1つの解に周期的な増減を加えた形で、すべての整数解を表します。x を増やすと y が減る、といった対応関係も係数の比から読み取れます。</p><p>a や b が0の場合はこの形として扱えません。また、整数解が存在しても、個数の問題では x・y が0以上という条件で解が絞られます。一般解のパラメータの範囲を調べることが、実際の応用では最後の仕事になります。負の解を数え入れてしまう誤りに注意してください。一般解のパラメータを動かすと、解の点が直線 a x＋b y＝c の上に等間隔に並ぶ様子が見えてきます。x が0以上で最小の解は、個数の問題で最初の候補になることが多い解です。係数の符号が両方正の場合、非負の解は有限個しかありません。</p></section>
 <a class="linkcard" href="diophantine.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">一次不定方程式の考え方、解がある条件と一般解の作り方、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>

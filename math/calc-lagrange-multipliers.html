@@ -145,6 +145,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="field"><label for="inB">b（y の係数）<span class="fl-note"> 数値</span></label><input type="number" id="inB" inputmode="decimal" placeholder="例：4"></div>
 <div class="field"><label for="inC">R（制約 x²＋y²＝R の右辺）<span class="fl-note"> 0より大きい数値</span></label><input type="number" id="inC" inputmode="decimal" placeholder="例：25"></div>
 <button type="button" class="btn" id="calcBtn">計算する</button><div class="err" id="err" role="alert"></div><div class="result" id="result"><p class="ans" id="ans"></p><h3 style="margin:10px 0 4px;font-size:15px;">解き方の手順</h3><ol class="steps" id="steps"></ol></div><p class="note">a と b が両方 0 の場合は、f が常に 0 になって最適化の意味がないため計算できません。入力した数値はブラウザの中だけで処理されます。</p></section>
+<section class="card" data-adsense-desc="1"><h2>ラグランジュ乗数法、制約つきの最適化</h2><p>ラグランジュ乗数法は、制約条件のもとで関数の最大・最小を求める方法です。最適点では、目的関数の勾配と制約の勾配が平行になるという幾何学的な条件を使います。予算の制約のもとで効用を最大化する経済学の問題や、距離の最小化など、制約つき最適化の標準的な道具です。</p><p>ここでは制約 x²＋y²＝R（円周上）で f(x, y)＝a x＋b y を最適化します。係数 a・b と R を入れると、乗数法の手順と、最大値・最小値およびそれを与える2つの候補点が表示されます。最大点と最小点は円の中心をはさんで反対側に位置し、最大値は √(a²＋b²)×√R になります。</p><p>a と b が両方0では f が常に0になり、最適化の意味がありません。R は正の数で、制約は円周上という等式条件です。円の内部も含めた領域での最大・最小とは答えが異なる場合があります。一般の制約では候補点が複数出るため、すべての候補で値を比べて判断する必要があります。最適点では、目的関数の等高線が制約の円に接します。乗数 λ の値は、制約を少し緩めたときに最適値がどれだけ改善するかを表す量としても解釈できます。候補点が2つに絞られるのは、制約が円で目的関数が一次式という単純な設定のためです。</p></section>
 <a class="linkcard" href="lagrange-multipliers.html"><span class="lc-t">解法の解説を読む →</span><span class="lc-d" style="display:block;">ラグランジュ乗数法の考え方、∇f＝λ∇g の意味、例題と「現場での使われ方」を解説しています。</span></a>
 </div>
 
@@ -154,7 +155,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
   </div>
-  <p class="pp-footer"><button type="button" class="pp-link" data-pp-open>プライバシーポリシー</button></p>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script>
