@@ -4,13 +4,13 @@
 <script>try{var _t=localStorage.getItem("ido_theme_v1");if(_t==="andy"||_t==="kuma")document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>シュワルツシルト半径の計算｜地球は約9mm・太陽は約3km｜物理ツール集</title>
+<title>ブラックホールとシュワルツシルト半径の計算 地球は約9mm｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="ブラックホールとシュワルツシルト半径の使い方を、公式・手順・例題で解説。rs＝2GM/c² で地球や太陽のシュワルツシルト半径を求める計算や、事象の地平面、ブラックホールの影の観測など、実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="地球や太陽をブラックホールにするには、どこまで縮める必要があるのでしょうか。シュワルツシルト半径rs＝2GM/c²の求め方を例題で示し、事象の地平面やブラックホールの影の観測にも触れます。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
-<meta property="og:title" content="ブラックホールとシュワルツシルト半径｜物理ツール集">
-<meta property="og:description" content="ブラックホールとシュワルツシルト半径を、rs＝2GM/c² の公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:title" content="ブラックホールとシュワルツシルト半径の計算 地球は約9mm｜物理ツール集">
+<meta property="og:description" content="地球や太陽をブラックホールにするには、どこまで縮める必要があるのでしょうか。シュワルツシルト半径rs＝2GM/c²の求め方を例題で示し、事象の地平面やブラックホールの影の観測にも触れます。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/black-hole-schwarzschild.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/black-hole-schwarzschild.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -224,6 +224,25 @@ gtag('config', 'G-QQ4435VBMK');
     <h2>関連項目</h2>
     <p>天体からの脱出は「<a href="escape-velocity-satellites.html">脱出速度と人工衛星</a>」、重力そのものは「<a href="universal-gravitation.html">万有引力</a>」、惑星の運動は「<a href="keplers-laws.html">ケプラーの法則</a>」が役立ちます。<a href="./">物理ツール集トップへ戻る</a></p>
   </section>
+</div>
+
+
+<div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
+  <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
+    <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
+    <p style="margin:.6em 0;line-height:1.8;">おすすめは「例題」から逆向きに読む方法です。「地球（質量 M ＝ 5.97×10^24 kg）のシュワルツシルト半径を求めよ」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">そのあと「解き方の手順」で自分の解き方と比べ、最後の「実際の半径と比べる」まで含めて検算の習慣を付けると、似た問題でも崩れにくくなります。</p>
+  </details>
+  <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
+    <summary style="cursor:pointer;font-weight:700;">前提と範囲の確認</summary>
+    <p style="margin:.6em 0;line-height:1.8;">このページの守備範囲は、大学・相対論・宇宙物理で扱うブラックホールとシュワルツシルト半径の標準的な問題です。中心に置かれている表記は「シュワルツシルト半径 rs ＝ 2GM/c^2」です。扱う場面として「地球・太陽・恒星・銀河中心の巨大ブラックホールなど、質量の違う天体の rs を比べる…」をはじめ、3つほどが挙げられています。</p>
+    <p style="margin:.6em 0;line-height:1.8;">ブラックホールとシュワルツシルト半径の標準形から外れる条件の問題は、「脱出速度と人工衛星」など関連項目のページと組み合わせて考える前提になっています。</p>
+  </details>
+  <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
+    <summary style="cursor:pointer;font-weight:700;">失敗しやすい場面</summary>
+    <p style="margin:.6em 0;line-height:1.8;">手順を飛ばすと失敗しやすいのがブラックホールとシュワルツシルト半径です。特に最初の「質量を kg に直す」を曖昧にしたまま進むと、後半の計算が正しくても答えがずれます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">逆に言えば、「実際の半径と比べる」まで手順を一通り通す癖さえ付けば、似た問題でも安定して解けるようになります。</p>
+  </details>
 </div>
 
 <footer>
