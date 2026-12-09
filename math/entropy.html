@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="情報量とエントロピー｜数学ツール集">
 <meta property="og:description" content="自己情報量とエントロピーの求め方を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/entropy.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/entropy.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/entropy.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>情報量と<span class="accent">エントロピー</span></h1><p>数学解法辞典 ― 確率・統計（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>データ圧縮の限界（ハフマン符号化・ZIP）</h3><p>エントロピーは「そのデータを、情報を落とさずにどこまで圧縮できるか」の理論的な限界です。頻繁に現れる記号に短い符号を割り当てるハフマン符号化は、この限界に迫る方法として設計されました。ZIP などの圧縮形式でも、元のデータのエントロピーが高い（＝ランダムに近い）ほど圧縮が効かず、すでに圧縮されたファイルを再圧縮しても小さくならないのはこのためです。</p><h3>シャノンの通信理論</h3><p>エントロピーはもともと、ノイズのある通信路で情報をどれだけ速く・正確に送れるかを扱う通信理論の中で生まれました。情報源のエントロピーが、誤りなく送るために必要な通信量の下限を与え、現代の通信や誤り訂正符号の設計の土台になっています。</p><h3>パスワードの強さの評価</h3><p>パスワードの強さは「何ビットのエントロピーがあるか」で測られます。使える文字の種類と長さからエントロピーを計算し、総当たり攻撃にどれだけ耐えるかを見積もります。ランダムな8文字と、辞書にある単語では、見た目の長さが同じでもエントロピーが大きく違う、という評価ができます。</p><h3>機械学習の決定木（情報利得）</h3><p>機械学習の決定木では、データを分類するときに「どの特徴で分割すると一番きれいに分かれるか」を、エントロピーの減少量である情報利得で判断します。分割前後でエントロピーが大きく下がる特徴ほど、分類に役立つ質問だというわけです。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>クロード・シャノン</strong>（1916〜2001、アメリカの数学者・工学者）</p><p>情報量とエントロピーを定義したのは、アメリカの数学者・工学者<strong>クロード・シャノン</strong>（1916〜2001）です。1948年の論文『通信の数学的理論』で、情報の量を確率と対数で測る枠組みを示し、情報理論という分野そのものを創始しました。「ビット」を情報の単位として定着させたのもこの論文で、熱力学のエントロピーと形が似ていることから、この量もエントロピーと呼ばれています。</p></section>
 <a class="linkcard" href="calc-entropy.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">情報量とエントロピー 計算機：確率のリストを入れると、各事象の自己情報量とエントロピーを手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>確率の基本的な考え方を押さえてから読むと、自己情報量の「意外さ」の意味がつかみやすくなります。まれな出来事の回数を扱うポアソン分布と指数分布の項目や、平均の考え方を使う期待値の項目も、同じ確率・統計の仲間です。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>確率の基本的な考え方を押さえてから読むと、自己情報量の「意外さ」の意味がつかみやすくなります。まれな出来事の回数を扱うポアソン分布と指数分布の項目や、平均の考え方を使う期待値の項目も、同じ確率・統計の仲間です。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="poisson-distribution.html">ポアソン分布と指数分布</a></li><li><a href="estimation-testing.html">推定・検定の考え方</a></li><li><a href="distributions.html">二項分布・正規分布</a></li></ul></section>
 </div>
 
 <footer>

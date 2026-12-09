@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="円の接線の方程式と2円の位置関係｜数学ツール集">
 <meta property="og:description" content="円の接線の方程式と、中心間距離で決まる2円の位置関係・共通接線の本数を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/circle-tangents.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/circle-tangents.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/circle-tangents.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>円の<span class="accent">接線</span>と2円の位置関係</h1><p>数学解法辞典 ― 図形と方程式（高校）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>地平線までの距離と衛星の可視範囲</h3><p>高い場所から見える地平線は、視点から地球（球）に引いた接線の接点の集まりです。地平線までの距離は、地球の半径を R、視点の高さを h として、接線の長さの公式 √(d<sup>2</sup>−r<sup>2</sup>) にあたる √((R＋h)<sup>2</sup>−R<sup>2</sup>) で計算されます。人工衛星が地上のどの範囲と通信できるか（可視範囲・フットプリント）の算出でも、衛星から地球への接線が境界になるため、同じ考え方が使われています。</p><h3>ベルトドライブのベルト長</h3><p>2つのプーリー（滑車）にベルトを掛けるベルトドライブでは、ベルトの直線部分は2円の共通接線に沿い、巻きつく部分は円弧になります。そのためベルトの全長は、共通接線の長さと円弧の長さの和として計算され、プーリーの中心間距離と半径から設計段階で決まります。中心間距離を調整するテンショナーの設計でも、接線の長さの変化が基礎になります。</p><h3>CADの接線拘束</h3><p>機械設計のCADでは、円や円弧に対して「接する」という接線拘束（タンジェント拘束）を指定して形状を決める機能が標準で備わっています。歯車の歯形、ベルトやチェーンの経路、カムの輪郭など、円弧同士や円弧と直線が滑らかにつながる設計では、接線の条件が形状の滑らかさと寸法を同時に決める役割を果たしています。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line">特定の個人ではなく、<strong>ユークリッド</strong>（紀元前3世紀頃）／<strong>アポロニウス</strong>（紀元前3世紀）ら古代ギリシャの数学者が体系化した古典幾何</p><p>円と接線の性質に、単独の考案者はいません。紀元前3世紀頃、<strong>ユークリッド</strong>が著書『原論』の第III巻で、円と接線の性質（接線は接点を通る半径と直角に交わること、円外の点から引いた2本の接線の長さが等しいことなど）を命題として体系的にまとめました。同じく紀元前3世紀の<strong>アポロニウス</strong>は『円錐曲線論』で円を含む円錐曲線の接線を扱い、接線論を大きく広げました。2円の位置関係の判定も、この古典幾何の積み重ねの上に、座標を用いる解析幾何の方法が加わって現在の形になっています。</p></section>
 <a class="linkcard" href="calc-circle-tangents.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">円の接線と2円の位置関係 計算機：円外の点からの接線の長さと方程式、または2円の位置関係の判定と共通接線の本数を、手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>円そのものの方程式の作り方は円の方程式の項目、点と直線の距離は点と直線の距離の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>円そのものの方程式の作り方は円の方程式の項目、点と直線の距離は点と直線の距離の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="circle-equation.html">円の方程式</a></li><li><a href="line-equations.html">直線の方程式と2直線の関係</a></li><li><a href="locus-region.html">軌跡と不等式の表す領域</a></li></ul></section>
 </div>
 
 <footer>

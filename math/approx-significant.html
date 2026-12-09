@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="近似値と有効数字｜数学ツール集">
 <meta property="og:description" content="近似値と有効数字の考え方、誤差と真の値の範囲の求め方を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/approx-significant.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/approx-significant.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/approx-significant.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>近似値と<span class="accent">有効数字</span></h1><p>数学解法辞典 ― 数と式（中学1年）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>測定器・計量器の表示桁は精度の宣言</h3><p>デジタル体重計や電子はかり、ノギスなどの測定器が何桁まで表示するかは、そのまま「この位まで信頼できる」という精度の宣言です。最小表示が 0.1 kg のはかりで 3.8 kg と表示されたら、真の値は 3.75 kg 以上 3.85 kg 未満のどこかにある、と読むのが有効数字の考え方です。表示桁より細かい数字を勝手に付け足して記録しても、精度が上がったことにはなりません。</p><h3>製品仕様に有効数字で精度を示す慣行</h3><p>測定器やセンサーの製品仕様書では、測定精度が「±0.5%」のような形や、有効数字を意識した桁数で示されます。たとえば 1.50 m と 1.5 m は、数学の数としては同じでも、測定値として読むと意味が違います。1.50 m は小数第2位（センチメートルの位）まで信頼できることを表し、末尾の 0 にも「そこまで測った」という情報が込められています。仕様書や実験記録で末尾の 0 を落とさず書くのは、この約束があるためです。</p><h3>測定値から真の値の範囲を読む</h3><p>部品の寸法検査や検量の現場では、測定値そのものだけでなく「真の値が規格の範囲に確実に入っているか」を判断します。そのとき、近似値から逆算した真の値の範囲が判断材料になります。有効数字の桁がそろっていない測定値を混ぜて計算すると、結果の桁数まで信用できなくなるため、理科の実験や品質管理では、計算結果も有効数字の桁数に合わせて丸めるのが基本の作法になっています。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line">特定の個人ではなく、科学や工学の現場で測定結果を共有する中で生まれた慣行</p><p>近似値と有効数字には、特定の考案者はいません。長さや重さを測る道具が発達し、科学や工学の現場で測定結果を大勢が共有するようになる中で、「どこまでの桁を信頼できるか」をそろえて表す必要が生まれ、測定と誤差の扱いが少しずつ整えられていった慣行です。誤差を数学的に扱う方法は、天文観測の記録を整理する過程などでも磨かれてきましたが、有効数字そのものは誰か一人の発明ではなく、測る仕事の現場から生まれた約束だと言えます。</p></section>
 <a class="linkcard" href="calc-approx-significant.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">近似値と有効数字 計算機：測定値と有効数字の桁数を入れると、丸めた近似値と真の値の範囲を手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>測定したデータを表にまとめて読む度数分布とヒストグラムの項目や、数の表し方を扱う比例と反比例の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>測定したデータを表にまとめて読む度数分布とヒストグラムの項目や、数の表し方を扱う比例と反比例の項目もあわせて読むと理解が深まります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="binomial-theorem.html">二項定理</a></li><li><a href="chinese-remainder.html">中国剰余定理の解き方</a></li><li><a href="diophantine.html">一次不定方程式</a></li></ul></section>
 </div>
 
 <footer>

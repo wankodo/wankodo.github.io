@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="中心極限定理｜数学ツール集">
 <meta property="og:description" content="中心極限定理で標本平均の確率を求める方法を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
-<meta property="og:url" content="https://wankodo.github.io/math/central-limit-theorem.html">
-<meta property="og:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/math/central-limit-theorem.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/math/central-limit-theorem.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/math/ogp-math.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
 <style>
 :root{
   --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
@@ -125,14 +126,14 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">数学ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
 <nav class="sitenav"><div class="sn-in">
-<a href="https://wankodo.github.io/">よろず道具箱</a>
-<a href="https://wankodo.github.io/mobility-simulator/">移動シミュレーター</a>
-<a href="https://wankodo.github.io/money-tools/">お金計算ツール集</a>
-<a href="https://wankodo.github.io/insurance/">保険ツール集</a>
-<a href="https://wankodo.github.io/uranai/">占いツール集</a>
-<a href="https://wankodo.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
 <a href="./" class="cur">数学ツール集</a>
 </div></nav>
 <header><div class="wrap"><h1>中心<span class="accent">極限定理</span></h1><p>数学解法辞典 ― 確率・統計（大学）</p></div></header>
@@ -147,7 +148,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section class="card"><h2>現場での使われ方</h2><h3>世論調査の標本誤差</h3><p>選挙の世論調査で「支持率40%、誤差は±3%」と報じられる、あの誤差の根拠が中心極限定理です。全有権者を調べなくても、標本の支持率（割合＝平均の一種）の分布は正規分布に近づくため、「本当の支持率はこの範囲に約95%の確率で入る」と言い切れます。誤差の大きさは標準誤差で決まり、標本を4倍にすると誤差は半分になる、という調査設計の計算もこの定理から出てきます。</p><h3>品質管理の管理図</h3><p>工場の管理図では、製品の寸法や重さを数個ずつ抜き取って、その平均をプロットし、中心線から ±3×標準誤差 の管理限界線を引いて工程の異常を見張ります。平均の分布が正規分布に近づくからこそ、「限界を超えたら偶然ではほぼ起きない＝工程に異常がある」と判断できます。もとの寸法の分布が正規分布でなくても平均なら扱える、という点が現場で効いています。</p><h3>A/Bテストの有意性評価</h3><p>WebサイトのA/Bテストで「新しいデザインの方が購入率が上がった」と結論づけるとき、その差が偶然のぶれかどうかを判定する土台も中心極限定理です。各グループの平均（購入率）の分布を正規分布で近似できるため、差の標準誤差が計算でき、「偶然では5%未満の確率でしか起きない差か」という有意性の評価が可能になります。</p><h3>測定誤差が正規分布に従う理由</h3><p>精密な測定で生じる誤差は、温度のゆらぎ、振動、読み取りの癖など、たくさんの小さな誤差の合計です。個々の誤差の分布がどんな形でも、その合計（や平均）は中心極限定理によって正規分布に近づきます。「測定誤差は正規分布に従う」という実験科学の大前提は、この定理で説明がつきます。</p></section>
 <section class="card"><h2>考え出した人</h2><p class="who-line"><strong>アブラーム・ド・モアブル</strong>（1667〜1754、フランスの数学者）／<strong>ピエール＝シモン・ラプラス</strong>（1749〜1827）／<strong>ジョージ・ポーヤ</strong>（1887〜1985、ハンガリー出身の数学者）</p><p>源流はフランスの数学者<strong>アブラーム・ド・モアブル</strong>（1667〜1754）で、1738年に二項分布（コイン投げの表の回数など）の分布が正規分布で近似できることを示しました。これを一般の分布に広げ、標本平均の分布が正規分布に近づくという一般の形に仕上げたのが<strong>ピエール＝シモン・ラプラス</strong>（1749〜1827）です。「中心極限定理」という名前は、ハンガリー出身の数学者<strong>ジョージ・ポーヤ</strong>（1887〜1985）が1920年の論文で「中心（zentral）」と呼んだことに由来します。確率論の「中心」にある極限定理、という意味の命名です。</p></section>
 <a class="linkcard" href="calc-central-limit-theorem.html"><span class="lc-t">この解法を計算機で試す →</span><span class="lc-d" style="display:block;">中心極限定理 計算機：母平均・母標準偏差・標本の大きさ・標本平均の値を入れると、標準誤差とz値、標本平均がその値以下になる確率を手順つきで計算します。</span></a>
-<section class="card"><h2>関連項目</h2><p>母平均を標本から推し量る推定や、仮説が正しいかを確率で判定する検定の考え方は、どちらも「標本平均の分布は正規分布に近づく」というこの定理を土台にしています。中心極限定理を押さえてから推定・検定の項目を読むと、信頼区間や有意水準の意味がつながります。<a href="./">数学ツール集トップへ戻る</a></p></section>
+<section class="card"><h2>関連項目</h2><p>母平均を標本から推し量る推定や、仮説が正しいかを確率で判定する検定の考え方は、どちらも「標本平均の分布は正規分布に近づく」というこの定理を土台にしています。中心極限定理を押さえてから推定・検定の項目を読むと、信頼区間や有意水準の意味がつながります。<a href="./">数学ツール集トップへ戻る</a></p><ul><li><a href="estimation-testing.html">推定・検定の考え方</a></li><li><a href="statistical-tests.html">t検定・カイ二乗検定</a></li><li><a href="entropy.html">情報量とエントロピー</a></li></ul></section>
 </div>
 
 <footer>
