@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>最大公約数・最小公倍数の求め方と互除法｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="最大公約数・最小公倍数の意味と、ユークリッドの互除法の手順・成り立つ理由を、例題で解説。最小公倍数＝2数の積÷最大公約数、歯車やダイヤなど現場での使われ方も紹介。対応する計算機つき。">
+<meta name="description" content="最大公約数はユークリッドの互除法で、割り算の余りを追うだけ。最小公倍数は2数の積を最大公約数で割れば出る。歯車の噛み合いやダイヤの周期みたいな話も添えた。互除法が速いのは、余りが一気に小さくなっていくからだ。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="最大公約数・最小公倍数の求め方と互除法｜数学ツール集">
-<meta property="og:description" content="ユークリッドの互除法で最大公約数を、2数の積÷最大公約数で最小公倍数を出す方法を、例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="最大公約数はユークリッドの互除法で、割り算の余りを追うだけ。最小公倍数は2数の積を最大公約数で割れば出る。歯車の噛み合いやダイヤの周期みたいな話も添えた。互除法が速いのは、余りが一気に小さくなっていくからだ。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/gcd-lcm.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/gcd-lcm.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"最大公約数・最小公倍数の求め方と互除法","url":"https://yorozu-dougubako.github.io/math/gcd-lcm.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/gcd-lcm.html","description":"最大公約数・最小公倍数の意味と、ユークリッドの互除法の手順・成り立つ理由を、例題で解説。最小公倍数＝2数の積÷最大公約数、歯車やダイヤなど現場での使われ方も紹介。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"最大公約数・最小公倍数の求め方と互除法","url":"https://yorozu-dougubako.github.io/math/gcd-lcm.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/gcd-lcm.html","description":"最大公約数はユークリッドの互除法で、割り算の余りを追うだけ。最小公倍数は2数の積を最大公約数で割れば出る。歯車の噛み合いやダイヤの周期みたいな話も添えた。互除法が速いのは、余りが一気に小さくなっていくからだ。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -241,7 +241,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">最大公約数・最小公倍数の読み進め方</summary>
-<p style="line-height:1.8;margin:10px 0;">読み始めは結論探しではなく、「分数の約分（分子・分母を最大公約数で割る）や通分（分母を最小公倍数にそろえる）」、「縦・横の長さが決まった板や部屋を、余りなく正方形のタイルで敷き詰める問題」のどれに当てはまるかの見極めから。そこが決まると「解き方の手順」の「大きい数を小さい数で割り、商と余りを書く」、「割る数と余りで、同じ割り算を繰り返す」、「余りが0になったら終了」という並びが、最大公約数・最小公倍数の作業手順として素直に読めるようになります。</p>
+<p style="line-height:1.8;margin:10px 0;">最大公約数を素因数分解で出す方法と互除法、どちらが速いかは数の大きさで変わる。ここでは互除法の余りの追い方を軸に読むと、最小公倍数との関係も一続きに見えてくる。</p>
 <p style="line-height:1.8;margin:10px 0;">読み終えたら、末尾の「素因数分解」、「因数分解」が次の一歩の候補です。最大公約数・最小公倍数と地続きの項目なので、ここで得た手順のどこが共通でどこが違うか比べると、理解が単発で終わりません。対応する計算機へのリンクから、自分の数字で試すのも同じくらい有効です。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

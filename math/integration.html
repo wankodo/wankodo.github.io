@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>定積分の計算方法｜不定積分との関係と例題｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="定積分の計算手順と不定積分との関係を、公式と例題で解説します。面積や体積、電気の使用量、速度の記録からの移動距離の復元など応用も紹介します。計算機つきなので、理解をその場で検証できます。">
+<meta name="description" content="定積分は、原始関数の両端の差。面積や体積、電気の使用量、速度の記録から移動距離を復元する話まで、積み重ねを一括で出す道具として読む。微分して元に戻るか確かめる習慣が、積分のミスを半分に減らす。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="定積分の計算方法｜不定積分との関係と例題｜数学ツール集">
-<meta property="og:description" content="定積分の計算手順と不定積分との関係を、公式と例題で解説します。面積や体積、電気の使用量、速度の記録からの移動距離の復元など応用も紹介します。計算機つきなので、理解をその場で検証できます。">
+<meta property="og:description" content="定積分は、原始関数の両端の差。面積や体積、電気の使用量、速度の記録から移動距離を復元する話まで、積み重ねを一括で出す道具として読む。微分して元に戻るか確かめる習慣が、積分のミスを半分に減らす。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/integration.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/integration.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -128,7 +128,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"定積分の計算方法","url":"https://yorozu-dougubako.github.io/math/integration.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/integration.html","description":"定積分の計算手順と不定積分との関係を、公式と例題で解説します。面積や体積、電気の使用量、速度の記録からの移動距離の復元など応用も紹介します。計算機つきなので、理解をその場で検証できます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"定積分の計算方法","url":"https://yorozu-dougubako.github.io/math/integration.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/integration.html","description":"定積分は、原始関数の両端の差。面積や体積、電気の使用量、速度の記録から移動距離を復元する話まで、積み重ねを一括で出す道具として読む。微分して元に戻るか確かめる習慣が、積分のミスを半分に減らす。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -256,7 +256,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">このページの歩き方――定積分</summary>
-<p style="line-height:1.8;margin:10px 0;">時間がないときは「例題」だけ先に眺めても構いません。ただし定積分の例題は「問題：まっすぐ進む物体の速度が、t 秒後に v(t) ＝ 3t 2 ＋ 1（m/s）で表される。この物体が t ＝ 0 から t ＝ 2 までの2秒間に進む距離を求めよ」という設定なので、設定が自分の問題と違う場合は「どんな問題に使うか」へ戻って「∫ a b f(x) dx の値を求める問題（積分の記号と区間が出てくる）」、「曲線と x 軸で囲まれた部分の面積を求める問題（面積は定積分で表される）」との距離を測り直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">定積分は原始関数の両端の差で、面積の話はその応用の一つにすぎない。符号付きの値と面積の違いを最初に押さえると、後の単元で足を取られない。</p>
 <p style="line-height:1.8;margin:10px 0;">「考え出した人」の節は定積分の来歴を知るための読み物で、計算そのものには必須ではありません。逆に「電気の使用量と電気料金」、「曲線で囲まれた面積・体積」の話は、方法の使いどころを具体的にイメージする助けになるので、例題の後に一度目を通す価値があります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

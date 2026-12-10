@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>判別式Dの意味｜解の個数と重解の条件｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="判別式の符号で二次方程式の解の個数を判定し、重解になる条件を見分ける方法を例題で解説。設計条件の事前チェックなど現場での使い方も紹介します。計算機で答え合わせをしながら読み進められます。">
+<meta name="description" content="判別式Dの符号だけで、解が2つか1つか無いかが決まる。解の公式に突っ込む前の下調べとして使うと、重解の条件も自然に見えてくる。グラフがx軸に接する・交わる・届かない、という絵と対応付けると符号の意味が定着する。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="判別式Dの意味｜解の個数と重解の条件｜数学ツール集">
-<meta property="og:description" content="判別式の符号で二次方程式の解の個数を判定し、重解になる条件を見分ける方法を例題で解説。設計条件の事前チェックなど現場での使い方も紹介します。計算機で答え合わせをしながら読み進められます。">
+<meta property="og:description" content="判別式Dの符号だけで、解が2つか1つか無いかが決まる。解の公式に突っ込む前の下調べとして使うと、重解の条件も自然に見えてくる。グラフがx軸に接する・交わる・届かない、という絵と対応付けると符号の意味が定着する。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/discriminant.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/discriminant.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"判別式Dの意味","url":"https://yorozu-dougubako.github.io/math/discriminant.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/discriminant.html","description":"判別式の符号で二次方程式の解の個数を判定し、重解になる条件を見分ける方法を例題で解説。設計条件の事前チェックなど現場での使い方も紹介します。計算機で答え合わせをしながら読み進められます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"判別式Dの意味","url":"https://yorozu-dougubako.github.io/math/discriminant.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/discriminant.html","description":"判別式Dの符号だけで、解が2つか1つか無いかが決まる。解の公式に突っ込む前の下調べとして使うと、重解の条件も自然に見えてくる。グラフがx軸に接する・交わる・届かない、という絵と対応付けると符号の意味が定着する。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -232,7 +232,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">読み方の道しるべ（判別式）</summary>
-<p style="line-height:1.8;margin:10px 0;">このページは「二次方程式に実数の解があるかどうかだけを知りたい問題」、「解がちょうど1つ（重解）になる条件を求める問題（例：定数 k の値を決める）」のような場面を入口に置いています。自分の課題がそこに近いと分かったら、次は「公式・考え方」の順に考え方を追い、最後に例題で数字の動きを確かめる読み方が判別式には合います。</p>
+<p style="line-height:1.8;margin:10px 0;">判別式は解の公式に突っ込む前の下調べだ。Dの符号とグラフがx軸とどう交わるかを対応付けて読むと、重解の条件も自然に出てくる。</p>
 <p style="line-height:1.8;margin:10px 0;">例題は答えだけ追わず、「ax 2 ＋ bx ＋ c ＝ 0 の形に整理し、a・b・c を読み取る」、「D ＝ b 2 − 4ac を計算する」、「D の符号で判定する」の各段が例題のどの行に対応するか指でなぞるつもりで読んでください。判別式の手順と具体例が結び付くと、数字が変わった問題にもそのまま応用できます。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

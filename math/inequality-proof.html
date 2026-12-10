@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>相加相乗平均の公式と不等式の証明・例題｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="相加相乗平均を使ってx＋4/xの最小値を求める方法など、等式・不等式の証明の手順を例題で解説。容器の設計や効用最大化など応用例も紹介します。自分の問題の数値を入れて確かめる計算機つきです。">
+<meta name="description" content="相加相乗平均は、和が固定なら積は等しいときに最大、という一文に尽きる。x+4/xの最小値みたいな問題や、容器の設計・効用最大化の話も同じ型だ。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="相加相乗平均の公式と不等式の証明・例題｜数学ツール集">
-<meta property="og:description" content="相加相乗平均を使ってx＋4/xの最小値を求める方法など、等式・不等式の証明の手順を例題で解説。容器の設計や効用最大化など応用例も紹介します。自分の問題の数値を入れて確かめる計算機つきです。">
+<meta property="og:description" content="相加相乗平均は、和が固定なら積は等しいときに最大、という一文に尽きる。x+4/xの最小値みたいな問題や、容器の設計・効用最大化の話も同じ型だ。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/inequality-proof.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/inequality-proof.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"相加相乗平均の公式と不等式の証明・例題","url":"https://yorozu-dougubako.github.io/math/inequality-proof.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/inequality-proof.html","description":"相加相乗平均を使ってx＋4/xの最小値を求める方法など、等式・不等式の証明の手順を例題で解説。容器の設計や効用最大化など応用例も紹介します。自分の問題の数値を入れて確かめる計算機つきです。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"相加相乗平均の公式と不等式の証明・例題","url":"https://yorozu-dougubako.github.io/math/inequality-proof.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/inequality-proof.html","description":"相加相乗平均は、和が固定なら積は等しいときに最大、という一文に尽きる。x+4/xの最小値みたいな問題や、容器の設計・効用最大化の話も同じ型だ。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -158,7 +158,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">この等式・不等式の証明と相加相乗平均のページ、どこから読むか</summary>
-<p style="line-height:1.8;margin:10px 0;">上から順に読むのが基本形ですが、等式・不等式の証明と相加相乗平均を既に触ったことがある人は「公式・考え方」の小見出しだけ拾い読みしても十分です。初めての人は「2つの正の量について「和が固定 → 積の最大」「積が固定 → 和の最小」を求める問題」、「x + c/x 型（x &gt; 0、c &gt; 0）の最小値を求める問題」から入り、手順と例題を往復しながら進むと置いていかれません。</p>
+<p style="line-height:1.8;margin:10px 0;">相加相乗平均を使う前に、2つの量が正であることを確認するのが作法だ。等号が成り立つ条件まで書いて初めて証明になる、その型を例題で掴んでほしい。</p>
 <p style="line-height:1.8;margin:10px 0;">一通り読んだ後は、計算機ページで自分の値を入れて等式・不等式の証明と相加相乗平均の結果を出すか、「容器の設計と材料費の最小化」、「経済学の効用最大化・予算配分」の事例を思い浮かべながら手順を声に出してなぞるか、どちらかで手を動かすと定着が違います。読むだけでは手順の順番が曖昧なまま残りがちです。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

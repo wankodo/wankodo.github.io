@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>一次不定方程式の整数解の求め方・例題｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="拡張ユークリッドの互除法で一次不定方程式の整数解を求める手順を、例題で解説します。硬貨の組み合わせや荷物の積み合わせなど応用例も紹介します。成り立ちや考え出した人についても触れています。">
+<meta name="description" content="ax+by=cの整数解は、拡張ユークリッドの互除法で1つ見つければ、あとは等間隔に並ぶ。硬貨の組み合わせや荷物の積み合わせみたいな、整数でないと困る場面の話。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="一次不定方程式の整数解の求め方・例題｜数学ツール集">
-<meta property="og:description" content="拡張ユークリッドの互除法で一次不定方程式の整数解を求める手順を、例題で解説します。硬貨の組み合わせや荷物の積み合わせなど応用例も紹介します。成り立ちや考え出した人についても触れています。">
+<meta property="og:description" content="ax+by=cの整数解は、拡張ユークリッドの互除法で1つ見つければ、あとは等間隔に並ぶ。硬貨の組み合わせや荷物の積み合わせみたいな、整数でないと困る場面の話。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/diophantine.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/diophantine.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"一次不定方程式の整数解の求め方・例題","url":"https://yorozu-dougubako.github.io/math/diophantine.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/diophantine.html","description":"拡張ユークリッドの互除法で一次不定方程式の整数解を求める手順を、例題で解説します。硬貨の組み合わせや荷物の積み合わせなど応用例も紹介します。成り立ちや考え出した人についても触れています。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"一次不定方程式の整数解の求め方・例題","url":"https://yorozu-dougubako.github.io/math/diophantine.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/diophantine.html","description":"ax+by=cの整数解は、拡張ユークリッドの互除法で1つ見つければ、あとは等間隔に並ぶ。硬貨の組み合わせや荷物の積み合わせみたいな、整数でないと困る場面の話。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -158,7 +158,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">この一次不定方程式のページ、どこから読むか</summary>
-<p style="line-height:1.8;margin:10px 0;">上から順に読むのが基本形ですが、一次不定方程式を既に触ったことがある人は「公式・考え方」の小見出しだけ拾い読みしても十分です。初めての人は「「○円の品物と△円の品物を合わせてちょうど□円にする買い方は何通りか」という金額合わせの問題」、「2種類の箱や袋で、総個数や総重量をちょうど目標値にする組み合わせの問題」から入り、手順と例題を往復しながら進むと置いていかれません。</p>
+<p style="line-height:1.8;margin:10px 0;">一次不定方程式は、整数解を1つ見つければ等間隔に全部並ぶ。まず特殊解、次に一般解、という順番を例題で掴むと、硬貨の組み合わせみたいな問題にも手が付く。</p>
 <p style="line-height:1.8;margin:10px 0;">「考え出した人」の節は一次不定方程式の来歴を知るための読み物で、計算そのものには必須ではありません。逆に「硬貨・切手の金額合わせ」、「荷物の積み合わせ」の話は、方法の使いどころを具体的にイメージする助けになるので、例題の後に一度目を通す価値があります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

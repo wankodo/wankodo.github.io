@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>対数の性質と計算｜底の変換公式・桁数の求め方｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="対数の定義と性質、底の変換公式、桁数の求め方を手順と例題で解説します。マグニチュードやデシベル、pHなど現場での使われ方も紹介します。対応計算機で、例題以外の数値でも試せます。">
+<meta name="description" content="対数は「何乗したらその数になるか」の答え。底の変換公式と桁数の求め方を押さえると、マグニチュードやデシベル、pHみたいな目盛りの読み方が変わる。対数の底を変えても、値の比は変わらない。底の変換公式はその言い換えだ。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="対数の性質と計算｜底の変換公式・桁数の求め方｜数学ツール集">
-<meta property="og:description" content="対数の定義と性質、底の変換公式、桁数の求め方を手順と例題で解説します。マグニチュードやデシベル、pHなど現場での使われ方も紹介します。対応計算機で、例題以外の数値でも試せます。">
+<meta property="og:description" content="対数は「何乗したらその数になるか」の答え。底の変換公式と桁数の求め方を押さえると、マグニチュードやデシベル、pHみたいな目盛りの読み方が変わる。対数の底を変えても、値の比は変わらない。底の変換公式はその言い換えだ。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/logarithm.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/logarithm.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"対数の性質と計算","url":"https://yorozu-dougubako.github.io/math/logarithm.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/logarithm.html","description":"対数の定義と性質、底の変換公式、桁数の求め方を手順と例題で解説します。マグニチュードやデシベル、pHなど現場での使われ方も紹介します。対応計算機で、例題以外の数値でも試せます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"対数の性質と計算","url":"https://yorozu-dougubako.github.io/math/logarithm.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/logarithm.html","description":"対数は「何乗したらその数になるか」の答え。底の変換公式と桁数の求め方を押さえると、マグニチュードやデシベル、pHみたいな目盛りの読み方が変わる。対数の底を変えても、値の比は変わらない。底の変換公式はその言い換えだ。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -246,7 +246,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">対数の性質と計算を初めて読む人へ</summary>
-<p style="line-height:1.8;margin:10px 0;">対数の性質と計算が要るかどうか迷ったら、まず「log 2 8 のような、対数の値を求める問題」、「底がそろっていない対数を、底の変換公式で計算できる形に直す問題」という使いどころの例と手元の問題を見比べてください。合致するものがあれば「公式・考え方」、無ければ末尾の「指数法則」、「平方根の計算」へ回るほうが、遠回りに見えて早い読み方です。</p>
+<p style="line-height:1.8;margin:10px 0;">対数は指数の逆算だ、という一文から始めるのが結局一番速い。底の変換公式は、計算機のlogボタンが常用対数か自然対数か、という実務の都合ともつながっている。</p>
 <p style="line-height:1.8;margin:10px 0;">例題は答えだけ追わず、「定義に戻る」、「性質を使って分解する」、「底がそろわないときは底の変換公式を使う」の各段が例題のどの行に対応するか指でなぞるつもりで読んでください。対数の性質と計算の手順と具体例が結び付くと、数字が変わった問題にもそのまま応用できます。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

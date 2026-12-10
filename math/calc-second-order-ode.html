@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>二階線形微分方程式 計算機｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="二階線形微分方程式 y''＋p y'＋q y＝0 の一般解を解き方の手順つきで計算する無料の計算機です。特性方程式の判別式から、異なる実数根・重根・複素根の3つの場合に分けて一般解を表示します。二階線形微分方程式の解説記事つき。">
+<meta name="description" content="y''+p y'+q y=0のpとqを入れると、判別式から3つの場合に分けて一般解が出る。qの符号を変えるだけで振動するか減衰するか切り替わる。判別式が0の重根では、解にtを掛けた項が現れるのが特徴だ。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="二階線形微分方程式 計算機｜数学ツール集">
-<meta property="og:description" content="y''＋p y'＋q y＝0 の一般解を特性方程式の手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="y''+p y'+q y=0のpとqを入れると、判別式から3つの場合に分けて一般解が出る。qの符号を変えるだけで振動するか減衰するか切り替わる。判別式が0の重根では、解にtを掛けた項が現れるのが特徴だ。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/calc-second-order-ode.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/calc-second-order-ode.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"二階線形微分方程式 計算機","url":"https://yorozu-dougubako.github.io/math/calc-second-order-ode.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"二階線形微分方程式 y''＋p y'＋q y＝0 の一般解を解き方の手順つきで計算する無料の計算機です。特性方程式の判別式から、異なる実数根・重根・複素根の3つの場合に分けて一般解を表示します。二階線形微分方程式の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"二階線形微分方程式 計算機","url":"https://yorozu-dougubako.github.io/math/calc-second-order-ode.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"y''+p y'+q y=0のpとqを入れると、判別式から3つの場合に分けて一般解が出る。qの符号を変えるだけで振動するか減衰するか切り替わる。判別式が0の重根では、解にtを掛けた項が現れるのが特徴だ。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -156,7 +156,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">二階線形微分方程式計算機の使い方</summary>
-<p style="line-height:1.8;margin:10px 0;">この計算機は「y'' ＋ p y' ＋ q y ＝ 0 の一般解を求めます」という作りです。「p（y' の係数） 実数」、「q（y の係数） 実数」の各欄へ手元の値を入れ、「計算する」を押すと結果が表示されます。欄の並びは式の中の量の並びに対応しているので、上から順に埋めるのが自然な進め方です。</p>
+<p style="line-height:1.8;margin:10px 0;">pとqを入れると、特性方程式の判別式から3つの場合に分けて一般解が出る。qの符号を変えるだけで振動するか減衰するか切り替わる所が、この方程式の面白さだ。</p>
 <p style="line-height:1.8;margin:10px 0;">結果の読み方で迷ったら、解説記事側の例題と見比べる手があります。同じ種類の値を「p（y' の係数） 実数」、「q（y の係数） 実数」へ入れれば、二階線形微分方程式の手計算と計算機の出力がどう対応するか確かめられます。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
