@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>分圧とドルトンの法則 計算機｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="分圧とドルトンの法則から、モル分率×全圧による分圧、分圧の和による全圧、水上置換での乾燥気体の圧力を手順つきで計算する無料の計算機です。分圧とドルトンの法則の解説記事つき。">
+<meta name="description" content="モル分率×全圧で分圧を、分圧の和で全圧を出す計算機。水上置換で集めた気体から水蒸気圧を引いて、乾燥気体の圧力を求める使い方にも対応する。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="分圧とドルトンの法則 計算機｜化学ツール集">
-<meta property="og:description" content="モル分率から分圧、分圧の和から全圧、水上置換の乾燥気体の圧力を手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="モル分率×全圧で分圧を、分圧の和で全圧を出す計算機。水上置換で集めた気体から水蒸気圧を引いて、乾燥気体の圧力を求める使い方にも対応する。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/calc-partial-pressure-dalton.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/calc-partial-pressure-dalton.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"分圧とドルトンの法則 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-partial-pressure-dalton.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"分圧とドルトンの法則から、モル分率×全圧による分圧、分圧の和による全圧、水上置換での乾燥気体の圧力を手順つきで計算する無料の計算機です。分圧とドルトンの法則の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"分圧とドルトンの法則 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-partial-pressure-dalton.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"モル分率×全圧で分圧を、分圧の和で全圧を出す計算機。水上置換で集めた気体から水蒸気圧を引いて、乾燥気体の圧力を求める使い方にも対応する。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -220,7 +220,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">使いこなしの入口</summary>
-    <p style="margin:.6em 0;line-height:1.8;">まず「何を求めたいか」を決めてください。分圧とドルトンの法則では、求める量によって入れる欄が変わります。モード選択で方向を固定してから、「全圧 P [Pa]（モル分率・水上置換モードで使用）」、「成分の物質量 ni [mol]（モル分率モードで使用）」、「全成分の物質量の合計 n [mol]（モル分率モードで使用）」、「分圧 P1 [Pa]（全圧モードで使用）」と「分圧 P2 [Pa]（全圧モードで使用）」のうち必要な欄を埋めて「計算する」を押します。</p>
+    <p style="margin:.6em 0;line-height:1.8;">入口で「何を求めたいか」を選んでから数値を入れてください。分圧とドルトンの法則では、求める量によって入れる欄が変わります。モード選択で方向を固定してから、「全圧 P [Pa]（モル分率・水上置換モードで使用）」、「成分の物質量 ni [mol]（モル分率モードで使用）」、「全成分の物質量の合計 n [mol]（モル分率モードで使用）」、「分圧 P1 [Pa]（全圧モードで使用）」と「分圧 P2 [Pa]（全圧モードで使用）」のうち必要な欄を埋めて「計算する」を押します。</p>
     <p style="margin:.6em 0;line-height:1.8;">分圧とドルトンの法則の結果の読み方は、手順の最後に置かれた数値が答えで、その手前が途中経過です。桁数が常識的かどうかも、あわせて眺めてください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

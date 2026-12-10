@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>酸化還元滴定 計算機｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="酸化還元滴定で還元剤やヨウ素のモル濃度を手順つきで計算する無料の計算機です。一般形（電子数を入力）・過マンガン酸カリウム滴定（電子数5固定）・ヨウ素滴定（チオ硫酸ナトリウム）の3モードで、電子の授受のつり合いから濃度を求めます。酸化還元滴定の解説記事つき。">
+<meta name="description" content="電子の授受のつり合いから還元剤やヨウ素のモル濃度を出す計算機。一般形（電子数を入力）、過マンガン酸カリウム滴定（電子数5固定）、ヨウ素滴定（チオ硫酸ナトリウム）の3モードがある。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="酸化還元滴定 計算機｜化学ツール集">
-<meta property="og:description" content="酸化剤と還元剤の電子のつり合いから、未知の溶液のモル濃度を手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="電子の授受のつり合いから還元剤やヨウ素のモル濃度を出す計算機。一般形（電子数を入力）、過マンガン酸カリウム滴定（電子数5固定）、ヨウ素滴定（チオ硫酸ナトリウム）の3モードがある。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/calc-redox-titration.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/calc-redox-titration.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"酸化還元滴定 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-redox-titration.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"酸化還元滴定で還元剤やヨウ素のモル濃度を手順つきで計算する無料の計算機です。一般形（電子数を入力）・過マンガン酸カリウム滴定（電子数5固定）・ヨウ素滴定（チオ硫酸ナトリウム）の3モードで、電子の授受のつり合いから濃度を求めます。酸化還元滴定の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"酸化還元滴定 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-redox-titration.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"電子の授受のつり合いから還元剤やヨウ素のモル濃度を出す計算機。一般形（電子数を入力）、過マンガン酸カリウム滴定（電子数5固定）、ヨウ素滴定（チオ硫酸ナトリウム）の3モードがある。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -226,7 +226,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">使いこなしの入口</summary>
-    <p style="margin:.6em 0;line-height:1.8;">操作は三手です。モードを選び、「酸化剤のモル濃度 Co [mol/L]」、「酸化剤の体積 Vo [mL]（滴定に要した体積）」、「酸化剤の電子数 no（モード①のみ使用。モード②では5固定）」、「還元剤の電子数 nr」と「還元剤の体積 Vr [mL]（試料の体積）」に数値を入れ、「計算する」を押す。酸化還元滴定の計算過程は結果と一緒に表示されるので、答えだけを写すのではなく過程も読んでください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">モードを選び、「酸化剤のモル濃度 Co [mol/L]」、「酸化剤の体積 Vo [mL]（滴定に要した体積）」、「酸化剤の電子数 no（モード①のみ使用。モード②では5固定）」、「還元剤の電子数 nr」と「還元剤の体積 Vr [mL]（試料の体積）」に数値を入れ、「計算する」を押す。酸化還元滴定の計算過程は結果と一緒に表示されるので、答えだけを写すのではなく過程も読んでください。</p>
     <p style="margin:.6em 0;line-height:1.8;">数値を少し変えて再計算すると、酸化還元滴定でどの量が結果を大きく動かすかも体感できます。感度を掴むことは、式の理解そのものです。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

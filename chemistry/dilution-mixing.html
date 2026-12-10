@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>希釈と混合の濃度計算 C1V1＝C2V2 の解き方｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="希釈・混合の公式と例題の手順を希釈と混合の濃度計算で具体的にたどっていきます。希釈では溶質の物質量が保存されること（C1V1＝C2V2）を使った求め方を紹介します。">
+<meta name="description" content="薄めても溶質の物質量は減らない。その保存をC1V1＝C2V2と書いたのが希釈の計算で、混ぜる場合も溶質の合計を足すだけ。原液をどれだけ取ればよいかの逆算まで扱う。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="希釈と混合の濃度計算 C1V1＝C2V2 の解き方｜化学ツール集">
-<meta property="og:description" content="希釈・混合の公式と例題の手順を希釈と混合の濃度計算で具体的にたどっていきます。希釈では溶質の物質量が保存されること（C1V1＝C2V2）を使った求め方を紹介します。">
+<meta property="og:description" content="薄めても溶質の物質量は減らない。その保存をC1V1＝C2V2と書いたのが希釈の計算で、混ぜる場合も溶質の合計を足すだけ。原液をどれだけ取ればよいかの逆算まで扱う。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/dilution-mixing.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/dilution-mixing.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"希釈と混合の濃度計算 C1V1＝C2V2 の解き方","url":"https://yorozu-dougubako.github.io/chemistry/dilution-mixing.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/dilution-mixing.html","description":"希釈・混合の公式と例題の手順を希釈と混合の濃度計算で具体的にたどっていきます。希釈では溶質の物質量が保存されること（C1V1＝C2V2）を使った求め方を紹介します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"希釈と混合の濃度計算 C1V1＝C2V2 の解き方","url":"https://yorozu-dougubako.github.io/chemistry/dilution-mixing.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/dilution-mixing.html","description":"薄めても溶質の物質量は減らない。その保存をC1V1＝C2V2と書いたのが希釈の計算で、混ぜる場合も溶質の合計を足すだけ。原液をどれだけ取ればよいかの逆算まで扱う。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -244,7 +244,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">目的別・読み方の選び方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">おすすめは「例題」から逆向きに読む方法です。「2.0 mol/L の溶液 50 mL を水で薄めて全体積を 500 mL にすると、濃度は何 mol/L にな…」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">まず「例題」に目を通し、それから考え方の説明へ進む順番がおすすめです。「2.0 mol/L の溶液 50 mL を水で薄めて全体積を 500 mL にすると、濃度は何 mol/L にな…」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
     <p style="margin:.6em 0;line-height:1.8;">そのあと「解き方の手順」で自分の解き方と比べ、最後の「結果の向きを確認する」まで含めて検算の習慣を付けると、似た問題でも崩れにくくなります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

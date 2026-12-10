@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>多段階電離と両性物質 計算機｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="両性イオンの水溶液の pH を隣り合う2つの pKa の平均で、炭酸系の [CO₃²⁻]／[HCO₃⁻] の比と存在割合を pH と Ka2 から、アミノ酸の等電点 pI を2つの pKa の平均で手順つきで計算する無料の計算機です。炭酸の pKa1＝6.35・pKa2＝10.33、Ka2＝5.6×10⁻¹¹、グリシンの pKa1＝2.34・pKa2＝9.60 を使った記事の例題と照合できます。多段階電離と両性物質の解説記事つき。">
+<meta name="description" content="両性イオンの水溶液のpHは隣り合う2つのpKaの平均で出る。炭酸系の[CO₃²⁻]／[HCO₃⁻]の比と存在割合、アミノ酸の等電点pIも扱う計算機で、炭酸のpKa1＝6.35・pKa2＝10.33、グリシンのpKa1＝2.34・pKa2＝9.60を使った例題と見比べられる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="多段階電離と両性物質 計算機｜化学ツール集">
-<meta property="og:description" content="両性イオンの pH・炭酸系の存在比・アミノ酸の等電点を手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="両性イオンの水溶液のpHは隣り合う2つのpKaの平均で出る。炭酸系の[CO₃²⁻]／[HCO₃⁻]の比と存在割合、アミノ酸の等電点pIも扱う計算機で、炭酸のpKa1＝6.35・pKa2＝10.33、グリシンのpKa1＝2.34・pKa2＝9.60を使った例題と見比べられる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/calc-polyprotic-acids-amphoterism.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/calc-polyprotic-acids-amphoterism.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"多段階電離と両性物質 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-polyprotic-acids-amphoterism.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"両性イオンの水溶液の pH を隣り合う2つの pKa の平均で、炭酸系の [CO₃²⁻]／[HCO₃⁻] の比と存在割合を pH と Ka2 から、アミノ酸の等電点 pI を2つの pKa の平均で手順つきで計算する無料の計算機です。炭酸の pKa1＝6.35・pKa2＝10.33、Ka2＝5.6×10⁻¹¹、グリシンの pKa1＝2.34・pKa2＝9.60 を使った記事の例題と照合できます。多段階電離と両性物質の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"多段階電離と両性物質 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-polyprotic-acids-amphoterism.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"両性イオンの水溶液のpHは隣り合う2つのpKaの平均で出る。炭酸系の[CO₃²⁻]／[HCO₃⁻]の比と存在割合、アミノ酸の等電点pIも扱う計算機で、炭酸のpKa1＝6.35・pKa2＝10.33、グリシンのpKa1＝2.34・pKa2＝9.60を使った例題と見比べられる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -216,7 +216,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">最初の一歩の置き方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">欄名をよく読むことが、この計算機の使い方の半分です。「pKa前 [単位なし]（1つ目のモードのみ）」、「pKa後 [単位なし]（1つ目のモードのみ）」、「溶液の pH [単位なし・0〜14]（2つ目のモードのみ）」、「炭酸の第2段階の電離定数 Ka2 [mol/L]（2つ目のモードのみ）」と「アミノ酸の pKa1 [単位なし]（3つ目のモードのみ）」と並んでおり、記号と単位がセットで示されています。手元の数値がどの欄に当たるかを対応付けてから「計算する」を押してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">欄の並びを見てから数値を入れると、取り違えが減ります。「pKa前 [単位なし]（1つ目のモードのみ）」、「pKa後 [単位なし]（1つ目のモードのみ）」、「溶液の pH [単位なし・0〜14]（2つ目のモードのみ）」、「炭酸の第2段階の電離定数 Ka2 [mol/L]（2つ目のモードのみ）」と「アミノ酸の pKa1 [単位なし]（3つ目のモードのみ）」と並んでおり、記号と単位がセットで示されています。手元の数値がどの欄に当たるかを対応付けてから「計算する」を押してください。</p>
     <p style="margin:.6em 0;line-height:1.8;">「両性イオンの pH・炭酸系の存在比・アミノ酸の等電点を計算します」という見出しの通り、目的は多段階電離と両性物質の数値を得ることですが、手順表示があるので、授業や自習の確認にも向いています。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

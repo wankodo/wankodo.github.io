@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ネルンストの式 計算機｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="ネルンストの式の計算機。半反応（E°・電子数 n・酸化体と還元体の濃度）または電池全体（E°cell・n・反応商 Q）と温度を入れて、実際の電位 E [V] を求めます。">
+<meta name="description" content="標準電位E°は濃度がそろった時の値で、実際の電位は濃度でずれる。半反応のE°・電子数n・酸化体と還元体の濃度、または電池全体のE°cell・n・反応商Qと温度から、実際の電位E[V]を出す計算機。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="ネルンストの式 計算機｜化学ツール集">
-<meta property="og:description" content="E°・n・濃度（または反応商 Q）・温度からネルンストの式で電位 E を計算。半反応と電池全体の2モード対応。">
+<meta property="og:description" content="標準電位E°は濃度がそろった時の値で、実際の電位は濃度でずれる。半反応のE°・電子数n・酸化体と還元体の濃度、または電池全体のE°cell・n・反応商Qと温度から、実際の電位E[V]を出す計算機。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/calc-nernst-equation.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/calc-nernst-equation.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ネルンストの式 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-nernst-equation.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","description":"ネルンストの式の計算機。半反応（E°・電子数 n・酸化体と還元体の濃度）または電池全体（E°cell・n・反応商 Q）と温度を入れて、実際の電位 E [V] を求めます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ネルンストの式 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-nernst-equation.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","description":"標準電位E°は濃度がそろった時の値で、実際の電位は濃度でずれる。半反応のE°・電子数n・酸化体と還元体の濃度、または電池全体のE°cell・n・反応商Qと温度から、実際の電位E[V]を出す計算機。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -215,7 +215,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">読み進める順番について</summary>
-    <p style="margin:.6em 0;line-height:1.8;">使い方は、まず「モード」で求めたい方向を選び、「標準電極電位 E°（電池全体モードでは E°cell）[V]」、「電子数 n（授受される電子の数）」、「酸化体の濃度 [mol/L]（半反応モードのみ）」、「還元体の濃度 [mol/L]（半反応モードのみ。固体・純液体は 1）」と「反応商 Q [無次元]（電池全体モードのみ）」の欄に手元の数値を入れて「計算する」を押すだけです。欄の名前には単位が併記されているので、数値を入れる前に単位の一致を確かめてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">最初に「モード」で求める方向を固定し、「標準電極電位 E°（電池全体モードでは E°cell）[V]」、「電子数 n（授受される電子の数）」、「酸化体の濃度 [mol/L]（半反応モードのみ）」、「還元体の濃度 [mol/L]（半反応モードのみ。固体・純液体は 1）」と「反応商 Q [無次元]（電池全体モードのみ）」の欄に手元の数値を入れて「計算する」を押すだけです。欄の名前には単位が併記されているので、数値を入れる前に単位の一致を確かめてください。</p>
     <p style="margin:.6em 0;line-height:1.8;">結果は手順つきで表示されるため、答えの数値だけでなく、ネルンストの式の計算がどの順序で進んだかも追えます。学習に使う時は、手順を先に読んでから自分の計算と比べるのがおすすめです。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
