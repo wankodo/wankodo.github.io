@@ -206,18 +206,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">手を動かす前の案内</summary>
-    <p style="margin:.6em 0;line-height:1.8;">「単位を欄に合わせる」。まずこれを頭に置いてください。「自己インダクタンス L [H]」、「電流の変化 ΔI [A]」、「時間 Δt [s]」と「電流 I [A]」の各欄には単位が書かれているので、手元の数値をその単位に直してから入れてください。あとは「計算する」を押すだけです。</p>
-    <p style="margin:.6em 0;line-height:1.8;">結果が出たら、自己誘導とコイルとして妥当な大きさかどうかを場面に照らして眺めます。大きく外れていたら、まず単位の対応を疑うのが近道です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「単位を欄に合わせる」。まずは自己インダクタンス Lに0.50、電流の変化 ΔIに2.0と時間 Δtに0.10で一度回してみてください。結果と手順の表示の仕方が分かります。入力の単位はH、Aとsです。資料の単位と合っているか確認してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">一度で正解を狙わず、例の数値で試してから自分の数値に替える二段構えがおすすめです。入力欄は「自己インダクタンス L [H] ― 両方のモードで使います」、「電流の変化 ΔI [A] ― 自己誘導起電力のモードで使います」、「時間 Δt [s] ― 自己誘導起電力のモードで使います」と「電流 I [A] ― 磁場のエネルギーのモードで使います」です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">根拠の置き方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">自己誘導とコイルでは、「自己インダクタンス L [H]」、「電流の変化 ΔI [A]」、「時間 Δt [s]」と「電流 I [A]」の量が互いに縛り合っています。計算機はその縛りを解く作業を自動化し、途中経過を手順として開示します。</p>
-    <p style="margin:.6em 0;line-height:1.8;">「コイルは電流の変化に抵抗する」の節を読むと、その縛りが何を意味するのかが分かります。意味と計算を往復できることが、このページの設計の狙いです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">このページで分かるのは、自己インダクタンス L、電流の変化 ΔI、時間 Δtと電流 Iを入れた時の結果と、その導き方です。手順表示まで含めて一つの道具です。コイルは電流の変化に抵抗するの解説と対になっています。意味と数値を結び付けてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「自己インダクタンス L」や「時間 Δt」の値が極端な場合、結果の解釈には注意が要ります。解説の限界の節を見てください。「時間 Δt [s] ― 自己誘導起電力のモードで使います」に入れる値の単位は、欄名に書いてあります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">落とし穴と、その避け方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">よくある失敗は、モードを選び直したのに前の数値をそのまま残してしまうことです。自己誘導とコイルでは欄の役割が変わるため、切り替えのたびに「自己インダクタンス L [H]」、「電流の変化 ΔI [A]」、「時間 Δt [s]」と「電流 I [A]」の中身を見直してください。</p>
-    <p style="margin:.6em 0;line-height:1.8;">自己誘導とコイルの再計算の前に欄を一巡眺める十数秒が、桁違いの答えを防ぎます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">起電力は大きさのみを表示し、向きは電流の変化を妨げる向きです。この前提を忘れると、結果の読み方がずれます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「モードを選んで、自己誘導起電力または磁場のエネルギーを計算します」という目的に合った結果かどうか、最後に問い直してみてください。答えの桁が場面に合っているか眺めるのが、最後の確認です。</p>
   </details>
 </div>
 

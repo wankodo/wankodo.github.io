@@ -199,18 +199,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">この道具の守備範囲は「密度・流速・代表長さ・粘性係数からレイノルズ数を計算します」ところまでです。「流体の密度 ρ [kg/m³]」、「流速 v [m/s]」、「代表長さ L [m]」と「粘性係数 η [Pa・s]」へ数値を入れて「計算する」を押してください。</p>
-    <p style="margin:.6em 0;line-height:1.8;">入力欄は4つありますが、レイノルズ数で必要な量がどれかは欄名そのものが教えてくれます。分からない量がある場合は、解説ページで記号の意味を確認してから戻ってくると確実です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">この道具の守備範囲は「密度・流速・代表長さ・粘性係数からレイノルズ数を計算します」ところまでです。例の数値1.0あたりを入れて一度計算し、結果の桁を眺める所から始めるのがおすすめです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">結果が出たら、単位と桁を必ず眺めてください。手順表示の途中経過も、検算の材料として使えます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">内容の中心と前提</summary>
-    <p style="margin:.6em 0;line-height:1.8;">仕組みは単純で、「流体の密度 ρ [kg/m³]」、「流速 v [m/s]」、「代表長さ L [m]」と「粘性係数 η [Pa・s]」の数値をレイノルズ数の関係式へ代入し、求める量について解くだけです。複雑に見えるのは、単位の換算や途中経過の表示を丁寧に行っているためです。</p>
-    <p style="margin:.6em 0;line-height:1.8;">「計算結果は目安です。層流・遷移域・乱流の境目（2,300／4,000）は管内流の場合の目安です。小数が出る場…」という結果の案内も、その丁寧さの一部です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">扱うのはレイノルズ数の標準的な形です。流速 v [m/s]や代表長さ L [m]といった量の対応付けを自動化しています。配管設計では、層流と乱流で圧力損失の見積もり方が変わります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">扱わないものは、条件の崩れた場面と、範囲外の応用です。基本形の計算に絞ってあります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">確認しておきたい注意点</summary>
-    <p style="margin:.6em 0;line-height:1.8;">注意したいのは、結果が「目安」だという点です。レイノルズ数の関係式が前提とする条件から場面が外れていると、数値は出ても実態とは離れます。</p>
-    <p style="margin:.6em 0;line-height:1.8;">レイノルズ数の前提の確認は、解説ページの考え方の節で行えます。大事な判断では、公式の情報とも照合してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">層流・遷移域・乱流の境目（2,300／4,000）は管内流の場合の目安です。結果を読む時は、その前提を思い出してください。「流速 v」と「代表長さ L」は、指で追いながら入れてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">単位と桁の確認を最後に通す癖さえ付けば、レイノルズ数の計算で大きく崩れることはありません。</p>
   </details>
 </div>
 
