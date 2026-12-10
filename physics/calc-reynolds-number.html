@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>レイノルズ数 計算機｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="レイノルズ数を解き方の手順つきで計算する無料の計算機です。密度 ρ、流速 v、代表長さ L、粘性係数 η から Re＝ρvL/η を求め、管内流の層流・遷移域・乱流の目安を表示します。レイノルズ数の解説記事つき。">
+<meta name="description" content="密度ρ、流速v、代表長さL、粘性係数ηからRe＝ρvL/ηを出し、管内流の層流・遷移域・乱流の目安も表示する計算機。流れが乱れる境目の目安が分かる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="レイノルズ数 計算機｜物理ツール集">
-<meta property="og:description" content="密度・流速・代表長さ・粘性係数からレイノルズ数と管内流の目安を手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="密度ρ、流速v、代表長さL、粘性係数ηからRe＝ρvL/ηを出し、管内流の層流・遷移域・乱流の目安も表示する計算機。流れが乱れる境目の目安が分かる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/calc-reynolds-number.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/calc-reynolds-number.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"レイノルズ数 計算機","url":"https://yorozu-dougubako.github.io/physics/calc-reynolds-number.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"レイノルズ数を解き方の手順つきで計算する無料の計算機です。密度 ρ、流速 v、代表長さ L、粘性係数 η から Re＝ρvL/η を求め、管内流の層流・遷移域・乱流の目安を表示します。レイノルズ数の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"レイノルズ数 計算機","url":"https://yorozu-dougubako.github.io/physics/calc-reynolds-number.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"密度ρ、流速v、代表長さL、粘性係数ηからRe＝ρvL/ηを出し、管内流の層流・遷移域・乱流の目安も表示する計算機。流れが乱れる境目の目安が分かる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -199,7 +199,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">この計算機は「密度・流速・代表長さ・粘性係数からレイノルズ数を計算します」ための道具です。「流体の密度 ρ [kg/m³]」、「流速 v [m/s]」、「代表長さ L [m]」と「粘性係数 η [Pa・s]」へ数値を入れて「計算する」を押してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">この道具の守備範囲は「密度・流速・代表長さ・粘性係数からレイノルズ数を計算します」ところまでです。「流体の密度 ρ [kg/m³]」、「流速 v [m/s]」、「代表長さ L [m]」と「粘性係数 η [Pa・s]」へ数値を入れて「計算する」を押してください。</p>
     <p style="margin:.6em 0;line-height:1.8;">入力欄は4つありますが、レイノルズ数で必要な量がどれかは欄名そのものが教えてくれます。分からない量がある場合は、解説ページで記号の意味を確認してから戻ってくると確実です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

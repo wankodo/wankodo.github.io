@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>自己誘導とコイル 計算機｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="コイルの自己誘導起電力と磁場のエネルギーを解き方の手順つきで計算する無料の計算機です。自己インダクタンスと電流の変化から起電力 V＝LΔI/Δt、電流からエネルギー U＝(1/2)LI² を求めます。自己誘導の解説記事つき。">
+<meta name="description" content="自己インダクタンスと電流の変化から起電力V＝LΔI/Δtを、電流から磁場のエネルギーU＝(1/2)LI²を出す計算機。コイルに蓄えられるエネルギーの見積もりにも使える。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="自己誘導とコイル 計算機｜物理ツール集">
-<meta property="og:description" content="自己インダクタンスと電流の変化から自己誘導起電力を、電流からコイルの磁場のエネルギーを手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="自己インダクタンスと電流の変化から起電力V＝LΔI/Δtを、電流から磁場のエネルギーU＝(1/2)LI²を出す計算機。コイルに蓄えられるエネルギーの見積もりにも使える。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/calc-self-inductance.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/calc-self-inductance.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"自己誘導とコイル 計算機","url":"https://yorozu-dougubako.github.io/physics/calc-self-inductance.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"コイルの自己誘導起電力と磁場のエネルギーを解き方の手順つきで計算する無料の計算機です。自己インダクタンスと電流の変化から起電力 V＝LΔI/Δt、電流からエネルギー U＝(1/2)LI² を求めます。自己誘導の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"自己誘導とコイル 計算機","url":"https://yorozu-dougubako.github.io/physics/calc-self-inductance.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"自己インダクタンスと電流の変化から起電力V＝LΔI/Δtを、電流から磁場のエネルギーU＝(1/2)LI²を出す計算機。コイルに蓄えられるエネルギーの見積もりにも使える。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -206,7 +206,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">手を動かす前の案内</summary>
-    <p style="margin:.6em 0;line-height:1.8;">使い始めの合言葉は「単位を欄に合わせる」です。「自己インダクタンス L [H]」、「電流の変化 ΔI [A]」、「時間 Δt [s]」と「電流 I [A]」の各欄には単位が書かれているので、手元の数値をその単位に直してから入れてください。あとは「計算する」を押すだけです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「単位を欄に合わせる」。まずこれを頭に置いてください。「自己インダクタンス L [H]」、「電流の変化 ΔI [A]」、「時間 Δt [s]」と「電流 I [A]」の各欄には単位が書かれているので、手元の数値をその単位に直してから入れてください。あとは「計算する」を押すだけです。</p>
     <p style="margin:.6em 0;line-height:1.8;">結果が出たら、自己誘導とコイルとして妥当な大きさかどうかを場面に照らして眺めます。大きく外れていたら、まず単位の対応を疑うのが近道です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
