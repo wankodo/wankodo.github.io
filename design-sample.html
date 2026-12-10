@@ -319,7 +319,7 @@ html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-close{background:#f
 </style>
 <script>
 /* よろず道具箱 テーマ切替トグル（seo-tools/build_theme.py 生成）
-   デフォルトは元のデザイン。「神道」ボタンで神道系シンプルに切り替わり、
+   デフォルトは元のデザイン。「RED」ボタンで神道系シンプルに切り替わり、
    選択は localStorage yd_theme_v1 に保持する。
    既存の DEF/HUD 切替（ido_theme_v1）と三択として連動し、競合しない。 */
 (function(){
@@ -362,8 +362,8 @@ html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-close{background:#f
     var btn=document.createElement("button");
     btn.type="button";
     btn.className="yd-theme-btn";
-    btn.textContent="神道";
-    btn.title="神道系シンプル表示に切り替え";
+    btn.textContent="RED";
+    btn.title="RED表示に切り替え";
     btn.setAttribute("aria-pressed",String(isShinto()));
     btn.addEventListener("click",function(){setShinto(!isShinto(),btn);});
     var sw=document.querySelector(".ido-theme-switch");
@@ -394,7 +394,7 @@ html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-close{background:#f
 
 </script>
 </head>
-<body><div style="background:#2e2a24;color:#faf8f2;padding:10px 16px;font-size:14px;line-height:1.6">これはテーマ切替の試作ページです。上部の DEF / HUD の並びにある「神道」ボタンで神道系シンプル表示に切り替わります（もう一度押すと元に戻ります）。<a href="https://yorozu-dougubako.github.io/money-tools/denki.html" style="color:#f0c9a8">元のページ</a>と見比べてください。</div>
+<body><div style="background:#2e2a24;color:#faf8f2;padding:10px 16px;font-size:14px;line-height:1.6">これはテーマ切替の試作ページです。上部の DEF / HUD の並びにある「RED」ボタンで神道系シンプル表示に切り替わります（もう一度押すと元に戻ります）。<a href="https://yorozu-dougubako.github.io/money-tools/denki.html" style="color:#f0c9a8">元のページ</a>と見比べてください。</div>
 <div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">お金計算ツール集</a><a href="index.html">トップへ戻る</a><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></div></div>
 
 <header>
