@@ -3,6 +3,14 @@
    データ本体は all-tools-data.js に分け、ボタンに触れた時に読み込む（表示速度対策）。 */
 (function(){
 "use strict";
+/* 独自アクセスカウンター（表示なし・匿名集計のみ。詳細はプライバシーポリシー） */
+try{
+ if(location.hostname==="yorozu-dougubako.github.io"&&!navigator.doNotTrack){
+  var ydHit=JSON.stringify({p:location.pathname});
+  if(navigator.sendBeacon){navigator.sendBeacon("https://yorozu-counter.wankodo01.workers.dev/hit",new Blob([ydHit],{type:"application/json"}));}
+  else{fetch("https://yorozu-counter.wankodo01.workers.dev/hit",{method:"POST",headers:{"Content-Type":"application/json"},body:ydHit,keepalive:true}).catch(function(){});}
+ }
+}catch(e){}
 var TOOLS=null,COUNT=518,DATA_URL="https://yorozu-dougubako.github.io/all-tools-data.js?v=d52ec2172c",loading=false,loadFailed=false;
 var css=".yd-at-btn{font:inherit;font-size:13px;font-weight:700;color:#12283f;background:#f2a81d;border:0;border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap}"
 +".yd-at-btn:hover{background:#ffc14d}"
