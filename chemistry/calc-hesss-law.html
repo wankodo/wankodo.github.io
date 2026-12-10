@@ -211,18 +211,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">目的別・読み方の選び方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">答えの分かっている例題の数値を「生成物の生成熱の合計 Σp [kJ]」、「反応物の生成熱の合計 Σr [kJ]」、「経路1の熱量 Q1 [kJ]」、「経路2の熱量 Q2 [kJ]」と「経路3の熱量 Q3 [kJ]（空欄可。その場合は 0 として扱います）」に入れてみてください。「計算する」の結果が既知の答えと一致すれば、欄の対応付けが正しいと確認できます。</p>
-    <p style="margin:.6em 0;line-height:1.8;">その後は自分の問題の数値に差し替えるだけです。ヘスの法則では単位の揃え方が結果を左右するので、例題での確認は特に有効です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">答えの分かっている例題の数値を「生成物の生成熱の合計 Σp [kJ]」、「反応物の生成熱の合計 Σr [kJ]」、「経路1の熱量 Q1 [kJ]」、「経路2の熱量 Q2 [kJ]」と「経路3の熱量 Q3 [kJ]（空欄可。その場合は 0 として扱います）」に入れてみてください。「反応物の生成熱の合計 Σr」と「経路3の熱量 Q3」を取り違えると結果が大きくずれます。欄名を一通り眺めてから入れるのがコツです。結果が予想と大きく違ったら、単位の対応を疑ってください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">数値を入れる前に結果の見当を付けておくと、計算機の答えを鵜呑みにせずに済みます。解説の「経路によらない熱の出入り」と並べて使うと、数値の意味が結び付きます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">扱う範囲と、その理由</summary>
-    <p style="margin:.6em 0;line-height:1.8;">扱う範囲はヘスの法則の基本形です。「生成物の生成熱の合計 Σp [kJ]」、「反応物の生成熱の合計 Σr [kJ]」、「経路1の熱量 Q1 [kJ]」、「経路2の熱量 Q2 [kJ]」と「経路3の熱量 Q3 [kJ]（空欄可。その場合は 0 として扱います）」の間の関係が成り立つ条件のもとで、未知の量を数値として返します。</p>
-    <p style="margin:.6em 0;line-height:1.8;">条件から外れる場面では、結果の数値自体は出ても意味が薄れます。「経路によらない熱の出入り」の解説で前提を確認してから使うのが正しい順序です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">入力の単位はkJです。単位をそろえた数値を受け付けて、結果と手順を返します。一度計算したら、入力を少し変えて結果の変化を見てください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">この道具の限界は、解説の最後に書いてあります。経路を組み合わせるときは、反応式を逆向きに使う段階では熱量の符号を反転させ、係数を2倍した段階では熱量も2倍にする、という操作を忘れがちです。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">気をつけたい所</summary>
-    <p style="margin:.6em 0;line-height:1.8;">注意したいのは、結果が「目安」だという点です。ヘスの法則の関係式が前提とする条件から場面が外れていると、数値は出ても実態とは離れます。</p>
-    <p style="margin:.6em 0;line-height:1.8;">ヘスの法則の前提の確認は、解説ページの考え方の節で行えます。大事な判断では、公式の情報とも照合してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">数値を入れる前に、求めたい量を言葉にしておくこと。ヘスの法則の計算では、その一言が取り違えを防ぎます。「経路3の熱量 Q3 [kJ]（空欄可。その場合は 0 として扱います）」に入れる値の単位は、欄名に書いてあります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">入力ミスは誰にでもあります。手順表示と照らす習慣が、それをその場で捕まえます。</p>
   </details>
 </div>
 

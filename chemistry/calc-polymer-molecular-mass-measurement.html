@@ -233,18 +233,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">欄は10つだけなので、高分子の分子量測定の数値をそのまま入れられます。全部を埋める必要があるかどうかは選んだモード次第なので、見出し「分布・浸透圧・粘度から、平均分子量と多分散度を計算します」と欄名を見比べて、必要な欄だけに集中してください。</p>
-    <p style="margin:.6em 0;line-height:1.8;">「計算する」を押したあとは、高分子の分子量測定の答えの単位と桁を必ず確認します。手順表示の途中経過も、検算の材料として使えます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">欄は10つだけなので、高分子の分子量測定の数値をそのまま入れられます。数値はg/mol、相対値でよい、gとPaの単位で入れる前提です。資料の単位が違う場合は、先にそろえてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">モードを切り替えた時は、必要な欄が変わります。「分布から（分子数 Ni と分子量 Mi）― Mn・Mw・多分散度」、「分布から（質量 wi と分子量 Mi）― Mn・Mw・多分散度」、「浸透圧法 ― Mn を求める」と「粘度法 ― 粘度平均分子量 Mv を求める」のどれを選んだか確認してから入れてください。数値を変えて何度か回すと、高分子の分子量測定の感覚が掴めます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">扱う範囲と、その理由</summary>
-    <p style="margin:.6em 0;line-height:1.8;">仕組みは単純で、「分子量 Mi のリスト [g/mol]（分布モード共通・カンマ区切り）」、「分子数 Ni のリスト [相対値でよい]（分子数モード・カンマ区切り）」、「質量 wi のリスト [g]（質量モード・カンマ区切り）」、「浸透圧 π [Pa]（浸透圧モード）」と「試料の質量 w [g]（浸透圧モード）」の数値を高分子の分子量測定の関係式へ代入し、求める量について解くだけです。複雑に見えるのは、単位の換算や途中経過の表示を丁寧に行っているためです。</p>
-    <p style="margin:.6em 0;line-height:1.8;">「計算結果は目安です。気体定数は R ＝ 8.31×10^3 Pa・L/(mol・K) を使います。数値は通常…」という結果の案内も、その丁寧さの一部です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">範囲は高分子の分子量測定の基本計算までです。高分子試料は長さの違う鎖の集まりなので、分子量は平均値で表します。その場面の数値計算が担当範囲です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">限界を知って使う道具です。浸透圧法の式 πV＝(w/Mn)RT は希薄溶液での形で、実際は濃度0への外挿が必要です。その先は理論の話になります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">注意してほしい点</summary>
-    <p style="margin:.6em 0;line-height:1.8;">入力欄「分子量 Mi のリスト [g/mol]（分布モード共通・カンマ区切り）」、「分子数 Ni のリスト [相対値でよい]（分子数モード・カンマ区切り）」、「質量 wi のリスト [g]（質量モード・カンマ区切り）」、「浸透圧 π [Pa]（浸透圧モード）」と「試料の質量 w [g]（浸透圧モード）」の単位表示（g/mol、相対値でよい、g、PaとL）を見落とすと、結果が桁違いになります。数値を入れる前に、欄の単位と手元の単位が一致しているか一呼吸置いて確認してください。</p>
-    <p style="margin:.6em 0;line-height:1.8;">結果が出たら、高分子の分子量測定の答えとして大きさが場面に合うか眺めることも忘れずに。桁の異常は、入力ミスの最も分かりやすいサインです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">モードの選び間違いは、結果が桁違いになる原因です。「分布から（分子数 Ni と分子量 Mi）― Mn・Mw・多分散度」、「分布から（質量 wi と分子量 Mi）― Mn・Mw・多分散度」、「浸透圧法 ― Mn を求める」と「粘度法 ― 粘度平均分子量 Mv を求める」のどれを選んだか、計算前に確認してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">答えの分かっている問題で一度試しておくと、本番での取り違えが減ります。高分子の分子量は「平均」の取り方で変わるの解説と対になっています。意味と数値を結び付けてください。</p>
   </details>
 </div>
 

@@ -203,18 +203,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">「初期濃度 [A]0 [mol/L]」、「平衡時の [B] [mol/L]（「Kc を求める」モードで使用）」と「平衡定数 Kc（「平衡組成を求める」モードで使用）」に例題の数値を入れてみると、欄の意味がすぐ分かります。「計算する」の結果が既知の答えと一致すれば、欄の対応付けが正しいと確認できます。</p>
-    <p style="margin:.6em 0;line-height:1.8;">その後は自分の問題の数値に差し替えるだけです。化学平衡と平衡定数では単位の揃え方が結果を左右するので、例題での確認は特に有効です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「初期濃度 [A]0 [mol/L]」、「平衡時の [B] [mol/L]（「Kc を求める」モードで使用）」と「平衡定数 Kc（「平衡組成を求める」モードで使用）」に例題の数値を入れてみると、欄の意味がすぐ分かります。試しに初期濃度に1.0、平衡時のに0.80と平衡定数 Kcに4.0と入れてみると、欄の対応と結果の出方が一度で分かります。前提の確認は解説の「平衡は「止まった」のではなく「釣り合った」状態」でどうぞ。</p>
+    <p style="margin:.6em 0;line-height:1.8;">密閉容器の中で A が B に変わる反応は、B が増えるにつれて逆向きの反応も速くなり、やがて両方向の速さが等しくなって見かけ上変化が止まります。その場面を思い浮かべながら結果を見ると、桁の異常に気付きやすくなります。「初期濃度 [A]0 [mol/L]」の単位を先に見ておくと、入力で迷いません。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">内容の中心と前提</summary>
-    <p style="margin:.6em 0;line-height:1.8;">この計算機がやっているのは、化学平衡と平衡定数における量同士の対応付けの自動化です。「初期濃度 [A]0 [mol/L]」、「平衡時の [B] [mol/L]（「Kc を求める」モードで使用）」と「平衡定数 Kc（「平衡組成を求める」モードで使用）」のうち既知のものを入れれば、未知の量が関係式から決まります。</p>
-    <p style="margin:.6em 0;line-height:1.8;">「平衡は「止まった」のではなく「釣り合った」状態」という解説の見出しが、その関係の意味を一言で表しています。意味を掴んでから数値を入れると、結果の妥当性も自分で判断できます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">この計算機が受け持つのは、反応 A ⇌ B の平衡定数 Kc と、平衡時の組成を計算することです。入力は「初期濃度 [A]0 [mol/L]」、「平衡時の [B] [mol/L]（「Kc を求める」モードで使用）」と「平衡定数 Kc（「平衡組成を求める」モードで使用）」で、関係式から未知の量を返します。数値を変えて何度か回すと、化学平衡と平衡定数の感覚が掴めます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">扱うのは基本形までです。条件の複雑な応用は、解説の考え方をもとに自分で組み立ててください。「初期濃度」と「平衡時の」は、指で追いながら入れてください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">失敗しやすい場面</summary>
-    <p style="margin:.6em 0;line-height:1.8;">注意したいのは、結果が「目安」だという点です。化学平衡と平衡定数の関係式が前提とする条件から場面が外れていると、数値は出ても実態とは離れます。</p>
-    <p style="margin:.6em 0;line-height:1.8;">化学平衡と平衡定数の前提の確認は、解説ページの考え方の節で行えます。大事な判断では、公式の情報とも照合してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">反応 A ⇌ B（係数 1：1）、B の初期濃度 0、温度一定で Kc が変わらない前提の計算です。結果を読む時は、その前提を思い出してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">数値を変えた時の感度を掴んでおくと、化学平衡と平衡定数の問題文の見当が付きやすくなります。</p>
   </details>
 </div>
 

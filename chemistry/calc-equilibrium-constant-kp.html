@@ -207,18 +207,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">このページの使い方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">「モード」の選択が先で、その後「濃度平衡定数 Kc（「Kc → Kp」モードで使用）」、「圧平衡定数 Kp（「Kp → Kc」モードで使用）」、「絶対温度 T [K]」と「Δn（気体成分の係数の差）[整数]」の欄を埋めて計算します。欄の名前には単位が併記されているので、数値を入れる前に単位の一致を確かめてください。</p>
-    <p style="margin:.6em 0;line-height:1.8;">結果は手順つきで表示されるため、答えの数値だけでなく、圧平衡定数 Kpの計算がどの順序で進んだかも追えます。学習に使う時は、手順を先に読んでから自分の計算と比べるのがおすすめです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「モード」の選択が先で、その後「濃度平衡定数 Kc（「Kc → Kp」モードで使用）」、「圧平衡定数 Kp（「Kp → Kc」モードで使用）」、「絶対温度 T [K]」と「Δn（気体成分の係数の差）[整数]」の欄を埋めて計算します。試しに濃度平衡定数 Kcに2.0、圧平衡定数 Kpに49.26と絶対温度 Tに300と入れてみると、欄の対応と結果の出方が一度で分かります。欄の例300は見本です。自分の問題の数値に置き換えてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">モードごとに必要な欄が変わります。「Kc → Kp（Kc から Kp を求める）」と「Kp → Kc（Kp から Kc を求める）」のどれを選んだか、計算の前に再確認してください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">なぜこの形になるのか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">「濃度で表す平衡定数と圧力で表す平衡定数」という言葉が示す通り、圧平衡定数 Kpの本質は量同士の関係にあります。計算機は「濃度平衡定数 Kc（「Kc → Kp」モードで使用）」、「圧平衡定数 Kp（「Kp → Kc」モードで使用）」、「絶対温度 T [K]」と「Δn（気体成分の係数の差）[整数]」の入力から、その関係を満たす残りの量を導きます。</p>
-    <p style="margin:.6em 0;line-height:1.8;">結果の案内として「計算結果は目安です。通常は小数第4位まで、非常に大きい・小さい値は仮数部×10の冪の形で表示します。…」と示されています。数値の丸め方まで含めて、読み方を統一するための約束です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">守備範囲は反応速度と平衡の圧平衡定数Kp、大学の範囲です。モードは「Kc → Kp（Kc から Kp を求める）」と「Kp → Kc（Kp から Kc を求める）」を用意しています。解説ページの例題と並べると、数字の置き方が確かめられます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「濃度平衡定数 Kc」や「絶対温度 T」の値が極端な場合、結果の解釈には注意が要ります。解説の限界の節を見てください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">間違えやすいポイント</summary>
-    <p style="margin:.6em 0;line-height:1.8;">入力値の桁数にも気を配ってください。「濃度平衡定数 Kc（「Kc → Kp」モードで使用）」、「圧平衡定数 Kp（「Kp → Kc」モードで使用）」、「絶対温度 T [K]」と「Δn（気体成分の係数の差）[整数]」へ入れる数値の有効数字が粗いと、圧平衡定数 Kpの結果もその粗さを引き継ぎます。表示桁数が多いからといって、正確さが増すわけではありません。</p>
-    <p style="margin:.6em 0;line-height:1.8;">圧平衡定数 Kpの結果を引用する時は、入力の精度に見合う形に丸め、単位を添えて書くことをおすすめします。</p>
+    <p style="margin:.6em 0;line-height:1.8;">気体が理想気体として振る舞う前提の換算です。結果を読む時は、その前提を思い出してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">入力の見本2.0のような桁感を持っておくと、異常な結果にすぐ気付けます。「濃度平衡定数 Kc」と「絶対温度 T」は、指で追いながら入れてください。</p>
   </details>
 </div>
 
