@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>球面鏡の写像公式 凹面鏡・凸面鏡の像の求め方｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="球面鏡の写像公式の使い方を、公式・手順・例題で解説。凹面鏡と凸面鏡の像の位置・倍率・種類の求め方を扱い、反射望遠鏡やカーブミラーなど実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="凹面鏡と凸面鏡の像の位置・倍率・種類の求め方。反射望遠鏡やカーブミラーへの応用まで、写像公式の符号の約束と一緒に扱う。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="球面鏡の写像公式 凹面鏡・凸面鏡の像の求め方｜物理ツール集">
-<meta property="og:description" content="焦点距離と物体の距離から球面鏡の像の位置と倍率を求める写像公式を、公式・手順・例題で解説。計算機つき。">
+<meta property="og:description" content="凹面鏡と凸面鏡の像の位置・倍率・種類の求め方。反射望遠鏡やカーブミラーへの応用まで、写像公式の符号の約束と一緒に扱う。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/spherical-mirror.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/spherical-mirror.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"球面鏡の写像公式 凹面鏡・凸面鏡の像の求め方","url":"https://yorozu-dougubako.github.io/physics/spherical-mirror.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/spherical-mirror.html","description":"球面鏡の写像公式の使い方を、公式・手順・例題で解説。凹面鏡と凸面鏡の像の位置・倍率・種類の求め方を扱い、反射望遠鏡やカーブミラーなど実際の現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"球面鏡の写像公式 凹面鏡・凸面鏡の像の求め方","url":"https://yorozu-dougubako.github.io/physics/spherical-mirror.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/spherical-mirror.html","description":"凹面鏡と凸面鏡の像の位置・倍率・種類の求め方。反射望遠鏡やカーブミラーへの応用まで、写像公式の符号の約束と一緒に扱う。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -262,7 +262,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">読み方の案内</summary>
-    <p style="margin:.6em 0;line-height:1.8;">このページで最初に押さえたいのは、球面鏡の写像公式が「どんな問題に使うか」に列挙された場面専用の道具だという点です。たとえば「反射望遠鏡の主鏡が星の光を集める位置を見積もる場面」のような問いに当てはまるかを確認してから式へ進んでください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">球面鏡の写像公式は万能ではなく、「どんな問題に使うか」に挙がった場面のための道具です。たとえば「反射望遠鏡の主鏡が星の光を集める位置を見積もる場面」のような問いに当てはまるかを確認してから式へ進んでください。</p>
     <p style="margin:.6em 0;line-height:1.8;">球面鏡の写像公式に当てはまらない場合は無理に当てはめず、「関連項目」の「レンズの写像公式」から近いテーマを探す方が、結果として早く答えに辿り着きます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

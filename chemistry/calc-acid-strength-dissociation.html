@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>酸と塩基の強弱と電離度 計算機｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="弱酸の濃度と電離定数 Ka から [H⁺] と pH を、濃度と電離度 α から電離定数 Ka を、電離度 α から pH を手順つきで計算する無料の計算機です。酢酸の電離定数 Ka＝2.7×10⁻⁵ mol/L（25 ℃、教科書値）を使った例題と照合できます。酸と塩基の強弱と電離度の解説記事つき。">
+<meta name="description" content="弱酸の濃度とKaから[H⁺]とpHを、濃度と電離度αからKaを、αからpHを出す計算機。酢酸のKa＝2.7×10⁻⁵mol/L（25℃、教科書値）を使った例題の答えと見比べながら、手順のどこで近似が入るかも追える。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="酸と塩基の強弱と電離度 計算機｜化学ツール集">
-<meta property="og:description" content="電離定数 Ka・電離度 α・pH を手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="弱酸の濃度とKaから[H⁺]とpHを、濃度と電離度αからKaを、αからpHを出す計算機。酢酸のKa＝2.7×10⁻⁵mol/L（25℃、教科書値）を使った例題の答えと見比べながら、手順のどこで近似が入るかも追える。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/calc-acid-strength-dissociation.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/calc-acid-strength-dissociation.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"酸と塩基の強弱と電離度 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-acid-strength-dissociation.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"弱酸の濃度と電離定数 Ka から [H⁺] と pH を、濃度と電離度 α から電離定数 Ka を、電離度 α から pH を手順つきで計算する無料の計算機です。酢酸の電離定数 Ka＝2.7×10⁻⁵ mol/L（25 ℃、教科書値）を使った例題と照合できます。酸と塩基の強弱と電離度の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"酸と塩基の強弱と電離度 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-acid-strength-dissociation.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"弱酸の濃度とKaから[H⁺]とpHを、濃度と電離度αからKaを、αからpHを出す計算機。酢酸のKa＝2.7×10⁻⁵mol/L（25℃、教科書値）を使った例題の答えと見比べながら、手順のどこで近似が入るかも追える。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -204,7 +204,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">このページの歩き方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">この計算機は「電離定数 Ka・電離度 α・pH を計算します」ための道具です。「弱酸の [H⁺] と pH（C と Ka から）」と「電離定数 Ka（C と α から）」のような選択肢から方向を決め、「弱酸のモル濃度 C [mol/L]」、「電離定数 Ka [mol/L]（1つ目のモードのみ）」と「電離度 α [単位なし・0〜1]（2・3つ目のモードのみ）」へ数値を入れて「計算する」を押してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">この計算機でやるのは、「電離定数 Ka・電離度 α・pH を計算します」ことです。「弱酸の [H⁺] と pH（C と Ka から）」と「電離定数 Ka（C と α から）」のような選択肢から方向を決め、「弱酸のモル濃度 C [mol/L]」、「電離定数 Ka [mol/L]（1つ目のモードのみ）」と「電離度 α [単位なし・0〜1]（2・3つ目のモードのみ）」へ数値を入れて「計算する」を押してください。</p>
     <p style="margin:.6em 0;line-height:1.8;">入力欄は3つありますが、酸と塩基の強弱と電離度で必要な量がどれかは欄名そのものが教えてくれます。分からない量がある場合は、解説ページで記号の意味を確認してから戻ってくると確実です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

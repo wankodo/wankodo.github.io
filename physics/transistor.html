@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>トランジスタの仕組み 電流増幅とMOSFETのスイッチ動作｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="トランジスタの仕組みを、公式・手順・例題で解説。バイポーラトランジスタの電流増幅（コレクタ電流＝電流増幅率×ベース電流）、MOSFETのスイッチ動作、集積回路（IC）への応用まで、実際の現場での使われ方とあわせて紹介します。">
+<meta name="description" content="バイポーラトランジスタの電流増幅（コレクタ電流＝電流増幅率×ベース電流）、MOSFETのスイッチ動作、集積回路（IC）への応用まで。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="トランジスタの仕組み 電流増幅とMOSFETのスイッチ動作｜物理ツール集">
-<meta property="og:description" content="小さなベース電流で大きなコレクタ電流を操る増幅の仕組みと、MOSFETのスイッチ動作を、例題と現場での使われ方で解説。">
+<meta property="og:description" content="バイポーラトランジスタの電流増幅（コレクタ電流＝電流増幅率×ベース電流）、MOSFETのスイッチ動作、集積回路（IC）への応用まで。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/transistor.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/transistor.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"トランジスタの仕組み 電流増幅とMOSFETのスイッチ動作","url":"https://yorozu-dougubako.github.io/physics/transistor.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/transistor.html","description":"トランジスタの仕組みを、公式・手順・例題で解説。バイポーラトランジスタの電流増幅（コレクタ電流＝電流増幅率×ベース電流）、MOSFETのスイッチ動作、集積回路（IC）への応用まで、実際の現場での使われ方とあわせて紹介します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"トランジスタの仕組み 電流増幅とMOSFETのスイッチ動作","url":"https://yorozu-dougubako.github.io/physics/transistor.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/transistor.html","description":"バイポーラトランジスタの電流増幅（コレクタ電流＝電流増幅率×ベース電流）、MOSFETのスイッチ動作、集積回路（IC）への応用まで。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -237,7 +237,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">まず自分の疑問が、「ベース電流と電流増幅率から、コレクタ電流を求める問題」に近いかどうかを確かめてください。近いと感じたら「解き方の手順」を開き、「素子の種類を確認する」から順に自分の数値を当てはめていくのが近道です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「ベース電流と電流増幅率から、コレクタ電流を求める問題」のような問いで止まっているなら、ここから読んでください。近いと感じたら「解き方の手順」を開き、「素子の種類を確認する」から順に自分の数値を当てはめていくのが近道です。</p>
     <p style="margin:.6em 0;line-height:1.8;">トランジスタの仕組みの手順でつまずいたら、その都度「公式・考え方」に戻って記号の意味を確認する読み方が向いています。最後に「半導体とダイオード」など関連項目へ目を通すと、次に学ぶべきものも決まります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

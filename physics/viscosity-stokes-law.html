@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>粘性とストークスの法則 終端速度と抗力の求め方｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="粘性とストークスの法則の使い方を、公式・手順・例題で解説。終端速度とストークスの抗力の求め方、ミリカンの油滴実験や落球式粘度計、血沈など現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="終端速度とストークスの抗力の求め方。ミリカンの油滴実験や落球式粘度計、血沈への応用まで。計算機つき。小さな球がゆっくり沈む速さの見積もりに使える。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="粘性とストークスの法則 終端速度と抗力の求め方｜物理ツール集">
-<meta property="og:description" content="小さな球が流体から受ける抵抗は速さに比例する。終端速度と抗力の計算を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="終端速度とストークスの抗力の求め方。ミリカンの油滴実験や落球式粘度計、血沈への応用まで。計算機つき。小さな球がゆっくり沈む速さの見積もりに使える。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/viscosity-stokes-law.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/viscosity-stokes-law.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"粘性とストークスの法則 終端速度と抗力の求め方","url":"https://yorozu-dougubako.github.io/physics/viscosity-stokes-law.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/viscosity-stokes-law.html","description":"粘性とストークスの法則の使い方を、公式・手順・例題で解説。終端速度とストークスの抗力の求め方、ミリカンの油滴実験や落球式粘度計、血沈など現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"粘性とストークスの法則 終端速度と抗力の求め方","url":"https://yorozu-dougubako.github.io/physics/viscosity-stokes-law.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/viscosity-stokes-law.html","description":"終端速度とストークスの抗力の求め方。ミリカンの油滴実験や落球式粘度計、血沈への応用まで。計算機つき。小さな球がゆっくり沈む速さの見積もりに使える。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -243,7 +243,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">手を動かす前の案内</summary>
-    <p style="margin:.6em 0;line-height:1.8;">「粘性とストークスの法則」は、まず「どんな問題に使うか」で自分の問題が当てはまるかを見分ける所から読むと迷いません。挙がっているのは「液体や気体の中を小さな球が落ちる終端速度（最終的に一定になる速さ）を求める問題」のような場面です。当てはまると分かったら「公式・考え方」へ進み、最後に「例題」で数字の置き方を確かめる順番が、このページの想定する読み方です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">自分の問題が「粘性とストークスの法則」に当たるかは、「どんな問題に使うか」を見れば分かります。挙がっているのは「液体や気体の中を小さな球が落ちる終端速度（最終的に一定になる速さ）を求める問題」のような場面です。当てはまると分かったら「公式・考え方」へ進み、最後に「例題」で数字の置き方を確かめる順番が、このページの想定する読み方です。</p>
     <p style="margin:.6em 0;line-height:1.8;">逆に、式だけ先に知りたい場合は「公式・考え方」から入っても構いません。ただし「半径を m に直す」という手順の最初の一手を飛ばすと、例題の計算がどこから来たのか追いにくくなります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

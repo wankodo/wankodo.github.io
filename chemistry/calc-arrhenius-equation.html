@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>活性化エネルギーとアレニウス式 計算機｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="アレニウス式から2つの温度の間の反応速度の比 k2/k1 を求めるモード、速度比から活性化エネルギー Ea を求めるモード、頻度因子 A と Ea と温度から速度定数 k を求めるモードで手順つきで計算する無料の計算機です。気体定数 R＝8.31 J/(mol・K) を使います。活性化エネルギーとアレニウス式の解説記事つき。">
+<meta name="description" content="2つの温度での速度比k2/k1、速度比から逆算する活性化エネルギーEa、頻度因子AとEaと温度から出す速度定数k。3つのモードを切り替えて使える計算機で、気体定数はR＝8.31J/(mol・K)を用いる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="活性化エネルギーとアレニウス式 計算機｜化学ツール集">
-<meta property="og:description" content="アレニウス式で反応速度の温度変化と活性化エネルギーを手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="2つの温度での速度比k2/k1、速度比から逆算する活性化エネルギーEa、頻度因子AとEaと温度から出す速度定数k。3つのモードを切り替えて使える計算機で、気体定数はR＝8.31J/(mol・K)を用いる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/calc-arrhenius-equation.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/calc-arrhenius-equation.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"活性化エネルギーとアレニウス式 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-arrhenius-equation.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"アレニウス式から2つの温度の間の反応速度の比 k2/k1 を求めるモード、速度比から活性化エネルギー Ea を求めるモード、頻度因子 A と Ea と温度から速度定数 k を求めるモードで手順つきで計算する無料の計算機です。気体定数 R＝8.31 J/(mol・K) を使います。活性化エネルギーとアレニウス式の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"活性化エネルギーとアレニウス式 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-arrhenius-equation.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"2つの温度での速度比k2/k1、速度比から逆算する活性化エネルギーEa、頻度因子AとEaと温度から出す速度定数k。3つのモードを切り替えて使える計算機で、気体定数はR＝8.31J/(mol・K)を用いる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -212,7 +212,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">使いこなしの入口</summary>
-    <p style="margin:.6em 0;line-height:1.8;">このページは「アレニウス式で、反応速度の温度変化を計算します」ための単機能の道具です。「活性化エネルギー Ea [kJ/mol]」、「温度 T1 [℃]（k を求めるモードでは反応温度）」、「温度 T2 [℃]」、「速度比 k2/k1 [無次元]」と「頻度因子 A [k と同じ単位]」へ数値を入れ、「計算する」で結果と手順を受け取る、という流れで使ってください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">役割ははっきりしていて、「アレニウス式で、反応速度の温度変化を計算します」計算を引き受けます。「活性化エネルギー Ea [kJ/mol]」、「温度 T1 [℃]（k を求めるモードでは反応温度）」、「温度 T2 [℃]」、「速度比 k2/k1 [無次元]」と「頻度因子 A [k と同じ単位]」へ数値を入れ、「計算する」で結果と手順を受け取る、という流れで使ってください。</p>
     <p style="margin:.6em 0;line-height:1.8;">考え方そのものを学びたい時は、ページ内の解説への案内から活性化エネルギーとアレニウス式の解法ページへ進むと、式の意味から読み直せます。計算機と解説の往復が一番身に付きます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

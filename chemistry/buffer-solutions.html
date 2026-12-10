@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>緩衝液の仕組みとpHの公式・計算例｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="緩衝液のpHが変わりにくい理由と公式を学ぶための入口として、要点を整理しました。弱酸とその塩が共存すると酸や塩基を加えても pH が大きく変わらない理由を平衡の移動で説明し、ヘンダーソン・ハッセルバルヒの式の使い方を紹介します。">
+<meta name="description" content="弱酸とその塩が一緒に入った溶液は、酸や塩基を少し足してもpHがほとんど動かない。平衡がずれて受け止める仕組みと、ヘンダーソン・ハッセルバルヒの式でpHを出す計算を扱う。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="緩衝液の仕組みとpHの公式・計算例｜化学ツール集">
-<meta property="og:description" content="緩衝液のpHが変わりにくい理由と公式を学ぶための入口として、要点を整理しました。弱酸とその塩が共存すると酸や塩基を加えても pH が大きく変わらない理由を平衡の移動で説明し、ヘンダーソン・ハッセルバルヒの式の使い方を紹介します。">
+<meta property="og:description" content="弱酸とその塩が一緒に入った溶液は、酸や塩基を少し足してもpHがほとんど動かない。平衡がずれて受け止める仕組みと、ヘンダーソン・ハッセルバルヒの式でpHを出す計算を扱う。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/buffer-solutions.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/buffer-solutions.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"緩衝液の仕組みとpHの公式・計算例","url":"https://yorozu-dougubako.github.io/chemistry/buffer-solutions.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/buffer-solutions.html","description":"緩衝液のpHが変わりにくい理由と公式を学ぶための入口として、要点を整理しました。弱酸とその塩が共存すると酸や塩基を加えても pH が大きく変わらない理由を平衡の移動で説明し、ヘンダーソン・ハッセルバルヒの式の使い方を紹介します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"緩衝液の仕組みとpHの公式・計算例","url":"https://yorozu-dougubako.github.io/chemistry/buffer-solutions.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/buffer-solutions.html","description":"弱酸とその塩が一緒に入った溶液は、酸や塩基を少し足してもpHがほとんど動かない。平衡がずれて受け止める仕組みと、ヘンダーソン・ハッセルバルヒの式でpHを出す計算を扱う。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -250,7 +250,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">使いこなしの入口</summary>
-    <p style="margin:.6em 0;line-height:1.8;">緩衝液の読む順番に迷ったら、見出しをそのまま辿ってください。「どんな問題に使うか」で場面を掴み、「公式・考え方」で「CH3COOH ⇌ CH3COO^− ＋ H^+／pH ＝ pKa ＋ log10（[塩] ÷ [酸]）」を眺め、「解き方の手順」で作業の流れを覚え、「例題」で一度手を動かす、という流れです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">緩衝液は順番に読む前提で並べてあります。「どんな問題に使うか」で場面を掴み、「公式・考え方」で「CH3COOH ⇌ CH3COO^− ＋ H^+／pH ＝ pKa ＋ log10（[塩] ÷ [酸]）」を眺め、「解き方の手順」で作業の流れを覚え、「例題」で一度手を動かす、という流れです。</p>
     <p style="margin:.6em 0;line-height:1.8;">「現場での使われ方」にある「血液の緩衝作用」と「医薬品・点滴と検査試薬」の話は、試験対策の合間の息抜きとしても読めます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>熱電効果 ゼーベック効果とペルチェ効果の違い｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="熱電効果（ゼーベック効果とペルチェ効果）を、公式・手順・例題で解説。温度差から電気を取り出す仕組みと、電流で熱を運ぶ仕組み、熱電発電やペルチェ素子による冷却など実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="温度差から電気を取り出すゼーベック効果と、電流で熱を運ぶペルチェ効果。熱電発電やペルチェ素子による冷却への応用にも触れる。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="熱電効果 ゼーベック効果とペルチェ効果の違い｜物理ツール集">
-<meta property="og:description" content="熱電効果を、ゼーベック効果 V＝SΔT とペルチェ効果 Q＝ΠIt の公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="温度差から電気を取り出すゼーベック効果と、電流で熱を運ぶペルチェ効果。熱電発電やペルチェ素子による冷却への応用にも触れる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/thermoelectric-effect.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/thermoelectric-effect.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"熱電効果 ゼーベック効果とペルチェ効果の違い","url":"https://yorozu-dougubako.github.io/physics/thermoelectric-effect.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/thermoelectric-effect.html","description":"熱電効果（ゼーベック効果とペルチェ効果）を、公式・手順・例題で解説。温度差から電気を取り出す仕組みと、電流で熱を運ぶ仕組み、熱電発電やペルチェ素子による冷却など実際の現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"熱電効果 ゼーベック効果とペルチェ効果の違い","url":"https://yorozu-dougubako.github.io/physics/thermoelectric-effect.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/thermoelectric-effect.html","description":"温度差から電気を取り出すゼーベック効果と、電流で熱を運ぶペルチェ効果。熱電発電やペルチェ素子による冷却への応用にも触れる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -250,7 +250,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">熱電効果のページは、辞典のように引く使い方もできます。問題文の中の言葉が「ΔT」に当たるかどうかを「どんな問題に使うか」で照合し、合致したら手順だけ拾って計算に移ってください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">熱電効果は頭から読むより、自分の問題に合う所を引く方が早い場合もあります。問題文の中の言葉が「ΔT」に当たるかどうかを「どんな問題に使うか」で照合し、合致したら手順だけ拾って計算に移ってください。</p>
     <p style="margin:.6em 0;line-height:1.8;">じっくり学ぶ日は「例題」の答えを閉じたまま解き直し、「熱電対による温度測定（ゼーベック効果）」をはじめとする現場の話まで通読する、という二通りの使い分けができます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

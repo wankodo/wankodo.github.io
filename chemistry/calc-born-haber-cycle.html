@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>格子エネルギーとボルン・ハーバーサイクル 計算機｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="ボルン・ハーバーサイクルで格子エネルギーを手順つきで計算する無料の計算機です。生成熱・昇華熱・イオン化エネルギー・結合解離・電子親和力を符号つきで入力し、格子生成エンタルピーと格子解離エネルギーの両方を表示します。格子エネルギーとボルン・ハーバーサイクルの解説記事つき。">
+<meta name="description" content="生成熱・昇華熱・イオン化エネルギー・結合解離・電子親和力を符号つきで入れると、格子生成エンタルピーと格子解離エネルギーの両方を出す計算機。符号の向きで迷ったらサイクルの矢印と見比べながら入れ直せる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="格子エネルギーとボルン・ハーバーサイクル 計算機｜化学ツール集">
-<meta property="og:description" content="ボルン・ハーバーサイクルで格子エネルギーを手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="生成熱・昇華熱・イオン化エネルギー・結合解離・電子親和力を符号つきで入れると、格子生成エンタルピーと格子解離エネルギーの両方を出す計算機。符号の向きで迷ったらサイクルの矢印と見比べながら入れ直せる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/calc-born-haber-cycle.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/calc-born-haber-cycle.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"格子エネルギーとボルン・ハーバーサイクル 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-born-haber-cycle.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"ボルン・ハーバーサイクルで格子エネルギーを手順つきで計算する無料の計算機です。生成熱・昇華熱・イオン化エネルギー・結合解離・電子親和力を符号つきで入力し、格子生成エンタルピーと格子解離エネルギーの両方を表示します。格子エネルギーとボルン・ハーバーサイクルの解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"格子エネルギーとボルン・ハーバーサイクル 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-born-haber-cycle.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"生成熱・昇華熱・イオン化エネルギー・結合解離・電子親和力を符号つきで入れると、格子生成エンタルピーと格子解離エネルギーの両方を出す計算機。符号の向きで迷ったらサイクルの矢印と見比べながら入れ直せる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -211,7 +211,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">最初の一歩の置き方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">使い方は、まず「モード」で求めたい方向を選び、「出力の約束（モード）」、「生成熱 ΔHf（結晶の標準生成エンタルピー）[kJ/mol]（符号つき）」、「昇華熱（金属の原子化熱）[kJ/mol]（正の値）」、「イオン化エネルギー（必要な合計）[kJ/mol]（正の値）」と「結合解離（結晶1 mol に必要な非金属原子の分）[kJ/mol]（正の値）」の欄に手元の数値を入れて「計算する」を押すだけです。欄の名前には単位が併記されているので、数値を入れる前に単位の一致を確かめてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「モード」で方向を決め、「出力の約束（モード）」、「生成熱 ΔHf（結晶の標準生成エンタルピー）[kJ/mol]（符号つき）」、「昇華熱（金属の原子化熱）[kJ/mol]（正の値）」、「イオン化エネルギー（必要な合計）[kJ/mol]（正の値）」と「結合解離（結晶1 mol に必要な非金属原子の分）[kJ/mol]（正の値）」の欄に数値を入れて「計算する」を押してください。欄の名前には単位が併記されているので、数値を入れる前に単位の一致を確かめてください。</p>
     <p style="margin:.6em 0;line-height:1.8;">結果は手順つきで表示されるため、答えの数値だけでなく、格子エネルギーとボルン・ハーバーサイクルの計算がどの順序で進んだかも追えます。学習に使う時は、手順を先に読んでから自分の計算と比べるのがおすすめです。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

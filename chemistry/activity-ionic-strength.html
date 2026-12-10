@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>活量とイオン強度の意味と計算例｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="まずは活量とイオン強度の定義の意味と計算のしかたから。押さえるべき点を絞って解説します。活量 a＝γ×c/c° とイオン強度 I＝½Σcᵢzᵢ² の定義と計算例、デバイ−ヒュッケル理論の入口などを例題で確認できます。">
+<meta name="description" content="濃度をそのまま平衡の式に入れると、イオンの多い溶液では答えがずれる。そのずれを活動度係数γで補正したものが活量a＝γ×c/c°で、補正の大きさを決めるイオン強度I＝½Σcᵢzᵢ²の計算例とデバイ−ヒュッケル理論の入口に触れる。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="活量とイオン強度の意味と計算例｜化学ツール集">
-<meta property="og:description" content="まずは活量とイオン強度の定義の意味と計算のしかたから。押さえるべき点を絞って解説します。活量 a＝γ×c/c° とイオン強度 I＝½Σcᵢzᵢ² の定義と計算例、デバイ−ヒュッケル理論の入口などを例題で確認できます。">
+<meta property="og:description" content="濃度をそのまま平衡の式に入れると、イオンの多い溶液では答えがずれる。そのずれを活動度係数γで補正したものが活量a＝γ×c/c°で、補正の大きさを決めるイオン強度I＝½Σcᵢzᵢ²の計算例とデバイ−ヒュッケル理論の入口に触れる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/activity-ionic-strength.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/activity-ionic-strength.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"活量とイオン強度の意味と計算例","url":"https://yorozu-dougubako.github.io/chemistry/activity-ionic-strength.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/activity-ionic-strength.html","description":"まずは活量とイオン強度の定義の意味と計算のしかたから。押さえるべき点を絞って解説します。活量 a＝γ×c/c° とイオン強度 I＝½Σcᵢzᵢ² の定義と計算例、デバイ−ヒュッケル理論の入口などを例題で確認できます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"活量とイオン強度の意味と計算例","url":"https://yorozu-dougubako.github.io/chemistry/activity-ionic-strength.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/activity-ionic-strength.html","description":"濃度をそのまま平衡の式に入れると、イオンの多い溶液では答えがずれる。そのずれを活動度係数γで補正したものが活量a＝γ×c/c°で、補正の大きさを決めるイオン強度I＝½Σcᵢzᵢ²の計算例とデバイ−ヒュッケル理論の入口に触れる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -259,7 +259,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">最初の一歩の置き方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">読み進め方は三段階です。最初に「どんな問題に使うか」で活量とイオン強度が使える場面かどうかを判定し、次に「解き方の手順」を上からなぞり、仕上げに「例題」を自力で再現してみてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">最初に「どんな問題に使うか」で活量とイオン強度が使える場面かどうかを判定し、次に「解き方の手順」を上からなぞり、仕上げに「例題」を自力で再現してみてください。</p>
     <p style="margin:.6em 0;line-height:1.8;">例題は「0.10 mol/L の塩化カルシウム CaCl2 水溶液のイオン強度 I を求めよ（完全電離とする）」という設定です。答えを開く前に、与えられた量を手順の各段階へ当てはめてみると、理解が定着しやすくなります。余裕があれば「現場での使われ方」の「海水の化学（海洋学・水質分析）」まで読むと、抽象的な式が実物と結びつきます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

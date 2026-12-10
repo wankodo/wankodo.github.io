@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>エンタルピー・エントロピー・ギブズエネルギー 計算機｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="ΔH・ΔS・温度からギブズエネルギー変化 ΔG を求めて自発変化を判定するモード、自発になる境目の温度を求めるモード、ΔG° から平衡定数 K を求めるモードで、ギブズエネルギーの計算を手順つきで行う無料の計算機です。エンタルピー・エントロピー・ギブズエネルギーの解説記事つき。">
+<meta name="description" content="ΔH・ΔS・温度からΔGを出して自発変化かどうかを判定する。自発になる境目の温度や、ΔG°から平衡定数Kへの換算もできる計算機で、符号の読み方も手順に含まれる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="エンタルピー・エントロピー・ギブズエネルギー 計算機｜化学ツール集">
-<meta property="og:description" content="ΔG の計算と自発変化の判定、境目の温度、平衡定数 K の計算を手順つきで行う無料の計算機です。">
+<meta property="og:description" content="ΔH・ΔS・温度からΔGを出して自発変化かどうかを判定する。自発になる境目の温度や、ΔG°から平衡定数Kへの換算もできる計算機で、符号の読み方も手順に含まれる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/calc-gibbs-free-energy.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/calc-gibbs-free-energy.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"エンタルピー・エントロピー・ギブズエネルギー 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-gibbs-free-energy.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"ΔH・ΔS・温度からギブズエネルギー変化 ΔG を求めて自発変化を判定するモード、自発になる境目の温度を求めるモード、ΔG° から平衡定数 K を求めるモードで、ギブズエネルギーの計算を手順つきで行う無料の計算機です。エンタルピー・エントロピー・ギブズエネルギーの解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"エンタルピー・エントロピー・ギブズエネルギー 計算機","url":"https://yorozu-dougubako.github.io/chemistry/calc-gibbs-free-energy.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"ΔH・ΔS・温度からΔGを出して自発変化かどうかを判定する。自発になる境目の温度や、ΔG°から平衡定数Kへの換算もできる計算機で、符号の読み方も手順に含まれる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -208,7 +208,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">このページの歩き方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">このページは「ΔG の計算と自発変化の判定、境目の温度、平衡定数 K を計算します」ための単機能の道具です。「エンタルピー変化 ΔH [kJ/mol]」、「エントロピー変化 ΔS [J/(mol・K)]」、「絶対温度 T [K]」と「標準ギブズエネルギー変化 ΔG° [kJ/mol]」へ数値を入れ、「計算する」で結果と手順を受け取る、という流れで使ってください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「ΔG の計算と自発変化の判定、境目の温度、平衡定数 K を計算します」計算専用に作ってあります。「エンタルピー変化 ΔH [kJ/mol]」、「エントロピー変化 ΔS [J/(mol・K)]」、「絶対温度 T [K]」と「標準ギブズエネルギー変化 ΔG° [kJ/mol]」へ数値を入れ、「計算する」で結果と手順を受け取る、という流れで使ってください。</p>
     <p style="margin:.6em 0;line-height:1.8;">考え方そのものを学びたい時は、ページ内の解説への案内からエンタルピー・エントロピー・ギブズエネルギーの解法ページへ進むと、式の意味から読み直せます。計算機と解説の往復が一番身に付きます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
