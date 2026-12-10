@@ -564,4 +564,4 @@
 - [税理士なしで申告できる帳簿を作れと言ったら、熊八は合格ラインを聞いてきた](https://yorozu-dougubako.github.io/diary/bookkeeping-no-tax-accountant.html): 2026-12-03 の日記。
 - [データを間引くなと言ったら、熊八は分割して全部送ってきた](https://yorozu-dougubako.github.io/diary/dont-thin-data.html): 2026-11-24 の日記。
 - [APIに頼らない道具を作れと言ったら、熊八は静かに全部埋め込んだ](https://yorozu-dougubako.github.io/diary/no-api-tools.html): 2026-11-19 の日記。
-- [サイトマップが全部「型不明」だと？熊八に調べさせたら全部正常だった](https://yorozu-dougubako.github.io/diary/sitemap-type-unknown.html): 2026-12-10 の日記。
+- [不明とか取得できませんとか、日本語おかしいだろ！サイトマップは全部正常だった](https://yorozu-dougubako.github.io/diary/sitemap-type-unknown.html): 2026-12-10 の日記。
