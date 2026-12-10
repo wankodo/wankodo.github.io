@@ -158,12 +158,12 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">グラフ理論と最短路（ダイクストラ法）：まず押さえる順番</summary>
-<p style="line-height:1.8;margin:10px 0;">いきなり公式へ飛ぶより、冒頭の「どんな問題に使うか」で「道路網や路線図で、ある地点から各地への最短距離・最短時間を求める問題」、「ネットワークの図で、重みの合計が最小になる経路を求める問題」といった場面に自分の問題が重なるか確かめるのが近道です。重なれば、その先の「公式・考え方」から「解き方の手順」へ進む順番がそのままグラフ理論と最短路（ダイクストラ法）の解法の流れになります。</p>
+<p style="line-height:1.8;margin:10px 0;">辺A,B,2／B,C,1／C,D,1とつながるグラフで、Aからの最短距離を追う。近い頂点から順に確定していく貪欲な手順で、辺の重みが負だと崩れる前提も明記してある。</p>
 <p style="line-height:1.8;margin:10px 0;">「考え出した人」の節はグラフ理論と最短路（ダイクストラ法）の来歴を知るための読み物で、計算そのものには必須ではありません。逆に「カーナビや地図アプリの経路探索」、「インターネットのルーティング（OSPF）」の話は、方法の使いどころを具体的にイメージする助けになるので、例題の後に一度目を通す価値があります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">グラフ理論と最短路（ダイクストラ法）の考え方の芯</summary>
-<p style="line-height:1.8;margin:10px 0;">このページが扱うのは、頂点・辺・重みの考え方から、ダイクストラ法で最短距離を求める手順を例題で解説という範囲です。中心にあるのは「公式・考え方」で、本文中では「B から C は 2＋1 ＝ 3 で今の 5 より小さいので C を 3 に更新し、D は 2＋4 ＝ 6 となります」という形で示されている箇所が、その核にあたります。ここを押さえれば残りの節は、その応用と具体化として読めます。</p>
+<p style="line-height:1.8;margin:10px 0;">頂点・辺・重みで表したグラフで、近い頂点から順に最短距離を確定していくのがダイクストラ法だ。例ではB経由でCが5から3へ更新され、Dは6になる、という更新の行が肝になる。辺の重みが負だと前提が崩れるので、使える場面の条件も一緒に押さえたい。</p>
 <p style="line-height:1.8;margin:10px 0;">関連項目の「マルコフ連鎖」、「等差数列・等比数列」と並べてみると、グラフ理論と最短路（ダイクストラ法）の守備範囲が際立ちます。似た方法との違いは、扱える条件と出てくる答えの種類にあることが多いので、境界を知ることが仕組みを知ることにつながります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

@@ -158,12 +158,12 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">ラプラス変換を初めて読む人へ</summary>
-<p style="line-height:1.8;margin:10px 0;">読み始めは結論探しではなく、「初期条件つきの微分方程式を、初期値を自動的に取り込んだ形で解く問題」、「電気回路や機械の振動で、スイッチを入れた直後や外力を加えた直後の応答（過渡応答）を求める問題」のどれに当てはまるかの見極めから。そこが決まると「解き方の手順」の「変換したい関数が変換表のどの行に当たるかを確認する」、「変換表を適用して F(s) を書く」、「微分方程式を解く場合は、両辺を変換して F(s) についての代数方程式を解く」という並びが、ラプラス変換の作業手順として素直に読めるようになります。</p>
+<p style="line-height:1.8;margin:10px 0;">sin 3tの変換と、1/(s−2)の逆変換。微分方程式を代数の計算に翻訳する辞書のような道具で、初期条件が変換の中に組み込まれる点も、この道具の強みだ。</p>
 <p style="line-height:1.8;margin:10px 0;">途中で記号の意味を見失ったら、「公式・考え方」あたりまで戻るのが確実です。ラプラス変換では記号の置き方そのものが考え方の一部なので、前に戻ることは後退ではなく、むしろ本筋の読み方です。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">ラプラス変換で扱っている中身</summary>
-<p style="line-height:1.8;margin:10px 0;">このページが扱うのは、微分方程式を代数の計算に直すラプラス変換の仕組みと公式の使い方を例題で解説という範囲です。中心にあるのは「公式・考え方」で、本文中では「F(s) ＝ ∫ 0 ∞ e −st f(t) dt」という形で示されている箇所が、その核にあたります。ここを押さえれば残りの節は、その応用と具体化として読めます。</p>
+<p style="line-height:1.8;margin:10px 0;">微分方程式を代数の計算に翻訳する辞書、それがラプラス変換だ。定義はF(s)＝∫₀^∞ e^(−st)f(t)dtで、sin 3tの変換や1/(s−2)の逆変換のような対応表の読み書きが中心になる。初期条件が変換の中に組み込まれる点が、他の解法と違う強みだ。</p>
 <p style="line-height:1.8;margin:10px 0;">関連項目の「フーリエ変換の考え方」、「いろいろな関数の微分」と並べてみると、ラプラス変換の守備範囲が際立ちます。似た方法との違いは、扱える条件と出てくる答えの種類にあることが多いので、境界を知ることが仕組みを知ることにつながります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
