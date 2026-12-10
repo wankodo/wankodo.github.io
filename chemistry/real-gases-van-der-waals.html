@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>実在気体とファンデルワールスの式の補正項a・b｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="実在気体とファンデルワールスの式を理解する鍵は理想気体からのずれの意味にあります。順番に確認しましょう。理想気体からのずれと圧縮因子 Z、補正項 a（分子間力）と b（分子の体積）の意味、代表気体の a・b の値を紹介します。">
+<meta name="description" content="理想気体からのずれを圧縮因子Zで測り、補正項a（分子間力）とb（分子の体積）で直すのがファンデルワールスの式。代表気体のa・bの値と、その大きさの意味を扱う。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="実在気体とファンデルワールスの式の補正項a・b｜化学ツール集">
-<meta property="og:description" content="実在気体とファンデルワールスの式を理解する鍵は理想気体からのずれの意味にあります。順番に確認しましょう。理想気体からのずれと圧縮因子 Z、補正項 a（分子間力）と b（分子の体積）の意味、代表気体の a・b の値を紹介します。">
+<meta property="og:description" content="理想気体からのずれを圧縮因子Zで測り、補正項a（分子間力）とb（分子の体積）で直すのがファンデルワールスの式。代表気体のa・bの値と、その大きさの意味を扱う。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/real-gases-van-der-waals.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/real-gases-van-der-waals.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"実在気体とファンデルワールスの式の補正項a・b","url":"https://yorozu-dougubako.github.io/chemistry/real-gases-van-der-waals.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/real-gases-van-der-waals.html","description":"実在気体とファンデルワールスの式を理解する鍵は理想気体からのずれの意味にあります。順番に確認しましょう。理想気体からのずれと圧縮因子 Z、補正項 a（分子間力）と b（分子の体積）の意味、代表気体の a・b の値を紹介します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"実在気体とファンデルワールスの式の補正項a・b","url":"https://yorozu-dougubako.github.io/chemistry/real-gases-van-der-waals.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/real-gases-van-der-waals.html","description":"理想気体からのずれを圧縮因子Zで測り、補正項a（分子間力）とb（分子の体積）で直すのがファンデルワールスの式。代表気体のa・bの値と、その大きさの意味を扱う。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -263,7 +263,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">おすすめは「例題」から逆向きに読む方法です。「二酸化炭素（a ＝ 3.64×10^5 Pa・L^2/mol^2、b ＝ 0.0427 L/mol）1.00 m…」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">逆向きに、「例題」から読み始めてみてください。「二酸化炭素（a ＝ 3.64×10^5 Pa・L^2/mol^2、b ＝ 0.0427 L/mol）1.00 m…」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
     <p style="margin:.6em 0;line-height:1.8;">そのあと「解き方の手順」で自分の解き方と比べ、最後の「理想気体の値と比べ、Z を求める」まで含めて検算の習慣を付けると、似た問題でも崩れにくくなります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

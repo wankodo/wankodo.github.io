@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>分圧とドルトンの法則：モル分率×全圧の計算｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="分圧の求め方と水蒸気圧の補正を例題形式で確かめながら、分圧とドルトンの法則を身につけていきます。全圧＝分圧の和、モル分率×全圧で分圧を求める方法や、水上置換での水蒸気圧の補正を紹介します。">
+<meta name="description" content="全圧は分圧の和で、各気体の分圧はモル分率×全圧。水上置換で集めた気体は水蒸気の分を差し引く補正が要るので、その引き算まで含めて計算の型を扱う。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="分圧とドルトンの法則：モル分率×全圧の計算｜化学ツール集">
-<meta property="og:description" content="分圧の求め方と水蒸気圧の補正を例題形式で確かめながら、分圧とドルトンの法則を身につけていきます。全圧＝分圧の和、モル分率×全圧で分圧を求める方法や、水上置換での水蒸気圧の補正を紹介します。">
+<meta property="og:description" content="全圧は分圧の和で、各気体の分圧はモル分率×全圧。水上置換で集めた気体は水蒸気の分を差し引く補正が要るので、その引き算まで含めて計算の型を扱う。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/partial-pressure-dalton.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/partial-pressure-dalton.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"分圧とドルトンの法則：モル分率×全圧の計算","url":"https://yorozu-dougubako.github.io/chemistry/partial-pressure-dalton.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/partial-pressure-dalton.html","description":"分圧の求め方と水蒸気圧の補正を例題形式で確かめながら、分圧とドルトンの法則を身につけていきます。全圧＝分圧の和、モル分率×全圧で分圧を求める方法や、水上置換での水蒸気圧の補正を紹介します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"分圧とドルトンの法則：モル分率×全圧の計算","url":"https://yorozu-dougubako.github.io/chemistry/partial-pressure-dalton.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/partial-pressure-dalton.html","description":"全圧は分圧の和で、各気体の分圧はモル分率×全圧。水上置換で集めた気体は水蒸気の分を差し引く補正が要るので、その引き算まで含めて計算の型を扱う。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -247,7 +247,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">目的別・読み方の選び方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">「分圧とドルトンの法則」は、まず「どんな問題に使うか」で自分の問題が当てはまるかを見分ける所から読むと迷いません。挙がっているのは「混合気体の全圧と物質量の比（モル分率）から、ある成分の分圧を求める問題」のような場面です。当てはまると分かったら「公式・考え方」へ進み、最後に「例題」で数字の置き方を確かめる順番が、このページの想定する読み方です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">入口は「どんな問題に使うか」です。「分圧とドルトンの法則」が使える場面かどうか、そこで見分けられます。挙がっているのは「混合気体の全圧と物質量の比（モル分率）から、ある成分の分圧を求める問題」のような場面です。当てはまると分かったら「公式・考え方」へ進み、最後に「例題」で数字の置き方を確かめる順番が、このページの想定する読み方です。</p>
     <p style="margin:.6em 0;line-height:1.8;">逆に、式だけ先に知りたい場合は「公式・考え方」から入っても構いません。ただし「求める量を確認する」という手順の最初の一手を飛ばすと、例題の計算がどこから来たのか追いにくくなります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

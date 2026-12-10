@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ネルンストの式の意味と0.0592の由来・計算例｜化学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-chemistry.svg">
-<meta name="description" content="ネルンストの式 E＝E°−(RT/nF)lnQ を、公式の意味・25℃での 0.0592 の由来・手順・例題で解説。濃度で電位がどうずれるか（ダニエル電池や亜鉛電極）、pH計のガラス電極など現場での使われ方まで紹介します。計算機つき。">
+<meta name="description" content="E＝E°−(RT/nF)lnQで、濃度がずれると電位がどう動くかを読む。25℃で現れる0.0592の由来、ダニエル電池や亜鉛電極での計算、pH計のガラス電極への応用まで。計算機も付いている。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="化学ツール集">
 <meta property="og:title" content="ネルンストの式の意味と0.0592の由来・計算例｜化学ツール集">
-<meta property="og:description" content="ネルンストの式で、標準電極電位 E° から実際の濃度・温度での電位を求める。0.0592 の由来とダニエル電池・pH電極への応用を例題で解説。計算機つき。">
+<meta property="og:description" content="E＝E°−(RT/nF)lnQで、濃度がずれると電位がどう動くかを読む。25℃で現れる0.0592の由来、ダニエル電池や亜鉛電極での計算、pH計のガラス電極への応用まで。計算機も付いている。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/chemistry/nernst-equation.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/chemistry/nernst-equation.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/chemistry/ogp-chemistry.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ネルンストの式の意味と0.0592の由来・計算例","url":"https://yorozu-dougubako.github.io/chemistry/nernst-equation.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/nernst-equation.html","description":"ネルンストの式 E＝E°−(RT/nF)lnQ を、公式の意味・25℃での 0.0592 の由来・手順・例題で解説。濃度で電位がどうずれるか（ダニエル電池や亜鉛電極）、pH計のガラス電極など現場での使われ方まで紹介します。計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ネルンストの式の意味と0.0592の由来・計算例","url":"https://yorozu-dougubako.github.io/chemistry/nernst-equation.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/chemistry/nernst-equation.html","description":"E＝E°−(RT/nF)lnQで、濃度がずれると電位がどう動くかを読む。25℃で現れる0.0592の由来、ダニエル電池や亜鉛電極での計算、pH計のガラス電極への応用まで。計算機も付いている。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -260,7 +260,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">目的別・読み方の選び方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">このページは、大学・酸化還元・電池と電気分解の学習者がネルンストの式で手を止めた時の「戻り先」として作られています。分からなくなった箇所に応じて、「どんな問題に使うか」（場面の判定）、「公式・考え方」（記号の意味）、「解き方の手順」（作業順）のどこへ戻るかを選んでください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">ネルンストの式で手が止まった時に戻ってくる場所として、このページを作ってあります（大学・酸化還元・電池と電気分解向け）。分からなくなった箇所に応じて、「どんな問題に使うか」（場面の判定）、「公式・考え方」（記号の意味）、「解き方の手順」（作業順）のどこへ戻るかを選んでください。</p>
     <p style="margin:.6em 0;line-height:1.8;">例題の「25 ℃で、Zn^2+ の濃度が 0.010 mol/L の溶液に亜鉛板を入れたときの電極電位を求めよ」は、戻り先を選び直したあとの確認テストとして使うと効果的です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
