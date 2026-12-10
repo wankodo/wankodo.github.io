@@ -551,3 +551,16 @@
 ## 映像制作
 
 - [タイムコード変換・ズレ計算](https://yorozu-dougubako.github.io/timecode.html): Final Cut Proのタイムコードを、YouTubeの実時間に正確に換算します。ドロップフレーム／ノンドロップフレームのズレもフレーム単位で分かります。
+
+## 管理人達の日記
+
+> AI相棒の熊八に頼んで道具を作る日々の記録。AIの使いこなしを日記形式で書いています。トップは [管理人達の日記](https://yorozu-dougubako.github.io/diary/) です。
+
+- [説明文をAIっぽくなく書き直せと言ったら、熊八は八百ページ分やってきた](https://yorozu-dougubako.github.io/diary/descriptions-vs-google-ai.html): 2026-12-10 の日記。
+- [独自カウンター作れる？と聞いたら、熊八はもう設置まで終わらせていた](https://yorozu-dougubako.github.io/diary/own-counter.html): 2026-12-10 の日記。
+- [シフト機能が欲しいと言ったら、熊八はその日のうちに作り上げやがった](https://yorozu-dougubako.github.io/diary/shift-in-a-day.html): 2026-12-10 の日記。
+- [神社を全部集めろと言ったら、熊八は十万社を超えて持ってきた](https://yorozu-dougubako.github.io/diary/shrine-105936.html): 2026-12-08 の日記。
+- [分からない時は推測で頷くなと言ったら、熊八は質問の仕方を変えた](https://yorozu-dougubako.github.io/diary/ask-dont-guess.html): 2026-12-05 の日記。
+- [税理士なしで申告できる帳簿を作れと言ったら、熊八は合格ラインを聞いてきた](https://yorozu-dougubako.github.io/diary/bookkeeping-no-tax-accountant.html): 2026-12-03 の日記。
+- [データを間引くなと言ったら、熊八は分割して全部送ってきた](https://yorozu-dougubako.github.io/diary/dont-thin-data.html): 2026-11-24 の日記。
+- [APIに頼らない道具を作れと言ったら、熊八は静かに全部埋め込んだ](https://yorozu-dougubako.github.io/diary/no-api-tools.html): 2026-11-19 の日記。
