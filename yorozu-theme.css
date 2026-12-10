@@ -1,0 +1,142 @@
+/* よろず道具箱 神道系シンプルテーマ（seo-tools/build_theme.py 生成）
+   トグルで選んだ時（html[data-yd-theme="shinto"]）だけ効く。
+   白・生成りの地に墨と朱。影・グラデーション・丸みを落とし、余白で静かに。
+   隠しテーマ html[data-theme="andy"] には一切触らない。 */
+html[data-yd-theme="shinto"]:not([data-theme="andy"]){
+  --navy:#2e2a24; --navy2:#211d18; --navy-2:#3a352c;
+  --amber:#b93a26; --amber-d:#9c2f1d;
+  --bg:#faf8f2; --paper:#faf8f2; --card:#ffffff; --panel:#ffffff;
+  --surface:#ffffff; --surface-2:#f3efe4;
+  --ink:#26231f; --ink2:#4a463e; --ink-soft:#55514a; --ink-faint:#8a857a;
+  --mut:#6f6a60; --muted:#6f6a60; --sub:#6f6a60;
+  --line:#e3ded2; --soft:#f3efe4; --chip:#f3efe4;
+  --accent:#b93a26; --red:#a83a2a; --green:#3d6b35;
+  --ido-amber:#b93a26; --ido-sky:#b93a26; --ido-ink:#26231f;
+  --ido-muted:#6f6a60; --ido-line:#e3ded2; --ido-bg:#faf8f2;
+  --ido-card:#ffffff; --ido-shadow:none; --ido-radius:4px;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) body{
+  background:#faf8f2; color:#26231f; line-height:1.75;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) ::selection{background:#f0d9d2}
+
+/* 見出しは明朝で、飾りは付けない */
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) h1,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) h2,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) h3{
+  font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho",
+    "Yu Mincho","Noto Serif JP",serif;
+  letter-spacing:.06em; font-weight:600;
+}
+
+/* ヘッダー: 濃紺の帯とグラデーションをやめ、地の色に文字だけ */
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) header{
+  background:#faf8f2 !important; color:#26231f;
+  border-bottom:1px solid #e3ded2; box-shadow:none; text-shadow:none;
+  padding-top:34px; padding-bottom:26px;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) header h1{text-shadow:none}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) header h1 .accent{color:#9c2f1d}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) header p{color:#6f6a60; text-shadow:none; opacity:1}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .sitebar,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .ido-sitebar{
+  background:#faf8f2; border-bottom:1px solid #e3ded2;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .sitebar a,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .sitebar .sb-name,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .ido-sitebar a{color:#26231f}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .sitenav{
+  background:transparent; border-bottom:1px solid #e3ded2;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .sitenav a{color:#4a463e}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .sitenav a.cur{color:#9c2f1d}
+
+/* カード類: 影なし・角は小さく・罫は一本 */
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .card,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .tool,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .tool-card,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .entry,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .plan,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .example,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .summary-box,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .formula{
+  background:#ffffff; border:1px solid #e3ded2; border-radius:2px;
+  box-shadow:none;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .tool:hover,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .tool-card:hover,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .entry:hover{
+  border-color:#b93a26; box-shadow:none; transform:none;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .card h2{
+  border-left:none; padding-left:0; color:#26231f;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .card h3{color:#26231f}
+
+/* ボタン・入力: 平らに、四角く */
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) button,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .btn,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) input,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) select,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) textarea{
+  border-radius:2px; box-shadow:none;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) input:focus,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) select:focus,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) textarea:focus{
+  outline:2px solid #b93a26; outline-offset:0; border-color:#b93a26;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .badge{border-radius:3px; font-weight:600}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .chip{border-radius:2px; box-shadow:none}
+
+/* リンクと表 */
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) a{color:#9c2f1d; text-underline-offset:2px}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .sitenav a,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .sitebar a,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .tool,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .entry{text-decoration:none}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) th{background:#f3efe4}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) code,
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) pre{background:#f3efe4; border-radius:3px}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) hr{border:none; border-top:1px solid #e3ded2}
+
+/* テーマ切替スイッチも地に合わせる */
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .ido-theme-switch{
+  border:1px solid #e3ded2; border-radius:2px; background:transparent;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .ido-theme-switch button{
+  border-radius:3px; color:#6f6a60;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .ido-theme-switch button[aria-pressed="true"]{
+  background:#2e2a24; color:#faf8f2;
+}
+
+/* 全ツール検索（all-tools.js のUI） */
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-bar{background:#faf8f2;
+  border-bottom:1px solid #e3ded2}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-btn{
+  background:transparent; color:#26231f; border:1px solid #c9c2b2;
+  border-radius:2px; font-weight:600;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-panel{
+  background:#ffffff; color:#26231f; border:1px solid #c9c2b2;
+  border-radius:3px; box-shadow:0 6px 24px rgba(38,35,31,.18);
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-title{color:#26231f}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-search{
+  border:1px solid #c9c2b2; border-radius:2px; background:#fff;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-corner{color:#9c2f1d}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-item{color:#26231f; border-radius:3px}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .yd-at-close{background:#f3efe4; border-radius:3px}
+
+/* テーマ切替トグル（yorozu-theme.js が置く） */
+.yd-theme-btn{font:inherit;font-size:12.5px;font-weight:800;line-height:1.25;
+  cursor:pointer}
+.yd-theme-pill{border:1px solid #c9c2b2;border-radius:999px;background:#fff;
+  color:#4a463e;padding:6px 13px;box-shadow:none}
+.yd-theme-pill[aria-pressed="true"]{background:#2e2a24;color:#faf8f2;
+  border-color:#2e2a24}
+.yd-theme-fixed{position:fixed;right:10px;
+  bottom:calc(10px + env(safe-area-inset-bottom));z-index:99998;
+  box-shadow:0 4px 16px rgba(38,35,31,.25)}
