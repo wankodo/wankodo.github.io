@@ -219,18 +219,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">使いこなしの入口</summary>
-    <p style="margin:.6em 0;line-height:1.8;">この気体の状態変化の計算機は、結果だけでなく手順も見られる作りです。自分で解いたあとに「物質量 n [mol]」、「温度 T [℃]」、「変化前の体積 V1 [L]」、「変化後の体積 V2 [L]」と「圧力 p [×10⁵ Pa]」へ同じ数値を入れ、「計算する」の結果と照合すれば、どこでずれたか手順から特定できます。</p>
-    <p style="margin:.6em 0;line-height:1.8;">選択肢「等温変化（温度一定）」など、気体の状態変化では方向の選び方で結果の意味が変わるため、照合の際は自分の解法と同じ方向を選んでいるか確認してください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">この気体の状態変化の計算機は、結果だけでなく手順も見られる作りです。「物質量 n」と「変化前の温度 T1」を取り違えると結果が大きくずれます。欄名を一通り眺めてから入れるのがコツです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">欄の例1.0のような桁感を覚えておくと、入力ミスにすぐ気付けます。気体の状態変化の量同士の関係は、数値を変えた時の動きで見えてきます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">このページの守備範囲</summary>
-    <p style="margin:.6em 0;line-height:1.8;">仕組みは単純で、「物質量 n [mol]」、「温度 T [℃]」、「変化前の体積 V1 [L]」、「変化後の体積 V2 [L]」と「圧力 p [×10⁵ Pa]」の数値を気体の状態変化の関係式へ代入し、求める量について解くだけです。複雑に見えるのは、単位の換算や途中経過の表示を丁寧に行っているためです。</p>
-    <p style="margin:.6em 0;line-height:1.8;">「計算結果は目安です。気体定数は R ＝ 8.3 J/(mol・K)、絶対温度への換算は T [K] ＝ t…」という結果の案内も、その丁寧さの一部です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">入力の単位はmol、℃、Lと×10⁵ Paです。単位をそろえた数値を受け付けて、結果と手順を返します。等温・定圧・定積で仕事と熱はどう変わるかの解説と対になっています。意味と数値を結び付けてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">条件から外れる場面では、数値自体は出ても意味が薄れます。定積モードの式は単原子分子の理想気体専用で、二原子分子の空気などでは係数が変わります。求めたい量を決めてから入力すると、取り違えが減ります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">注意点・つまずきやすい所</summary>
-    <p style="margin:.6em 0;line-height:1.8;">気体の状態変化では、前提条件の確認が結果の意味を決めます。関係式が成り立つ場面かどうかを、「等温・定圧・定積で仕事と熱はどう変わるか」の解説で先に確かめてから計算してください。</p>
-    <p style="margin:.6em 0;line-height:1.8;">気体の状態変化の条件が合わない場面で出た数値は、正しく計算されていても答えにはなりません。道具の使い方として、ここが一番大事な注意点です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">結果に意味があるかどうかは前提次第です。関係式が成り立つ場面かどうか、解説で先に確かめてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">困った時の戻り先は解説です。前提が書いてある「等温・定圧・定積で仕事と熱はどう変わるか」を開いてください。</p>
   </details>
 </div>
 

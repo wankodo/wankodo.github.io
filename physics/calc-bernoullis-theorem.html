@@ -218,18 +218,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">手を動かす前の案内</summary>
-    <p style="margin:.6em 0;line-height:1.8;">入口の約束は「単位を欄に合わせる」です。「点1の圧力 p1 [hPa]」、「点1の流速 v1 [m/s]」、「点2の流速 v2 [m/s]」、「高さの差 Δh [m]（点2が高いと正）」と「流体の密度 ρ [kg/m³]」の各欄には単位が書かれているので、手元の数値をその単位に直してから入れてください。あとは「計算する」を押すだけです。</p>
-    <p style="margin:.6em 0;line-height:1.8;">結果が出たら、ベルヌーイの定理として妥当な大きさかどうかを場面に照らして眺めます。大きく外れていたら、まず単位の対応を疑うのが近道です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">入口の約束は「単位を欄に合わせる」です。入力の前に、求めたい量が何か決めておくこと。ベルヌーイの定理の計算機は、そこが決まれば作業は単純です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">モードごとに必要な欄が変わります。「点2の圧力」と「動圧」のどれを選んだか、計算の前に再確認してください。答えの桁が場面に合っているか眺めるのが、最後の確認です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">考え方の骨格について</summary>
-    <p style="margin:.6em 0;line-height:1.8;">仕組みは単純で、「点1の圧力 p1 [hPa]」、「点1の流速 v1 [m/s]」、「点2の流速 v2 [m/s]」、「高さの差 Δh [m]（点2が高いと正）」と「流体の密度 ρ [kg/m³]」の数値をベルヌーイの定理の関係式へ代入し、求める量について解くだけです。複雑に見えるのは、単位の換算や途中経過の表示を丁寧に行っているためです。</p>
-    <p style="margin:.6em 0;line-height:1.8;">「計算結果は目安です。重力加速度は g ＝ 9.8 m/s^2 を使っています。粘性による損失のない理想的な流…」という結果の案内も、その丁寧さの一部です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">扱うのはベルヌーイの定理の標準的な形です。密度 ρ [kg/m³] ― 「動圧」モードで使います。空欄なら空気 1.2や点1の圧力 p1 [hPa] ― 「点2の圧力」モードで使いますといった量の対応付けを自動化しています。</p>
+    <p style="margin:.6em 0;line-height:1.8;">この計算機では扱えない型の問いもあります。その時は解説ページの関連項目から近いテーマを探してください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">つまずいた時の戻り先</summary>
-    <p style="margin:.6em 0;line-height:1.8;">ベルヌーイの定理 計算機は便利な道具ですが、「点1の圧力 p1 [hPa]」、「点1の流速 v1 [m/s]」、「点2の流速 v2 [m/s]」、「高さの差 Δh [m]（点2が高いと正）」と「流体の密度 ρ [kg/m³]」へ入れる数値の意味を理解していないと、結果の妥当性を判断できません。少なくとも各欄の量が何を表すかは、解説で一度確認してください。</p>
-    <p style="margin:.6em 0;line-height:1.8;">判断できるようになると、ベルヌーイの定理の計算機は単なる答え出しではなく、考え方を確かめる実験装置として使えるようになります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">単位換算を後回しにすると、結果の解釈で混乱します。hPa、m/s、mとkg/m³にそろえてから入れるのが確実です。この定理は粘性のない理想的な流れで成り立つもので、管の摩擦損失が大きい場合や、流れが乱れて渦だらけの場合にはそのまま使えません。</p>
+    <p style="margin:.6em 0;line-height:1.8;">解説と往復する使い方を続ければ、ベルヌーイの定理の式が暗記でなく理解になります。</p>
   </details>
 </div>
 
