@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ラグランジュ力学 最小作用の原理と運動方程式の導き方｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="ラグランジュ力学と最小作用の原理を、公式・手順・例題で解説。作用と最小作用の原理、ラグランジアン L＝T−V とオイラー・ラグランジュ方程式の意味、単振り子と斜面で運動方程式を導く手順、ニュートン力学との使い分けまで紹介します。">
+<meta name="description" content="作用と最小作用の原理、ラグランジアンL＝T−Vとオイラー・ラグランジュ方程式の意味。単振り子と斜面で運動方程式を導く手順と、ニュートン力学との使い分けまで。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="ラグランジュ力学 最小作用の原理と運動方程式の導き方｜物理ツール集">
-<meta property="og:description" content="L＝T−V から運動方程式を機械的に導くラグランジュ力学と最小作用の原理を、公式・手順・例題と「現場での使われ方」で解説。">
+<meta property="og:description" content="作用と最小作用の原理、ラグランジアンL＝T−Vとオイラー・ラグランジュ方程式の意味。単振り子と斜面で運動方程式を導く手順と、ニュートン力学との使い分けまで。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/lagrangian-mechanics.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/lagrangian-mechanics.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ラグランジュ力学 最小作用の原理と運動方程式の導き方","url":"https://yorozu-dougubako.github.io/physics/lagrangian-mechanics.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/lagrangian-mechanics.html","description":"ラグランジュ力学と最小作用の原理を、公式・手順・例題で解説。作用と最小作用の原理、ラグランジアン L＝T−V とオイラー・ラグランジュ方程式の意味、単振り子と斜面で運動方程式を導く手順、ニュートン力学との使い分けまで紹介します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ラグランジュ力学 最小作用の原理と運動方程式の導き方","url":"https://yorozu-dougubako.github.io/physics/lagrangian-mechanics.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/lagrangian-mechanics.html","description":"作用と最小作用の原理、ラグランジアンL＝T−Vとオイラー・ラグランジュ方程式の意味。単振り子と斜面で運動方程式を導く手順と、ニュートン力学との使い分けまで。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -237,7 +237,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">読み方の案内</summary>
-    <p style="margin:.6em 0;line-height:1.8;">このページは、大学・力学の学習者がラグランジュ力学と最小作用の原理で手を止めた時の「戻り先」として作られています。分からなくなった箇所に応じて、「どんな問題に使うか」（場面の判定）、「公式・考え方」（記号の意味）、「解き方の手順」（作業順）のどこへ戻るかを選んでください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">ラグランジュ力学と最小作用の原理で迷ったら、ここへ戻って場面・意味・手順のどれで止まったか確かめてください。分からなくなった箇所に応じて、「どんな問題に使うか」（場面の判定）、「公式・考え方」（記号の意味）、「解き方の手順」（作業順）のどこへ戻るかを選んでください。</p>
     <p style="margin:.6em 0;line-height:1.8;">例題の「長さ l の糸に質量 m のおもりをつけた単振り子について、鉛直からの角度 θ を一般化座標として運動方程式を導…」は、戻り先を選び直したあとの確認テストとして使うと効果的です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

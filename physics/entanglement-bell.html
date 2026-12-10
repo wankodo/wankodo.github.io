@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>量子もつれとベルの不等式 EPRと検証の考え方｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="量子もつれとベルの不等式を、考え方・手順・例題で解説。もつれ状態、EPRパラドックス、ベルの不等式とアスペの実験による検証、量子暗号・量子コンピュータへの入口まで紹介します。情報を光速より速く送れない点も正確に説明します。">
+<meta name="description" content="もつれ状態とEPRパラドックス、ベルの不等式とアスペの実験による検証。量子暗号・量子コンピュータへの入口まで扱い、情報を光速より速く送れない点も正確に押さえる。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="量子もつれとベルの不等式 EPRと検証の考え方｜物理ツール集">
-<meta property="og:description" content="離れた2粒子の測定結果に、古典では説明できない相関が出る。EPR・ベルの不等式・アスペの実験と量子情報への入口を、考え方・手順・例題と「現場での使われ方」で解説。">
+<meta property="og:description" content="もつれ状態とEPRパラドックス、ベルの不等式とアスペの実験による検証。量子暗号・量子コンピュータへの入口まで扱い、情報を光速より速く送れない点も正確に押さえる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/entanglement-bell.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/entanglement-bell.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"量子もつれとベルの不等式 EPRと検証の考え方","url":"https://yorozu-dougubako.github.io/physics/entanglement-bell.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/entanglement-bell.html","description":"量子もつれとベルの不等式を、考え方・手順・例題で解説。もつれ状態、EPRパラドックス、ベルの不等式とアスペの実験による検証、量子暗号・量子コンピュータへの入口まで紹介します。情報を光速より速く送れない点も正確に説明します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"量子もつれとベルの不等式 EPRと検証の考え方","url":"https://yorozu-dougubako.github.io/physics/entanglement-bell.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/entanglement-bell.html","description":"もつれ状態とEPRパラドックス、ベルの不等式とアスペの実験による検証。量子暗号・量子コンピュータへの入口まで扱い、情報を光速より速く送れない点も正確に押さえる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -233,7 +233,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">量子もつれとベルの不等式の読む順番に迷ったら、見出しをそのまま辿ってください。「どんな問題に使うか」で場面を掴み、「公式・考え方」で「|S| ≦ 2（ベルの不等式・CHSH形）、 量子力学の最大値 2√2 ≒ 2.83」を眺め、「解き方の手順」で作業の流れを覚え、「例題」で一度手を動かす、という流れです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">量子もつれとベルの不等式は見出しの順に読むのが一番素直です。「どんな問題に使うか」で場面を掴み、「公式・考え方」で「|S| ≦ 2（ベルの不等式・CHSH形）、 量子力学の最大値 2√2 ≒ 2.83」を眺め、「解き方の手順」で作業の流れを覚え、「例題」で一度手を動かす、という流れです。</p>
     <p style="margin:.6em 0;line-height:1.8;">「現場での使われ方」にある「量子暗号（量子鍵配送）」と「量子コンピュータと量子ネットワーク」の話は、試験対策の合間の息抜きとしても読めます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

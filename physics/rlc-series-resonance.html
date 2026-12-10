@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RLC直列共振 共振周波数とQ値の計算｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="RLC直列共振を、公式・手順・例題で解説。共振周波数とQ値の計算や、ラジオの選局回路やワイヤレス給電など実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="共振周波数とQ値の計算と、ラジオの選局回路やワイヤレス給電への応用。共振で電流が最大になる条件を扱う。計算機も付いている。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="RLC直列共振 共振周波数とQ値の計算｜物理ツール集">
-<meta property="og:description" content="RLC直列回路の共振周波数と、共振の鋭さを表すQ値を求める方法を、公式・手順・例題で解説。計算機つき。">
+<meta property="og:description" content="共振周波数とQ値の計算と、ラジオの選局回路やワイヤレス給電への応用。共振で電流が最大になる条件を扱う。計算機も付いている。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/rlc-series-resonance.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/rlc-series-resonance.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"RLC直列共振 共振周波数とQ値の計算","url":"https://yorozu-dougubako.github.io/physics/rlc-series-resonance.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/rlc-series-resonance.html","description":"RLC直列共振を、公式・手順・例題で解説。共振周波数とQ値の計算や、ラジオの選局回路やワイヤレス給電など実際の現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"RLC直列共振 共振周波数とQ値の計算","url":"https://yorozu-dougubako.github.io/physics/rlc-series-resonance.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/rlc-series-resonance.html","description":"共振周波数とQ値の計算と、ラジオの選局回路やワイヤレス給電への応用。共振で電流が最大になる条件を扱う。計算機も付いている。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -240,7 +240,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">「RLC直列共振」は、まず「どんな問題に使うか」で自分の問題が当てはまるかを見分ける所から読むと迷いません。挙がっているのは「インダクタンス L と電気容量 C から、共振周波数 f0 を求める問題」のような場面です。当てはまると分かったら「公式・考え方」へ進み、最後に「例題」で数字の置き方を確かめる順番が、このページの想定する読み方です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「RLC直列共振」を読む前に、「どんな問題に使うか」で当てはまる場面か確かめてください。挙がっているのは「インダクタンス L と電気容量 C から、共振周波数 f0 を求める問題」のような場面です。当てはまると分かったら「公式・考え方」へ進み、最後に「例題」で数字の置き方を確かめる順番が、このページの想定する読み方です。</p>
     <p style="margin:.6em 0;line-height:1.8;">逆に、式だけ先に知りたい場合は「公式・考え方」から入っても構いません。ただし「単位をそろえる」という手順の最初の一手を飛ばすと、例題の計算がどこから来たのか追いにくくなります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

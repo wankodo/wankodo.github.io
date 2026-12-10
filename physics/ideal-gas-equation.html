@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>気体の状態方程式 pV＝nRTの解き方｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="気体の状態方程式 pV＝nRT の使い方を、公式・手順・例題で解説。圧力・体積・温度から物質量と分子数を求める方法、ダイビングタンクの残量計算やガスボンベの充填量など現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="pV＝nRTで圧力・体積・温度から物質量と分子数を出す方法。ダイビングタンクの残量計算やガスボンベの充填量への当てはめまで。計算機も付いている。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="気体の状態方程式 pV＝nRTの解き方｜物理ツール集">
-<meta property="og:description" content="圧力・体積・温度から気体の物質量と分子数を求める気体の状態方程式を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="pV＝nRTで圧力・体積・温度から物質量と分子数を出す方法。ダイビングタンクの残量計算やガスボンベの充填量への当てはめまで。計算機も付いている。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/ideal-gas-equation.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/ideal-gas-equation.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"気体の状態方程式 pV＝nRTの解き方","url":"https://yorozu-dougubako.github.io/physics/ideal-gas-equation.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/ideal-gas-equation.html","description":"気体の状態方程式 pV＝nRT の使い方を、公式・手順・例題で解説。圧力・体積・温度から物質量と分子数を求める方法、ダイビングタンクの残量計算やガスボンベの充填量など現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"気体の状態方程式 pV＝nRTの解き方","url":"https://yorozu-dougubako.github.io/physics/ideal-gas-equation.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/ideal-gas-equation.html","description":"pV＝nRTで圧力・体積・温度から物質量と分子数を出す方法。ダイビングタンクの残量計算やガスボンベの充填量への当てはめまで。計算機も付いている。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -243,7 +243,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">使い方・読み進め方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">おすすめは「例題」から逆向きに読む方法です。「温度 27 ℃、圧力 1.0×10^5 Pa の気体が、体積 25 L の容器に入っている」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「例題」から逆向きに読むと、式の各部分の役割が見えやすくなります。「温度 27 ℃、圧力 1.0×10^5 Pa の気体が、体積 25 L の容器に入っている」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
     <p style="margin:.6em 0;line-height:1.8;">そのあと「解き方の手順」で自分の解き方と比べ、最後の「必要なら分子数に直す」まで含めて検算の習慣を付けると、似た問題でも崩れにくくなります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

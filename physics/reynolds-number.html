@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>レイノルズ数 Re＝ρvL/ηと層流・乱流の判定｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="レイノルズ数の使い方を、公式・手順・例題で解説。密度・流速・代表長さ・粘性係数から Re＝ρvL/η を求め、管内流の層流・遷移域・乱流の目安、配管設計や模型実験など現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="密度・流速・代表長さ・粘性係数からRe＝ρvL/ηを出し、管内流の層流・遷移域・乱流の目安を読む。配管設計や模型実験への応用まで。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="レイノルズ数 Re＝ρvL/ηと層流・乱流の判定｜物理ツール集">
-<meta property="og:description" content="流れが層流か乱流かを分ける無次元数レイノルズ数を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="密度・流速・代表長さ・粘性係数からRe＝ρvL/ηを出し、管内流の層流・遷移域・乱流の目安を読む。配管設計や模型実験への応用まで。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/reynolds-number.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/reynolds-number.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"レイノルズ数 Re＝ρvL/ηと層流・乱流の判定","url":"https://yorozu-dougubako.github.io/physics/reynolds-number.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/reynolds-number.html","description":"レイノルズ数の使い方を、公式・手順・例題で解説。密度・流速・代表長さ・粘性係数から Re＝ρvL/η を求め、管内流の層流・遷移域・乱流の目安、配管設計や模型実験など現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"レイノルズ数 Re＝ρvL/ηと層流・乱流の判定","url":"https://yorozu-dougubako.github.io/physics/reynolds-number.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/reynolds-number.html","description":"密度・流速・代表長さ・粘性係数からRe＝ρvL/ηを出し、管内流の層流・遷移域・乱流の目安を読む。配管設計や模型実験への応用まで。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -237,7 +237,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">レイノルズ数の読む順番に迷ったら、見出しをそのまま辿ってください。「どんな問題に使うか」で場面を掴み、「公式・考え方」で「Re ＝ ρvL ÷ η」を眺め、「解き方の手順」で作業の流れを覚え、「例題」で一度手を動かす、という流れです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">迷ったらレイノルズ数の見出しを上から辿ってください。「どんな問題に使うか」で場面を掴み、「公式・考え方」で「Re ＝ ρvL ÷ η」を眺め、「解き方の手順」で作業の流れを覚え、「例題」で一度手を動かす、という流れです。</p>
     <p style="margin:.6em 0;line-height:1.8;">「現場での使われ方」にある「配管・化学プラントの設計」と「風洞・水槽の模型実験（相似則）」の話は、試験対策の合間の息抜きとしても読めます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>慣性モーメント 円盤・棒・球の求め方と回転エネルギー｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="慣性モーメントと回転の運動方程式の使い方を、公式・手順・例題で解説。円盤・棒・球の慣性モーメントの求め方と回転エネルギー、フライホイールや発電機の回転体など現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="円盤・棒・球の慣性モーメントの求め方と回転エネルギー。フライホイールや発電機の回転体への応用まで。計算機も付いている。同じ質量でも形で回しにくさが変わる所が面白い。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="慣性モーメント 円盤・棒・球の求め方と回転エネルギー｜物理ツール集">
-<meta property="og:description" content="回転の「重さ」にあたる慣性モーメントと回転の運動方程式を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="円盤・棒・球の慣性モーメントの求め方と回転エネルギー。フライホイールや発電機の回転体への応用まで。計算機も付いている。同じ質量でも形で回しにくさが変わる所が面白い。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/moment-of-inertia.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/moment-of-inertia.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"慣性モーメント 円盤・棒・球の求め方と回転エネルギー","url":"https://yorozu-dougubako.github.io/physics/moment-of-inertia.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/moment-of-inertia.html","description":"慣性モーメントと回転の運動方程式の使い方を、公式・手順・例題で解説。円盤・棒・球の慣性モーメントの求め方と回転エネルギー、フライホイールや発電機の回転体など現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"慣性モーメント 円盤・棒・球の求め方と回転エネルギー","url":"https://yorozu-dougubako.github.io/physics/moment-of-inertia.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/moment-of-inertia.html","description":"円盤・棒・球の慣性モーメントの求め方と回転エネルギー。フライホイールや発電機の回転体への応用まで。計算機も付いている。同じ質量でも形で回しにくさが変わる所が面白い。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -234,7 +234,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">このページは、大学・力学の学習者が慣性モーメントと回転の運動方程式で手を止めた時の「戻り先」として作られています。分からなくなった箇所に応じて、「どんな問題に使うか」（場面の判定）、「公式・考え方」（記号の意味）、「解き方の手順」（作業順）のどこへ戻るかを選んでください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">大学・力学の範囲で慣性モーメントと回転の運動方程式に引っかかった人のための、戻り先のページです。分からなくなった箇所に応じて、「どんな問題に使うか」（場面の判定）、「公式・考え方」（記号の意味）、「解き方の手順」（作業順）のどこへ戻るかを選んでください。</p>
     <p style="margin:.6em 0;line-height:1.8;">例題の「質量 2.0 kg、半径 0.50 m の一様な円盤の、中心軸まわりの慣性モーメントを求めよ」は、戻り先を選び直したあとの確認テストとして使うと効果的です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

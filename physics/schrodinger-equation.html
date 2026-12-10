@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>シュレーディンガー方程式 波動関数と確率解釈の意味｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="シュレーディンガー方程式の考え方を、公式・手順・例題で解説。波動関数ψと|ψ|²の確率解釈、定常状態とエネルギー固有値、水素原子への適用でボーア模型の量子数が自然に出ること、量子化学計算など現場での使われ方まで紹介します。">
+<meta name="description" content="波動関数ψと|ψ|²の確率解釈、定常状態とエネルギー固有値。水素原子への適用でボーア模型の量子数が自然に出ること、量子化学計算へのつながりまで。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="シュレーディンガー方程式 波動関数と確率解釈の意味｜物理ツール集">
-<meta property="og:description" content="電子は波動関数ψで表され、|ψ|²が存在確率を与える。定常状態とエネルギー固有値、水素原子で量子数が自然に出る理由を、公式・手順・例題と「現場での使われ方」で解説。">
+<meta property="og:description" content="波動関数ψと|ψ|²の確率解釈、定常状態とエネルギー固有値。水素原子への適用でボーア模型の量子数が自然に出ること、量子化学計算へのつながりまで。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/schrodinger-equation.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/schrodinger-equation.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"シュレーディンガー方程式 波動関数と確率解釈の意味","url":"https://yorozu-dougubako.github.io/physics/schrodinger-equation.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/schrodinger-equation.html","description":"シュレーディンガー方程式の考え方を、公式・手順・例題で解説。波動関数ψと|ψ|²の確率解釈、定常状態とエネルギー固有値、水素原子への適用でボーア模型の量子数が自然に出ること、量子化学計算など現場での使われ方まで紹介します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"シュレーディンガー方程式 波動関数と確率解釈の意味","url":"https://yorozu-dougubako.github.io/physics/schrodinger-equation.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/schrodinger-equation.html","description":"波動関数ψと|ψ|²の確率解釈、定常状態とエネルギー固有値。水素原子への適用でボーア模型の量子数が自然に出ること、量子化学計算へのつながりまで。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -238,7 +238,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">使い方・読み進め方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">シュレーディンガー方程式の考え方の読む順番に迷ったら、見出しをそのまま辿ってください。「どんな問題に使うか」で場面を掴み、「公式・考え方」で「iħ ∂ψ/∂t ＝ Ĥψ、 時間に依存しない形： Ĥψ ＝ Eψ／−(ħ^2/2m) d^2ψ/dx^2 ＋ V(x)ψ ＝ Eψ」を眺め、「解き方の手順」で作業の流れを覚え、「例題」で一度手を動かす、という流れです。</p>
+    <p style="margin:.6em 0;line-height:1.8;">シュレーディンガー方程式の考え方で読む順に迷う必要はなく、見出し通りで大丈夫です。「どんな問題に使うか」で場面を掴み、「公式・考え方」で「iħ ∂ψ/∂t ＝ Ĥψ、 時間に依存しない形： Ĥψ ＝ Eψ／−(ħ^2/2m) d^2ψ/dx^2 ＋ V(x)ψ ＝ Eψ」を眺め、「解き方の手順」で作業の流れを覚え、「例題」で一度手を動かす、という流れです。</p>
     <p style="margin:.6em 0;line-height:1.8;">「現場での使われ方」にある「量子化学計算と材料・医薬の設計」と「半導体デバイスの設計」の話は、試験対策の合間の息抜きとしても読めます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

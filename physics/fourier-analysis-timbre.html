@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>フーリエ解析と音色 倍音構成の読み方・例題｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="楽器の音色の違いが倍音の混ざり方で決まる仕組みと、その倍音構成を読み取るフーリエ解析（スペクトル分析）を、例題と現場での使われ方で解説。考え方の本体は数学コーナー「フーリエ変換の考え方」へ案内します。">
+<meta name="description" content="楽器の音色の違いは倍音の混ざり方で決まる。その倍音構成を読み取るフーリエ解析（スペクトル分析）の考え方を扱い、本体は数学コーナー「フーリエ変換の考え方」へ案内する。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="フーリエ解析と音色 倍音構成の読み方・例題｜物理ツール集">
-<meta property="og:description" content="音色の正体は倍音の混ざり方。フーリエ解析で波形を周波数成分に分け、楽器ごとの音色を数値で比べる方法を解説。">
+<meta property="og:description" content="楽器の音色の違いは倍音の混ざり方で決まる。その倍音構成を読み取るフーリエ解析（スペクトル分析）の考え方を扱い、本体は数学コーナー「フーリエ変換の考え方」へ案内する。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/fourier-analysis-timbre.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/fourier-analysis-timbre.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フーリエ解析と音色 倍音構成の読み方・例題","url":"https://yorozu-dougubako.github.io/physics/fourier-analysis-timbre.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/fourier-analysis-timbre.html","description":"楽器の音色の違いが倍音の混ざり方で決まる仕組みと、その倍音構成を読み取るフーリエ解析（スペクトル分析）を、例題と現場での使われ方で解説。考え方の本体は数学コーナー「フーリエ変換の考え方」へ案内します。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フーリエ解析と音色 倍音構成の読み方・例題","url":"https://yorozu-dougubako.github.io/physics/fourier-analysis-timbre.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/fourier-analysis-timbre.html","description":"楽器の音色の違いは倍音の混ざり方で決まる。その倍音構成を読み取るフーリエ解析（スペクトル分析）の考え方を扱い、本体は数学コーナー「フーリエ変換の考え方」へ案内する。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -241,7 +241,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">このページの歩き方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">初めて読む時は、「どんな問題に使うか」の最後のまとめに線を引く気持ちで通読してください。そこがフーリエ解析と音色を使えるかどうかの分かれ目になっています。</p>
+    <p style="margin:.6em 0;line-height:1.8;">初めて読む人向けに言うと、「どんな問題に使うか」のまとめ部分が一番大事です。そこがフーリエ解析と音色を使えるかどうかの分かれ目になっています。</p>
     <p style="margin:.6em 0;line-height:1.8;">二度目からはフーリエ解析と音色の「解き方の手順」だけを開いて解き、仕上げに「重ね合わせと干渉」へ進む、という短い周回で十分です。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

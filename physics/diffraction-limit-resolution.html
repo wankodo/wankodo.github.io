@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>回折限界と分解能 レイリーの基準の計算｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="回折限界と分解能の使い方を、公式・手順・例題で解説。レイリーの基準 θ＝1.22λ/D の計算や、望遠鏡や顕微鏡、カメラレンズなど、実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="レイリーの基準θ＝1.22λ/Dで、どこまで細かく見分けられるかを計算する。望遠鏡や顕微鏡、カメラレンズの口径が効く理由まで。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="回折限界と分解能 レイリーの基準の計算｜物理ツール集">
-<meta property="og:description" content="回折限界と分解能を、レイリーの基準 θ＝1.22λ/D の公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="レイリーの基準θ＝1.22λ/Dで、どこまで細かく見分けられるかを計算する。望遠鏡や顕微鏡、カメラレンズの口径が効く理由まで。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/diffraction-limit-resolution.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/diffraction-limit-resolution.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"回折限界と分解能 レイリーの基準の計算","url":"https://yorozu-dougubako.github.io/physics/diffraction-limit-resolution.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/diffraction-limit-resolution.html","description":"回折限界と分解能の使い方を、公式・手順・例題で解説。レイリーの基準 θ＝1.22λ/D の計算や、望遠鏡や顕微鏡、カメラレンズなど、実際の現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"回折限界と分解能 レイリーの基準の計算","url":"https://yorozu-dougubako.github.io/physics/diffraction-limit-resolution.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/diffraction-limit-resolution.html","description":"レイリーの基準θ＝1.22λ/Dで、どこまで細かく見分けられるかを計算する。望遠鏡や顕微鏡、カメラレンズの口径が効く理由まで。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -235,7 +235,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">このページで最初に押さえたいのは、回折限界と分解能が「どんな問題に使うか」に列挙された場面専用の道具だという点です。たとえば「口径を大きくしたり波長を短くしたりすると、分解能がどう変わるかを比べる問題」のような問いに当てはまるかを確認してから式へ進んでください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">このページの回折限界と分解能は、「どんな問題に使うか」に並んだ問いのためのものです。たとえば「口径を大きくしたり波長を短くしたりすると、分解能がどう変わるかを比べる問題」のような問いに当てはまるかを確認してから式へ進んでください。</p>
     <p style="margin:.6em 0;line-height:1.8;">回折限界と分解能に当てはまらない場合は無理に当てはめず、「関連項目」の「レンズの写像公式」、「球面鏡」と「波の反射・屈折・回折」から近いテーマを探す方が、結果として早く答えに辿り着きます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

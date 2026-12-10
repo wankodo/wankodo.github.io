@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>反発係数の求め方 跳ね上がりの高さと衝突の例題｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="反発係数の使い方を、公式・手順・例題で解説。落下と跳ね上がりの高さから反発係数を求める方法と、2球の衝突後の速度の計算、スポーツボールの規格や落下試験など実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="落下と跳ね上がりの高さから反発係数を出す方法と、2球の衝突後の速度の計算。スポーツボールの規格や落下試験で使われる値の意味まで。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="反発係数の求め方 跳ね上がりの高さと衝突の例題｜物理ツール集">
-<meta property="og:description" content="衝突のはね返りの強さを表す反発係数を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="落下と跳ね上がりの高さから反発係数を出す方法と、2球の衝突後の速度の計算。スポーツボールの規格や落下試験で使われる値の意味まで。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/coefficient-of-restitution.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/coefficient-of-restitution.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"反発係数の求め方 跳ね上がりの高さと衝突の例題","url":"https://yorozu-dougubako.github.io/physics/coefficient-of-restitution.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/coefficient-of-restitution.html","description":"反発係数の使い方を、公式・手順・例題で解説。落下と跳ね上がりの高さから反発係数を求める方法と、2球の衝突後の速度の計算、スポーツボールの規格や落下試験など実際の現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"反発係数の求め方 跳ね上がりの高さと衝突の例題","url":"https://yorozu-dougubako.github.io/physics/coefficient-of-restitution.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/coefficient-of-restitution.html","description":"落下と跳ね上がりの高さから反発係数を出す方法と、2球の衝突後の速度の計算。スポーツボールの規格や落下試験で使われる値の意味まで。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -239,7 +239,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">使いこなしの入口</summary>
-    <p style="margin:.6em 0;line-height:1.8;">このページで最初に押さえたいのは、反発係数が「どんな問題に使うか」に列挙された場面専用の道具だという点です。たとえば「e ＝ 1 の弾性衝突、e ＝ 0 の完全非弾性衝突（合体）といった極端な場合を…」のような問いに当てはまるかを確認してから式へ進んでください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">このページの反発係数は、「どんな問題に使うか」に並んだ問いのためのものです。たとえば「e ＝ 1 の弾性衝突、e ＝ 0 の完全非弾性衝突（合体）といった極端な場合を…」のような問いに当てはまるかを確認してから式へ進んでください。</p>
     <p style="margin:.6em 0;line-height:1.8;">反発係数に当てはまらない場合は無理に当てはめず、「関連項目」の「運動量保存則と衝突」、「等速円運動」と「運動量と力積」から近いテーマを探す方が、結果として早く答えに辿り着きます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

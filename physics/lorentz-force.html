@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ローレンツ力 荷電粒子の円運動の半径・周期｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="ローレンツ力と荷電粒子の運動を、公式・手順・例題で解説。磁場中を動く電荷が受ける力の大きさと、一様磁場中の円運動の半径・周期の求め方や、質量分析器・サイクロトロンなど実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="磁場中を動く電荷が受ける力の大きさと、一様磁場中の円運動の半径・周期の求め方。質量分析器・サイクロトロンへの応用にも触れる。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="ローレンツ力 荷電粒子の円運動の半径・周期｜物理ツール集">
-<meta property="og:description" content="磁場中を動く電荷が受けるローレンツ力と円運動の半径・周期を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="磁場中を動く電荷が受ける力の大きさと、一様磁場中の円運動の半径・周期の求め方。質量分析器・サイクロトロンへの応用にも触れる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/lorentz-force.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/lorentz-force.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ローレンツ力 荷電粒子の円運動の半径・周期","url":"https://yorozu-dougubako.github.io/physics/lorentz-force.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/lorentz-force.html","description":"ローレンツ力と荷電粒子の運動を、公式・手順・例題で解説。磁場中を動く電荷が受ける力の大きさと、一様磁場中の円運動の半径・周期の求め方や、質量分析器・サイクロトロンなど実際の現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ローレンツ力 荷電粒子の円運動の半径・周期","url":"https://yorozu-dougubako.github.io/physics/lorentz-force.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/lorentz-force.html","description":"磁場中を動く電荷が受ける力の大きさと、一様磁場中の円運動の半径・周期の求め方。質量分析器・サイクロトロンへの応用にも触れる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -245,7 +245,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">読み進め方は三段階です。最初に「どんな問題に使うか」でローレンツ力と荷電粒子の運動が使える場面かどうかを判定し、次に「解き方の手順」を上からなぞり、仕上げに「例題」を自力で再現してみてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">最初に「どんな問題に使うか」でローレンツ力と荷電粒子の運動が使える場面かどうかを判定し、次に「解き方の手順」を上からなぞり、仕上げに「例題」を自力で再現してみてください。</p>
     <p style="margin:.6em 0;line-height:1.8;">例題は「電荷 1.0 μC の粒子が、磁束密度 0.50 T の磁場の中を、磁場に垂直に速さ 2.0×10^5 m/s…」という設定です。答えを開く前に、与えられた量を手順の各段階へ当てはめてみると、理解が定着しやすくなります。余裕があれば「現場での使われ方」の「質量分析器（質量分析計）」まで読むと、抽象的な式が実物と結びつきます。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

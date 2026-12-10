@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>気体分子運動論 平均運動エネルギーと二乗平均速度｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="気体分子運動論の使い方を、公式・手順・例題で解説。温度から分子の平均運動エネルギーと二乗平均速度を求める方法や、真空蒸着や気体の漏れ検知など実際の現場での使われ方まで紹介します。平均運動エネルギーと二乗平均速度を求める計算機つき。">
+<meta name="description" content="温度から分子の平均運動エネルギーと二乗平均速度を出す方法。真空蒸着や気体の漏れ検知へのつながりまで、計算機つきで扱う。温度が分子の運動の激しさであることが見えてくる。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="気体分子運動論 平均運動エネルギーと二乗平均速度｜物理ツール集">
-<meta property="og:description" content="気体の温度と分子の速さの関係を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="温度から分子の平均運動エネルギーと二乗平均速度を出す方法。真空蒸着や気体の漏れ検知へのつながりまで、計算機つきで扱う。温度が分子の運動の激しさであることが見えてくる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/kinetic-theory-of-gases.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/kinetic-theory-of-gases.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"気体分子運動論 平均運動エネルギーと二乗平均速度","url":"https://yorozu-dougubako.github.io/physics/kinetic-theory-of-gases.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/kinetic-theory-of-gases.html","description":"気体分子運動論の使い方を、公式・手順・例題で解説。温度から分子の平均運動エネルギーと二乗平均速度を求める方法や、真空蒸着や気体の漏れ検知など実際の現場での使われ方まで紹介します。平均運動エネルギーと二乗平均速度を求める計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"気体分子運動論 平均運動エネルギーと二乗平均速度","url":"https://yorozu-dougubako.github.io/physics/kinetic-theory-of-gases.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/kinetic-theory-of-gases.html","description":"温度から分子の平均運動エネルギーと二乗平均速度を出す方法。真空蒸着や気体の漏れ検知へのつながりまで、計算機つきで扱う。温度が分子の運動の激しさであることが見えてくる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -244,7 +244,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">このページの使い方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">気体分子運動論については、まず「現場での使われ方」の「真空技術と気体の漏れ（リーク）」から入る読み方もあります。実物で何が起きているかを知ってから「公式・考え方」に戻ると、記号の一つひとつに顔が付きます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">実物から入るなら「真空技術と気体の漏れ（リーク）」で、そこから気体分子運動論の説明へ進んでください。実物で何が起きているかを知ってから「公式・考え方」に戻ると、記号の一つひとつに顔が付きます。</p>
     <p style="margin:.6em 0;line-height:1.8;">計算の練習に入る段階では「解き方の手順」を手元に置き、「vrms ＝ √(3RT/M) に代入する」という最後の確認まで毎回通す癖を付けてください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
