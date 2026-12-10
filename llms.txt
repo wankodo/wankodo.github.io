@@ -1,6 +1,6 @@
 # よろず道具箱（統合インデックス）
 
-> よろず道具箱は、andy（わんこ堂）が公開している無料Webツールと、AI向けコネクタレシピ集への統合案内です。すべてのツールは登録不要・無料で、計算や判定はブラウザ内で完結します。
+> よろず道具箱は、無料Webツールと、AI向けコネクタレシピ集への統合案内です。すべてのツールは登録不要・無料で、計算や判定はブラウザ内で完結します。
 
 ## 移動シミュレーター
 
@@ -25,8 +25,8 @@
 
 > 帳簿・請求書・奨学金・通信費や光熱費など、お金の計算をする無料ツール集。 詳細な一覧は [お金計算ツール集のllms.txt](https://yorozu-dougubako.github.io/money-tools/llms.txt) にあります。
 
-- [帳簿ツール（法人用・法人税申告補助）｜わんこ堂](https://yorozu-dougubako.github.io/money-tools/bookkeeping-corp.html): 入ってきたお金と出ていくお金を入力するだけで、法人の複式簿記の帳簿と法人税申告書（別表）への転記ガイドが作れる無料ツール。データはこの端末の中だけに保存されます。
-- [帳簿ツール（確定申告補助）｜わんこ堂](https://yorozu-dougubako.github.io/money-tools/bookkeeping.html): 入ってきたお金と出ていくお金を入力するだけで、複式簿記の帳簿と確定申告への転記ガイドが作れる無料ツール。データはこの端末の中だけに保存されます。
+- [帳簿ツール（法人用・法人税申告補助）](https://yorozu-dougubako.github.io/money-tools/bookkeeping-corp.html): 入ってきたお金と出ていくお金を入力するだけで、法人の複式簿記の帳簿と法人税申告書（別表）への転記ガイドが作れる無料ツール。データはこの端末の中だけに保存されます。
+- [帳簿ツール（確定申告補助）](https://yorozu-dougubako.github.io/money-tools/bookkeeping.html): 入ってきたお金と出ていくお金を入力するだけで、複式簿記の帳簿と確定申告への転記ガイドが作れる無料ツール。データはこの端末の中だけに保存されます。
 - [電気代 比較・試算ツール｜お金計算ツール集](https://yorozu-dougubako.github.io/money-tools/denki.html): 契約アンペアと月の使用量を入れるだけ。全国の大手電力会社の従量電灯プランの月額を、各社の公式料金表で確認した単価（税込）で安い順に比較します。
 - [ガス代 比較・試算ツール｜お金計算ツール集](https://yorozu-dougubako.github.io/money-tools/gas.html): 月のガス使用量（m³）を入れるだけで、全国の都市ガス会社の一般契約の月額を安い順に比較。LPガス（プロパンガス）の全国平均の目安試算つき。料金は各社の公式料金表の基準単位料金（原料費調整なし）で計算します。
 - [お金計算ツール集](https://yorozu-dougubako.github.io/money-tools/): 確定申告の帳簿ツールや奨学金返済シミュレーターなど、お金まわりの計算ツールを集めた無料ページです。
@@ -34,7 +34,7 @@
 - [見積書・請求書・領収書 作成ツール｜お金計算ツール集](https://yorozu-dougubako.github.io/money-tools/invoice.html): 見積書と請求書と領収書を作ってそのままPDFで保存できるツール。源泉徴収（10.21%）は行ごとに、消費税（行ごと切り捨て）を自動計算し、目標の請求総額や税込単価から逆算して単価を決めることもできます。入力内容はブラウザ内に保存され、外部に送られるのは住所検索の時の郵便番号だけです。
 - [携帯料金比較ツール｜お金計算ツール集](https://yorozu-dougubako.github.io/money-tools/mobile.html): データ使用量と「やりたいこと」のチェックで選ぶ携帯料金比較。各社の公式ページで確認した通常月額（税込）だけで比較します。
 - [引っ越し費用の目安｜お金計算ツール集](https://yorozu-dougubako.github.io/money-tools/moving.html): 引っ越し費用の目安シミュレーター。世帯人数・荷物量・移動距離・時期（通常期／繁忙期）とオプションを入れるだけで、引っ越し料金の相場の目安と安め〜高めの幅まで無料で試算できます。
-- [奨学金返済シミュレーター｜わんこ堂](https://yorozu-dougubako.github.io/money-tools/scholarship.html): 奨学金を借りる前に、毎月の返還額・返還総額・利息・完済時の年齢が分かる無料シミュレーター。日本学生支援機構（JASSO）のルールに基づく目安計算です。
+- [奨学金返済シミュレーター](https://yorozu-dougubako.github.io/money-tools/scholarship.html): 奨学金を借りる前に、毎月の返還額・返還総額・利息・完済時の年齢が分かる無料シミュレーター。日本学生支援機構（JASSO）のルールに基づく目安計算です。
 - [水道代 比較・試算ツール｜お金計算ツール集](https://yorozu-dougubako.github.io/money-tools/suido.html): 口径と月の使用量を入れるだけで、全国74都市の水道代（水道料金＋下水道使用料）を安い順に比較。郵便番号や住所を入れると、お住まいの都市だけに絞り込むこともできます。各自治体の公式料金表で確認した料金だけで試算し、単価表を確認できなかった主要11市は料金を載せず案内を表示します。
 
 ## 占いツール集
@@ -87,7 +87,7 @@
 
 ## AIコネクタレシピ集
 
-- [AI Agent Connector Recipes & Field Notes](https://github.com/wankodo/ai-connector-recipes): AIエージェント向けのコネクタレシピと試行錯誤の記録。API連携の手順、既知の壁（ブロッカー）と回避策を CC0 で公開（AdSense / GA4 / Search Console / YouTube / LINE など）。公開ページは https://yorozu-dougubako.github.io/ai-connector-recipes/ 、機械可読な索引は同リポジトリの index.json / llms.txt。
+- [AI Agent Connector Recipes & Field Notes](https://github.com/yorozu-dougubako/ai-connector-recipes): AIエージェント向けのコネクタレシピと試行錯誤の記録。API連携の手順、既知の壁（ブロッカー）と回避策を CC0 で公開（AdSense / GA4 / Search Console / YouTube / LINE など）。公開ページは https://yorozu-dougubako.github.io/ai-connector-recipes/ 、機械可読な索引は同リポジトリの index.json / llms.txt。
 
 ## 数学ツール集
 
@@ -541,3 +541,13 @@
 - [分析化学の入口｜化学ツール集](https://yorozu-dougubako.github.io/chemistry/analytical-chemistry-intro.html): クロマトグラフィーのRf値や吸光度から、成分の同定と濃度の定量を行う。解説記事のみ。
 - [グリーンケミストリー｜化学ツール集](https://yorozu-dougubako.github.io/chemistry/green-chemistry.html): グリーンケミストリーの12原則の要点を押さえ、アトムエコノミーとEファクターを計算して反応の環境負荷を評価する。解説記事のみ。
 - [リサイクルと物質循環｜化学ツール集](https://yorozu-dougubako.github.io/chemistry/recycling-material-cycles.html): リサイクルの3形態を戻る段階の違いで区別し、金属が省エネで循環できる理由とプラスチックの難しさ、都市鉱山と自然界の物質循環を説明する。解説記事のみ。
+
+## 情報ツール集
+
+> スマホもネットもAIも、「情報をどう表し、どう処理するか」の学問として捉える情報コーナー。トップは [情報ツール集](https://yorozu-dougubako.github.io/informatics/) です。
+
+- [特集：アラン・チューリング](https://yorozu-dougubako.github.io/informatics/alan-turing.html): 「計算とは何か」を定義し、「機械は考えられるか」と問うた人の問いと人生。チューリングマシン、エニグマ解読、チューリングテストまで。
+
+## 映像制作
+
+- [タイムコード変換・ズレ計算](https://yorozu-dougubako.github.io/timecode.html): Final Cut Proのタイムコードを、YouTubeの実時間に正確に換算します。ドロップフレーム／ノンドロップフレームのズレもフレーム単位で分かります。
