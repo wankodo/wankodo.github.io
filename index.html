@@ -742,6 +742,19 @@ body.searching section.card.folded .fold-body{display:block}
   </section>
 
   <section class="card">
+    <h2><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/">AIコネクタレシピ集</a></h2>
+    <p>AIエージェントが各種サービスへ接続するためのレシピ集です。APIホスト・認証方式・手順・既知の壁を、サービスごとにまとめています。</p>
+    <div class="tools">
+      <a class="tool" href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/build-own-counter.html" data-kw="AIレシピ：独自カウンターの作り方（Cloudflare Workerで表示なし計測） AI レシピ 作り方 独自カウンターの作り方（Cloudflare Workerで表示なし計測） Cloudflare Worker Durable Object sendBeacon アクセス解析 カウンター 匿名 AIレシピ"><span class="tname">AIレシピ：独自カウンターの作り方（Cloudflare Workerで表示なし計測）</span><span class="tdesc">静的サイトに来訪者へ見せない匿名計測を付ける。sendBeaconでパスだけ送り、Durable Objectにページ別・日別PVと日替わり匿名符号のUV概数を記録。IP・UAは保存せず、集計は認証必須。</span></a>
+      <a class="tool" href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/build-all-tools-search.html" data-kw="AIレシピ：全ツール検索プルダウンの作り方 AI レシピ 作り方 全ツール検索プルダウンの作り方 全ツール検索 プルダウン 共通JS 遅延読み込み 正本JSON 冪等注入 AIレシピ"><span class="tname">AIレシピ：全ツール検索プルダウンの作り方</span><span class="tdesc">全サイト554件を正本JSONに集約し、全ページ共通JSの検索プルダウンを出す。ローダーとデータを分割し、ボタンに触れた時に遅延読み込みして初期表示を重くしない。</span></a>
+      <a class="tool" href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/build-related-links.html" data-kw="AIレシピ：関連リンク自動生成の作り方 AI レシピ 作り方 関連リンク自動生成の作り方 関連リンク 自動生成 IDF キーワード一致 内部リンク 冪等注入 AIレシピ"><span class="tname">AIレシピ：関連リンク自動生成の作り方</span><span class="tdesc">836ページに各8件・計6,688件の関連リンクを自動生成。同コーナー5件＋他コーナー3件、IDF重みのキーワード一致と定番プール補充、マーカー付き冪等注入。</span></a>
+      <a class="tool" href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/audit-descriptions-script.html" data-kw="AIレシピ：説明文の精査スクリプトの使い方 AI レシピ 作り方 説明文の精査スクリプトの使い方 meta description 精査 定型表現 重複チェック Python AIレシピ"><span class="tname">AIレシピ：説明文の精査スクリプトの使い方</span><span class="tdesc">全832ページのmeta descriptionを機械精査し、長さ分布・完全重複・定型表現の出現数を数える読み取り専用スクリプト。og・JSON-LDとの不整合検出への拡張も。</span></a>
+      <a class="tool" href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/build-large-static-data.html" data-kw="AIレシピ：大規模静的データの作り方（神社神名録105,936社） AI レシピ 作り方 大規模静的データの作り方（神社神名録105,936社） 静的データ 遅延読み込み 神社神名録 大規模データ 分割 AIレシピ"><span class="tname">AIレシピ：大規模静的データの作り方（神社神名録105,936社）</span><span class="tdesc">APIなし静的データで105,936社を保持。データJS分割と遅延読み込みで初期転送量約11,563KBから272.4KBへ。データは間引かず分割して送る。</span></a>
+      <a class="tool" href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/line-dictionary-first-ai.html" data-kw="AIレシピ：LINE留守番AIの辞書優先設計 AI レシピ 作り方 LINE留守番AIの辞書優先設計 LINE Messaging API 留守番AI 辞書優先 LLM Webhook 署名検証 AIレシピ"><span class="tname">AIレシピ：LINE留守番AIの辞書優先設計</span><span class="tdesc">部分一致辞書40,694語・応答1,047件を先に置き、LLMは想定問答から選ぶだけの最後の保険にする3段構え。人間呼び出しで3時間ミュート＋管理者通知。</span></a>
+    </div>
+  </section>
+
+  <section class="card">
     <h2>このサイトについて</h2>
     <p>よろず道具箱は、個人が運営する非公式の無料ツール集です。「調べれば分かるはずの数字を、その場で計算できるようにしたい」という考えで作っています。</p>
     <ul class="policy">
@@ -892,6 +905,6 @@ body.searching section.card.folded .fold-body{display:block}
   });
 })();
 </script>
-<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=cc8879f013" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=581a9590bd" defer></script>
 </body>
 </html>
