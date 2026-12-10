@@ -166,25 +166,25 @@ html[data-theme="andy"] .badges span.best-b{background:var(--amber);color:#03222
 <meta name="robots" content="noindex,nofollow">
 <style>
 /* よろず道具箱 共通テーマ（seo-tools/build_theme.py 生成）
-   紙の地に墨の文字。影・グラデーション・丸みを落として素朴に。
+   白・生成りの地に墨と朱。影・グラデーション・丸みを落とし、余白で静かに。
    隠しテーマ html[data-theme="andy"] には一切触らない。 */
 html:not([data-theme="andy"]){
   --navy:#2e2a24; --navy2:#211d18; --navy-2:#3a352c;
-  --amber:#b3541e; --amber-d:#8f3f0e;
-  --bg:#f7f4ec; --paper:#f7f4ec; --card:#fffdf8; --panel:#fffdf8;
-  --surface:#fffdf8; --surface-2:#f1ead9;
+  --amber:#b93a26; --amber-d:#9c2f1d;
+  --bg:#faf8f2; --paper:#faf8f2; --card:#ffffff; --panel:#ffffff;
+  --surface:#ffffff; --surface-2:#f3efe4;
   --ink:#26231f; --ink2:#4a463e; --ink-soft:#55514a; --ink-faint:#8a857a;
   --mut:#6f6a60; --muted:#6f6a60; --sub:#6f6a60;
-  --line:#ddd5c4; --soft:#f1ead9; --chip:#f1ead9;
-  --accent:#b3541e; --red:#a83a2a; --green:#3d6b35;
-  --ido-amber:#b3541e; --ido-sky:#b3541e; --ido-ink:#26231f;
-  --ido-muted:#6f6a60; --ido-line:#ddd5c4; --ido-bg:#f7f4ec;
-  --ido-card:#fffdf8; --ido-shadow:none; --ido-radius:4px;
+  --line:#e3ded2; --soft:#f3efe4; --chip:#f3efe4;
+  --accent:#b93a26; --red:#a83a2a; --green:#3d6b35;
+  --ido-amber:#b93a26; --ido-sky:#b93a26; --ido-ink:#26231f;
+  --ido-muted:#6f6a60; --ido-line:#e3ded2; --ido-bg:#faf8f2;
+  --ido-card:#ffffff; --ido-shadow:none; --ido-radius:4px;
 }
 html:not([data-theme="andy"]) body{
-  background:#f7f4ec; color:#26231f; line-height:1.75;
+  background:#faf8f2; color:#26231f; line-height:1.75;
 }
-html:not([data-theme="andy"]) ::selection{background:#e8d9b8}
+html:not([data-theme="andy"]) ::selection{background:#f0d9d2}
 
 /* 見出しは明朝で、飾りは付けない */
 html:not([data-theme="andy"]) h1,
@@ -192,29 +192,30 @@ html:not([data-theme="andy"]) h2,
 html:not([data-theme="andy"]) h3{
   font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho",
     "Yu Mincho","Noto Serif JP",serif;
-  letter-spacing:.02em; font-weight:700;
+  letter-spacing:.06em; font-weight:600;
 }
 
 /* ヘッダー: 濃紺の帯とグラデーションをやめ、地の色に文字だけ */
 html:not([data-theme="andy"]) header{
-  background:#f7f4ec !important; color:#26231f;
-  border-bottom:1px solid #ddd5c4; box-shadow:none; text-shadow:none;
+  background:#faf8f2 !important; color:#26231f;
+  border-bottom:1px solid #e3ded2; box-shadow:none; text-shadow:none;
+  padding-top:34px; padding-bottom:26px;
 }
 html:not([data-theme="andy"]) header h1{text-shadow:none}
-html:not([data-theme="andy"]) header h1 .accent{color:#8f3f0e}
+html:not([data-theme="andy"]) header h1 .accent{color:#9c2f1d}
 html:not([data-theme="andy"]) header p{color:#6f6a60; text-shadow:none; opacity:1}
 html:not([data-theme="andy"]) .sitebar,
 html:not([data-theme="andy"]) .ido-sitebar{
-  background:#f7f4ec; border-bottom:1px solid #ddd5c4;
+  background:#faf8f2; border-bottom:1px solid #e3ded2;
 }
 html:not([data-theme="andy"]) .sitebar a,
 html:not([data-theme="andy"]) .sitebar .sb-name,
 html:not([data-theme="andy"]) .ido-sitebar a{color:#26231f}
 html:not([data-theme="andy"]) .sitenav{
-  background:transparent; border-bottom:1px solid #ddd5c4;
+  background:transparent; border-bottom:1px solid #e3ded2;
 }
 html:not([data-theme="andy"]) .sitenav a{color:#4a463e}
-html:not([data-theme="andy"]) .sitenav a.cur{color:#8f3f0e}
+html:not([data-theme="andy"]) .sitenav a.cur{color:#9c2f1d}
 
 /* カード類: 影なし・角は小さく・罫は一本 */
 html:not([data-theme="andy"]) .card,
@@ -225,13 +226,13 @@ html:not([data-theme="andy"]) .plan,
 html:not([data-theme="andy"]) .example,
 html:not([data-theme="andy"]) .summary-box,
 html:not([data-theme="andy"]) .formula{
-  background:#fffdf8; border:1px solid #ddd5c4; border-radius:4px;
+  background:#ffffff; border:1px solid #e3ded2; border-radius:2px;
   box-shadow:none;
 }
 html:not([data-theme="andy"]) .tool:hover,
 html:not([data-theme="andy"]) .tool-card:hover,
 html:not([data-theme="andy"]) .entry:hover{
-  border-color:#b3541e; box-shadow:none; transform:none;
+  border-color:#b93a26; box-shadow:none; transform:none;
 }
 html:not([data-theme="andy"]) .card h2{
   border-left:none; padding-left:0; color:#26231f;
@@ -244,60 +245,60 @@ html:not([data-theme="andy"]) .btn,
 html:not([data-theme="andy"]) input,
 html:not([data-theme="andy"]) select,
 html:not([data-theme="andy"]) textarea{
-  border-radius:4px; box-shadow:none;
+  border-radius:2px; box-shadow:none;
 }
 html:not([data-theme="andy"]) input:focus,
 html:not([data-theme="andy"]) select:focus,
 html:not([data-theme="andy"]) textarea:focus{
-  outline:2px solid #b3541e; outline-offset:0; border-color:#b3541e;
+  outline:2px solid #b93a26; outline-offset:0; border-color:#b93a26;
 }
 html:not([data-theme="andy"]) .badge{border-radius:3px; font-weight:600}
-html:not([data-theme="andy"]) .chip{border-radius:4px; box-shadow:none}
+html:not([data-theme="andy"]) .chip{border-radius:2px; box-shadow:none}
 
 /* リンクと表 */
-html:not([data-theme="andy"]) a{color:#7a3c10; text-underline-offset:2px}
+html:not([data-theme="andy"]) a{color:#9c2f1d; text-underline-offset:2px}
 html:not([data-theme="andy"]) .sitenav a,
 html:not([data-theme="andy"]) .sitebar a,
 html:not([data-theme="andy"]) .tool,
 html:not([data-theme="andy"]) .entry{text-decoration:none}
-html:not([data-theme="andy"]) th{background:#f1ead9}
+html:not([data-theme="andy"]) th{background:#f3efe4}
 html:not([data-theme="andy"]) code,
-html:not([data-theme="andy"]) pre{background:#f1ead9; border-radius:3px}
-html:not([data-theme="andy"]) hr{border:none; border-top:1px solid #ddd5c4}
+html:not([data-theme="andy"]) pre{background:#f3efe4; border-radius:3px}
+html:not([data-theme="andy"]) hr{border:none; border-top:1px solid #e3ded2}
 
 /* テーマ切替スイッチも地に合わせる */
 html:not([data-theme="andy"]) .ido-theme-switch{
-  border:1px solid #ddd5c4; border-radius:4px; background:transparent;
+  border:1px solid #e3ded2; border-radius:2px; background:transparent;
 }
 html:not([data-theme="andy"]) .ido-theme-switch button{
   border-radius:3px; color:#6f6a60;
 }
 html:not([data-theme="andy"]) .ido-theme-switch button[aria-pressed="true"]{
-  background:#2e2a24; color:#f7f4ec;
+  background:#2e2a24; color:#faf8f2;
 }
 
 /* 全ツール検索（all-tools.js のUI） */
-html:not([data-theme="andy"]) .yd-at-bar{background:#f7f4ec;
-  border-bottom:1px solid #ddd5c4}
+html:not([data-theme="andy"]) .yd-at-bar{background:#faf8f2;
+  border-bottom:1px solid #e3ded2}
 html:not([data-theme="andy"]) .yd-at-btn{
-  background:transparent; color:#26231f; border:1px solid #b8ae97;
-  border-radius:4px; font-weight:600;
+  background:transparent; color:#26231f; border:1px solid #c9c2b2;
+  border-radius:2px; font-weight:600;
 }
 html:not([data-theme="andy"]) .yd-at-panel{
-  background:#fffdf8; color:#26231f; border:1px solid #b8ae97;
-  border-radius:6px; box-shadow:0 6px 24px rgba(38,35,31,.18);
+  background:#ffffff; color:#26231f; border:1px solid #c9c2b2;
+  border-radius:3px; box-shadow:0 6px 24px rgba(38,35,31,.18);
 }
 html:not([data-theme="andy"]) .yd-at-title{color:#26231f}
 html:not([data-theme="andy"]) .yd-at-search{
-  border:1px solid #b8ae97; border-radius:4px; background:#fff;
+  border:1px solid #c9c2b2; border-radius:2px; background:#fff;
 }
-html:not([data-theme="andy"]) .yd-at-corner{color:#8f3f0e}
+html:not([data-theme="andy"]) .yd-at-corner{color:#9c2f1d}
 html:not([data-theme="andy"]) .yd-at-item{color:#26231f; border-radius:3px}
-html:not([data-theme="andy"]) .yd-at-close{background:#f1ead9; border-radius:3px}
+html:not([data-theme="andy"]) .yd-at-close{background:#f3efe4; border-radius:3px}
 
 </style>
 </head>
-<body><div style="background:#2e2a24;color:#f7f4ec;padding:10px 16px;font-size:13.5px;line-height:1.6">デザインサンプルです（電気代ツールの複製に新テーマを当てたもの）。本番ページはまだ変えていません。<a href="https://yorozu-dougubako.github.io/money-tools/denki.html" style="color:#e8d9b8">元のページと見比べる</a></div>
+<body><div style="background:#1f1d1a;color:#faf8f2;padding:10px 16px;font-size:13.5px;line-height:1.6">デザインサンプルです（電気代ツールの複製に新テーマを当てたもの）。本番ページはまだ変えていません。<a href="https://yorozu-dougubako.github.io/money-tools/denki.html" style="color:#f0d9d2">元のページと見比べる</a></div>
 <div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">お金計算ツール集</a><a href="index.html">トップへ戻る</a><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></div></div>
 
 <header>
