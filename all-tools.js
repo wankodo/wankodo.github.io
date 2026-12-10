@@ -11,7 +11,7 @@ try{
   else{fetch("https://yorozu-counter.wankodo01.workers.dev/hit",{method:"POST",headers:{"Content-Type":"application/json"},body:ydHit,keepalive:true}).catch(function(){});}
  }
 }catch(e){}
-var TOOLS=null,COUNT=518,DATA_URL="https://yorozu-dougubako.github.io/all-tools-data.js?v=d52ec2172c",loading=false,loadFailed=false;
+var TOOLS=null,COUNT=527,DATA_URL="https://yorozu-dougubako.github.io/all-tools-data.js?v=92b2eb646f",loading=false,loadFailed=false;
 var css=".yd-at-btn{font:inherit;font-size:13px;font-weight:700;color:#12283f;background:#f2a81d;border:0;border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap}"
 +".yd-at-btn:hover{background:#ffc14d}"
 +".yd-at-bar{background:#12283f;padding:7px 12px;display:flex;justify-content:flex-end}"
