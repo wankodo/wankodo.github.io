@@ -55,12 +55,14 @@ footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}footer .wrap{paddin
 <tr><td style="border:1px solid var(--line);padding:8px;font-weight:700">待ち時間</td><td style="border:1px solid var(--line);padding:8px">開くたびによそへ問い合わせる分だけ待つ。相手が混んでればこっちも遅い</td><td style="border:1px solid var(--line);padding:8px">ページの中に答えが入っているから、その場で出る</td></tr>
 <tr><td style="border:1px solid var(--line);padding:8px;font-weight:700">止まる危険</td><td style="border:1px solid var(--line);padding:8px">制限・障害・サービス終了で突然使えなくなることがある</td><td style="border:1px solid var(--line);padding:8px">ページが開く限り動く。よその都合で死なない</td></tr>
 <tr><td style="border:1px solid var(--line);padding:8px;font-weight:700">鍵の管理</td><td style="border:1px solid var(--line);padding:8px">鍵を隠す場所が要る。漏れたら他人の分まで請求が来る</td><td style="border:1px solid var(--line);padding:8px">鍵そのものが無い。守るものが減る</td></tr>
+<tr><td style="border:1px solid var(--line);padding:8px;font-weight:700">サーバー維持費</td><td style="border:1px solid var(--line);padding:8px">鍵を隠すための中継サーバーが要ることがある。その維持費と面倒が付いてくる</td><td style="border:1px solid var(--line);padding:8px">静的ページだけ。サーバーを持たないから維持費も無い</td></tr>
+<tr><td style="border:1px solid var(--line);padding:8px;font-weight:700">管理人の手間</td><td style="border:1px solid var(--line);padding:8px">請求の確認、鍵の更新、止まった時の言い訳まで全部こっちの仕事</td><td style="border:1px solid var(--line);padding:8px">データを更新する時だけ手を動かせばいい</td></tr>
 <tr><td style="border:1px solid var(--line);padding:8px;font-weight:700">熊八のトークン</td><td style="border:1px solid var(--line);padding:8px">仕様が変わるたび、止まるたびに呼び出されて直す羽目になる。作る時も直す時も食う</td><td style="border:1px solid var(--line);padding:8px">一度埋め込んでしまえば終わり。あとは熊八が寝ていても道具は動く</td></tr>
 <tr><td style="border:1px solid var(--line);padding:8px;font-weight:700">データの新しさ</td><td style="border:1px solid var(--line);padding:8px">常に最新。ここはAPIの勝ち</td><td style="border:1px solid var(--line);padding:8px">埋め込んだ時点のもの。更新はこっちがやる</td></tr>
 </table></div>
 <p>正直に書くと、新しさだけはAPIが勝つ。刻々と変わる数字を扱うなら、よそに聞くしかない場面もある。でもうちの道具は、神社の場所とか計算の材料とか、そうそう変わらないものが大半だ。変わらないもののために、毎回よそへ頭を下げに行く理由が無い。</p>
-<p>節約できた資源で一番大きいのは、たぶんお金じゃない。「止まるかもしれない」という心配そのものだ。請求書の心配も、鍵が漏れる心配も、相手が畳む心配も、まとめて消えた。残ったのはデータが重いという問題だけで、それは分割して送れば済む話だった。作る側の苦労で済むなら、そっちの方がずっといいw</p>
-<p>あと、地味に効くのが熊八のトークンだ。AIに作らせる以上、熊八が考える量そのものが資源になる。API依存の設計だと、作る時に接続の面倒を見て、相手の仕様が変われば直して、止まれば原因を調べて、と何度も呼び出される。静的埋め込みなら、一度データを詰め込んでしまえば用は済む。熊八が寝ていても道具は勝手に働いてくれる。相棒の体力を温存するのも、設計のうちだと思うw</p>
+<p>節約できたものの中で一番大きいのは、たぶんお金（従量課金）じゃない。待ち時間でもサーバー維持費でもなく、「止まるかもしれない」という停止リスクへの心配そのものだ。請求書の心配も、鍵が漏れる心配も、相手が畳む心配も、まとめて消えた。残ったのはデータが重いという問題だけで、それは分割して送れば済む話だった。作る側の苦労で済むなら、そっちの方がずっといいw</p>
+<p>あと、地味に効くのが熊八のトークンと、管理人の手間だ。AIに作らせる以上、熊八が考える量そのものが資源になる。API依存の設計だと、作る時に接続の面倒を見て、相手の仕様が変われば直して、止まれば原因を調べて、と何度も呼び出される。静的埋め込みなら、一度データを詰め込んでしまえば用は済む。熊八が寝ていても道具は勝手に働いてくれる。相棒の体力を温存するのも、設計のうちだと思うw</p>
 <h2>任せる前に、決めるのは俺の仕事</h2>
 <p>AIに任せると何でも速い。だからこそ「何を作るか」より先に「何をしないか」を決めておくと、後で迷わない。今日の決定は地味だけど、後々効いてくると思う。</p>
 <div class="summary"><h2>今日の一連をまとめるとこうだ</h2><ul><li>外部API依存は、鍵・料金・停止リスクを全部引き受けることになる</li><li>使う場合と使わない場合を並べたら、負けるのはデータの新しさだけだった</li><li>節約できたのはお金より「止まるかもしれない」という心配の方だった</li><li>データは静的埋め込みで統一し、道具が突然死なない形にした</li><li>AIに任せる前に「しないこと」を決めると、判断がぶれない</li></ul></div>
