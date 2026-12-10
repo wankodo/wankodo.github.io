@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
 /* タイトル背景に薬箱の画像（title-bg.webp）を敷く。暗幕グラデーションで文字の可読性を確保 */
-header{position:relative;background:linear-gradient(90deg,rgba(10,20,34,.88) 0%,rgba(10,20,34,.78) 42%,rgba(10,20,34,.55) 74%,rgba(10,20,34,.62) 100%),url('title-bg.webp') center 58%/cover no-repeat,linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:58px 16px 50px;text-align:center}
+header{position:relative;background:linear-gradient(90deg,rgba(10,20,34,.88) 0%,rgba(10,20,34,.78) 42%,rgba(10,20,34,.55) 74%,rgba(10,20,34,.62) 100%),url('title-bg-1920.webp') center 58%/cover no-repeat,linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:58px 16px 50px;text-align:center}
 .ido-theme-switch{position:relative;z-index:1;display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.07);flex:none}
 .ido-theme-switch button{border:0;border-radius:999px;padding:6px 13px;background:transparent;box-shadow:none;color:#cfe2f3;font:inherit;font-size:12.5px;font-weight:800;line-height:1.25;cursor:pointer}
 .ido-theme-switch button[aria-pressed="true"]{background:linear-gradient(180deg,#ffc44d,var(--amber));color:#14273c}
@@ -38,7 +38,7 @@ html[data-theme="andy"] .search{background-color:#0a1a29;color:#d8f1f6;border-co
 header h1{margin:0 0 10px;font-size:30px;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 header h1 .accent{color:var(--amber)}
 header p{margin:0 auto;max-width:720px;font-size:14.5px;opacity:.95;text-shadow:0 1px 10px rgba(0,0,0,.65)}
-@media (max-width:640px){header{background:linear-gradient(90deg,rgba(10,20,34,.90) 0%,rgba(10,20,34,.80) 55%,rgba(10,20,34,.62) 100%),url('title-bg.webp') 80% 58%/cover no-repeat,linear-gradient(135deg,var(--navy),var(--navy2))}}
+@media (max-width:640px){header{background:linear-gradient(90deg,rgba(10,20,34,.90) 0%,rgba(10,20,34,.80) 55%,rgba(10,20,34,.62) 100%),url('title-bg-960.webp') 80% 58%/cover no-repeat,linear-gradient(135deg,var(--navy),var(--navy2))}}
 /* HUDテーマ（data-theme="andy"）では写真を出さず、従来のグラデーションに戻す */
 html[data-theme="andy"] header{background:linear-gradient(135deg,var(--navy),var(--navy2))}
 html[data-theme="andy"] header h1,html[data-theme="andy"] header p{text-shadow:none}
@@ -83,6 +83,8 @@ body.searching section.card.folded .fold-body{display:block}
 .privacy-policy h2{font-size:16px;margin:0 0 6px;}
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
+<!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<!-- yd-title-bg --><link rel="preload" as="image" href="title-bg-1920.webp" media="(min-width:641px)"><link rel="preload" as="image" href="title-bg-960.webp" media="(max-width:640px)">
 </head>
 <body>
 <header>
@@ -761,7 +763,7 @@ body.searching section.card.folded .fold-body{display:block}
   });
 })();
 </script>
-<script src="kumagames.js"></script>
+<script src="kumagames.js" defer></script>
 <div class="pp-overlay" data-pp-overlay>
   <div class="pp-dialog privacy-policy" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
     <div class="pp-scroll">
@@ -781,7 +783,7 @@ body.searching section.card.folded .fold-body{display:block}
     </div>
   </div>
 </div>
-<script src="policy-snippet.js"></script>
+<script src="policy-snippet.js" defer></script>
 <script>
 (function(){
   var btns=document.querySelectorAll("[data-ido-theme]");
@@ -846,6 +848,6 @@ body.searching section.card.folded .fold-body{display:block}
   });
 })();
 </script>
-<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=6b55f39088" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=d52ec2172c" defer></script>
 </body>
 </html>
