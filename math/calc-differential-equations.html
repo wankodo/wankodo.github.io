@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>微分方程式の基礎 計算機｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="y'＝k・y 型（変数分離形）の微分方程式を、変数分離から初期条件まで手順つきで解く無料の計算機です。半減期・倍加時間も表示。微分方程式の基礎の解説記事つき。">
+<meta name="description" content="y'=k・y型で、kと初期値y(0)と時刻tを入れる。解の式とその時刻の値、半減期や倍加時間まで出る。kの符号を間違えると増減が逆になるので、そこだけ注意。kが負なら半減期、正なら倍加時間が意味を持つ。符号で読む量が切り替わる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="微分方程式の基礎 計算機｜数学ツール集">
-<meta property="og:description" content="y'＝k・y 型の微分方程式を手順つきで解き、半減期・倍加時間も表示します。">
+<meta property="og:description" content="y'=k・y型で、kと初期値y(0)と時刻tを入れる。解の式とその時刻の値、半減期や倍加時間まで出る。kの符号を間違えると増減が逆になるので、そこだけ注意。kが負なら半減期、正なら倍加時間が意味を持つ。符号で読む量が切り替わる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/calc-differential-equations.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/calc-differential-equations.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -131,7 +131,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"微分方程式の基礎 計算機","url":"https://yorozu-dougubako.github.io/math/calc-differential-equations.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"y'＝k・y 型（変数分離形）の微分方程式を、変数分離から初期条件まで手順つきで解く無料の計算機です。半減期・倍加時間も表示。微分方程式の基礎の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"微分方程式の基礎 計算機","url":"https://yorozu-dougubako.github.io/math/calc-differential-equations.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"y'=k・y型で、kと初期値y(0)と時刻tを入れる。解の式とその時刻の値、半減期や倍加時間まで出る。kの符号を間違えると増減が逆になるので、そこだけ注意。kが負なら半減期、正なら倍加時間が意味を持つ。符号で読む量が切り替わる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -192,7 +192,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">入力欄の意味と押す順番（微分方程式の基礎）</summary>
-<p style="line-height:1.8;margin:10px 0;">微分方程式の基礎の入力は「k ― 比例定数（増える場合は正、減る場合は負）」、「初期値 y(0) ― 時刻0での y の値」、「時刻 t ― y の値を知りたい時刻」が中心です。入力欄は「k ― 比例定数（増える場合は正、減る場合は負）」、「初期値 y(0) ― 時刻0での y の値」、「時刻 t ― y の値を知りたい時刻」で、ラベルに書かれた量の対応をそのまま守ることが正確な結果への近道です。値を入れたら「微分方程式を解く」を押し、出てきた結果が求めていた量かどうか、見出しの「y'＝k・y の形を入れると、解と時刻 t での値を計算します」と照らして読み取ってください。</p>
+<p style="line-height:1.8;margin:10px 0;">k、初期値y(0)、時刻tの3つを入れる。kの符号で増えるか減るかが決まり、半減期か倍加時間かも切り替わる。まずkを正と負で入れ替えて、解の形の違いを見てほしい。</p>
 <p style="line-height:1.8;margin:10px 0;">結果の読み方で迷ったら、解説記事側の例題と見比べる手があります。同じ種類の値を「k ― 比例定数（増える場合は正、減る場合は負）」、「初期値 y(0) ― 時刻0での y の値」、「時刻 t ― y の値を知りたい時刻」へ入れれば、微分方程式の基礎の手計算と計算機の出力がどう対応するか確かめられます。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

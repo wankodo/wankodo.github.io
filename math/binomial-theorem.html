@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>二項定理の公式と係数の求め方・例題｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="(a+b)ⁿの展開で必要な項の係数を、二項定理の公式から直接求める方法を解説します。二項分布や複利の近似へのつながりも例題とともに紹介します。対応する計算機つきで、手順をその場で試せます。">
+<meta name="description" content="(a+b)ⁿを全部開く必要はない。欲しい項の係数だけ二項定理で抜き取る、その一点に絞った。複利の近似や二項分布へ話が伸びていく先も見える。パスカルの三角形の行が、そのまま係数の並びになる理由も同じ話だ。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="二項定理の公式と係数の求め方・例題｜数学ツール集">
-<meta property="og:description" content="(a+b)ⁿの展開で必要な項の係数を、二項定理の公式から直接求める方法を解説します。二項分布や複利の近似へのつながりも例題とともに紹介します。対応する計算機つきで、手順をその場で試せます。">
+<meta property="og:description" content="(a+b)ⁿを全部開く必要はない。欲しい項の係数だけ二項定理で抜き取る、その一点に絞った。複利の近似や二項分布へ話が伸びていく先も見える。パスカルの三角形の行が、そのまま係数の並びになる理由も同じ話だ。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/binomial-theorem.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/binomial-theorem.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"二項定理の公式と係数の求め方・例題","url":"https://yorozu-dougubako.github.io/math/binomial-theorem.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/binomial-theorem.html","description":"(a+b)ⁿの展開で必要な項の係数を、二項定理の公式から直接求める方法を解説します。二項分布や複利の近似へのつながりも例題とともに紹介します。対応する計算機つきで、手順をその場で試せます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"二項定理の公式と係数の求め方・例題","url":"https://yorozu-dougubako.github.io/math/binomial-theorem.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/binomial-theorem.html","description":"(a+b)ⁿを全部開く必要はない。欲しい項の係数だけ二項定理で抜き取る、その一点に絞った。複利の近似や二項分布へ話が伸びていく先も見える。パスカルの三角形の行が、そのまま係数の並びになる理由も同じ話だ。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -158,7 +158,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">この二項定理のページ、どこから読むか</summary>
-<p style="line-height:1.8;margin:10px 0;">時間がないときは「例題」だけ先に眺めても構いません。ただし二項定理の例題は「問題：(x ＋ 2) 4 の展開で、x 2 の係数を求めよ」という設定なので、設定が自分の問題と違う場合は「どんな問題に使うか」へ戻って「(x ＋ 2) 4 の展開で、特定の項（例：x 2 の項）の係数を求める問題」、「展開した式全体を書き出す問題」との距離を測り直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">二項定理の使い所は、展開全体ではなく特定の項の係数だけ欲しいときだ。何番目の項か数える所で指数がずれるミスが多い。</p>
 <p style="line-height:1.8;margin:10px 0;">例題は答えだけ追わず、「何を求めるか確認する」、「一般項 n C k a n−k b k を書く」、「特定の項なら、a の指数から k を決める」の各段が例題のどの行に対応するか指でなぞるつもりで読んでください。二項定理の手順と具体例が結び付くと、数字が変わった問題にもそのまま応用できます。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

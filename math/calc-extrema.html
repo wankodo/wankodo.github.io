@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>増減表と極値 計算機｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="三次関数の係数を入れると、導関数 f'(x)＝0 の解と区間ごとの符号・増減、極大値・極小値を手順つきで計算する無料の計算機です。増減表と極値の解説記事つき。">
+<meta name="description" content="三次関数の係数を入れると、f'(x)=0の解、区間ごとの符号と増減、極大値・極小値が出る。係数は分数でもよい。山と谷が消える条件を係数で探る遊び方もできる。判別式が負になると極値が消えて単調になる、その境目も係数で探れる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="増減表と極値 計算機｜数学ツール集">
-<meta property="og:description" content="三次関数の増減と極大値・極小値を、微分の手順つきで計算します。">
+<meta property="og:description" content="三次関数の係数を入れると、f'(x)=0の解、区間ごとの符号と増減、極大値・極小値が出る。係数は分数でもよい。山と谷が消える条件を係数で探る遊び方もできる。判別式が負になると極値が消えて単調になる、その境目も係数で探れる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/calc-extrema.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/calc-extrema.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -131,7 +131,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"増減表と極値 計算機","url":"https://yorozu-dougubako.github.io/math/calc-extrema.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"三次関数の係数を入れると、導関数 f'(x)＝0 の解と区間ごとの符号・増減、極大値・極小値を手順つきで計算する無料の計算機です。増減表と極値の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"増減表と極値 計算機","url":"https://yorozu-dougubako.github.io/math/calc-extrema.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"三次関数の係数を入れると、f'(x)=0の解、区間ごとの符号と増減、極大値・極小値が出る。係数は分数でもよい。山と谷が消える条件を係数で探る遊び方もできる。判別式が負になると極値が消えて単調になる、その境目も係数で探れる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -196,7 +196,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">この計算機の操作の流れ――増減表と極値</summary>
-<p style="line-height:1.8;margin:10px 0;">まず「三次関数の係数を入れると、増減と極値を計算します」という見出しで、この計算機が何を出すのかを確認してください。次に「a（x³ の係数） ― 0以外の数（分数も可）」、「b（x² の係数） ― 分数も可」、「c（x の係数） ― 分数も可」、「d（定数項） ― 分数も可」へ値を入れ、「増減と極値を計算する」で実行します。結果だけでなく手順も表示される場合は、答えの行だけでなく途中の行も読み材料になります。</p>
+<p style="line-height:1.8;margin:10px 0;">三次関数の係数4つを入れる。導関数の解の有無で極値が出るかどうかが決まるので、係数を少しずつ動かして山と谷が消える境目を探すと、増減表の意味が腹落ちする。</p>
 <p style="line-height:1.8;margin:10px 0;">入力欄の近くには「三次関数 f(x) ＝ ax 3 ＋ bx 2 ＋ cx ＋ d （a ≠ 0）の係数を入れてください」という案内も置かれています。小数や分数の入力可否、値の範囲といった細部はその案内が正です。増減表と極値で思った結果が出ないときは、まず案内の条件と入力値が合っているか見直してください。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

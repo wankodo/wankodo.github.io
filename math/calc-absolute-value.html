@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>絶対値を含む方程式・不等式 計算機｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="絶対値を含む方程式・不等式の計算機です。中心 a と右辺 b、方程式・不等式の種類を入れると、a からの距離として読む手順つきで計算します。解がない場合やすべての実数になる場合の判定も表示します。絶対値を含む方程式・不等式の解説記事つき。">
+<meta name="description" content="中心aと右辺b、＝・＜・＞のどれかを入れれば答えが出る。bが負で解なしになる場合や、全部の実数が解になる場合も隠さず表示するので、宿題の答え合わせで「なんで空っぽなの」と止まらなくて済む。不等号の向きとbの符号の組み合わせで、答えの形が4通りに分かれる所が見どころだ。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="絶対値を含む方程式・不等式 計算機｜数学ツール集">
-<meta property="og:description" content="|x−a|＝b、|x−a|＜b、|x−a|＞b を解く無料の計算機です。手順つきで解を表示します。">
+<meta property="og:description" content="中心aと右辺b、＝・＜・＞のどれかを入れれば答えが出る。bが負で解なしになる場合や、全部の実数が解になる場合も隠さず表示するので、宿題の答え合わせで「なんで空っぽなの」と止まらなくて済む。不等号の向きとbの符号の組み合わせで、答えの形が4通りに分かれる所が見どころだ。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/calc-absolute-value.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/calc-absolute-value.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"絶対値を含む方程式・不等式 計算機","url":"https://yorozu-dougubako.github.io/math/calc-absolute-value.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","description":"絶対値を含む方程式・不等式の計算機です。中心 a と右辺 b、方程式・不等式の種類を入れると、a からの距離として読む手順つきで計算します。解がない場合やすべての実数になる場合の判定も表示します。絶対値を含む方程式・不等式の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"絶対値を含む方程式・不等式 計算機","url":"https://yorozu-dougubako.github.io/math/calc-absolute-value.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","description":"中心aと右辺b、＝・＜・＞のどれかを入れれば答えが出る。bが負で解なしになる場合や、全部の実数が解になる場合も隠さず表示するので、宿題の答え合わせで「なんで空っぽなの」と止まらなくて済む。不等号の向きとbの符号の組み合わせで、答えの形が4通りに分かれる所が見どころだ。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -157,7 +157,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">絶対値を含む方程式・不等式：まず何を入れるか</summary>
-<p style="line-height:1.8;margin:10px 0;">絶対値を含む方程式・不等式の入力は「a（中心の値） 小数可」、「b（右辺の値） 小数可」、「種類 方程式か不等式か」が中心です。モードや種類の選択肢には「方程式 |x − a| ＝ b」、「不等式 |x − a| ＜ b」、「不等式 |x − a| ＞ b」があり、選んだものによって入力欄の意味や計算の進み方が変わります。値を入れたら「計算する」を押し、出てきた結果が求めていた量かどうか、見出しの「|x − a| ＝ b、|x − a| ＜ b、|x − a| ＞ b を解きます」と照らして読み取ってください。</p>
+<p style="line-height:1.8;margin:10px 0;">中心a、右辺b、種類の3つを入れる。bが負の場合の解なしや、全ての実数が解になる場合も表示されるので、答えが空になる理由をその場で確かめられる。</p>
 <p style="line-height:1.8;margin:10px 0;">結果の読み方で迷ったら、解説記事側の例題と見比べる手があります。同じ種類の値を「a（中心の値） 小数可」、「b（右辺の値） 小数可」、「種類 方程式か不等式か」へ入れれば、絶対値を含む方程式・不等式の手計算と計算機の出力がどう対応するか確かめられます。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

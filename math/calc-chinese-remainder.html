@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中国剰余定理 計算機｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="中国剰余定理の計算機です。連立合同式 x≡a1 (mod m1)、x≡a2 (mod m2)、任意で3つ目までを入れると、逐次合成の手順つきで解 x≡X (mod M) を計算します。解がない場合の判定も表示します。中国剰余定理の解説記事つき。">
+<meta name="description" content="x≡a1 (mod m1)形式の条件を2つ、必要なら3つ目まで入れると、合成した解x≡X (mod M)が出る。条件同士が噛み合わず解なし、という判定も出る。法同士が互いに素でない条件を入れると、解なし判定の働きがよく分かる。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="中国剰余定理 計算機｜数学ツール集">
-<meta property="og:description" content="連立合同式を中国剰余定理で解く無料の計算機です。手順つきで x≡X (mod M) を表示します。">
+<meta property="og:description" content="x≡a1 (mod m1)形式の条件を2つ、必要なら3つ目まで入れると、合成した解x≡X (mod M)が出る。条件同士が噛み合わず解なし、という判定も出る。法同士が互いに素でない条件を入れると、解なし判定の働きがよく分かる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/calc-chinese-remainder.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/calc-chinese-remainder.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"中国剰余定理 計算機","url":"https://yorozu-dougubako.github.io/math/calc-chinese-remainder.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","description":"中国剰余定理の計算機です。連立合同式 x≡a1 (mod m1)、x≡a2 (mod m2)、任意で3つ目までを入れると、逐次合成の手順つきで解 x≡X (mod M) を計算します。解がない場合の判定も表示します。中国剰余定理の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"中国剰余定理 計算機","url":"https://yorozu-dougubako.github.io/math/calc-chinese-remainder.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","description":"x≡a1 (mod m1)形式の条件を2つ、必要なら3つ目まで入れると、合成した解x≡X (mod M)が出る。条件同士が噛み合わず解なし、という判定も出る。法同士が互いに素でない条件を入れると、解なし判定の働きがよく分かる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -160,7 +160,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">中国剰余定理計算機の使い方</summary>
-<p style="line-height:1.8;margin:10px 0;">操作の流れは、値の用意、「a 1 （1つ目の余り） 整数」、「m 1 （1つ目の法） 2以上の整数」、「a 2 （2つ目の余り） 整数」、「m 2 （2つ目の法） 2以上の整数」、「a 3 （3つ目の余り） 整数、空欄でも可（m 3 とセットで）」への入力、「計算する」の実行、結果の確認、の四段です。中国剰余定理では最初の「値の用意」で量の対応を間違えると後段すべてがずれるので、入力前の照合に一番時間をかける価値があります。</p>
+<p style="line-height:1.8;margin:10px 0;">条件を2つ、必要なら3つ目まで入れる。合成した解と、解なしの判定が出る。法を入れ替えても同じ解になるか試すと、合成の仕組みが見えてくる。</p>
 <p style="line-height:1.8;margin:10px 0;">入力欄の近くには「余り a 1 と法 m 1 、余り a 2 と法 m 2 （すべて整数、法は2以上）を入れてください」という案内も置かれています。結果を読むときは、数値だけでなく符号や単位、個数のような付随情報まで含めて受け取ってください。中国剰余定理ではその付随情報こそが答えの意味を決めることがあります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
