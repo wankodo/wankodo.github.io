@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>try{var _t=localStorage.getItem("ido_theme_v1");if(_t==="andy"||_t==="kuma")document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>［デザインサンプル］電気代 比較・試算ツール｜お金計算ツール集</title>
+<meta name="description" content="電気代の請求書を見て「高いな」と思ったら。契約アンペアと月の使用量から、大手電力会社の従量電灯プランを公式料金表の単価で安い順に並べます。">
+<link rel="icon" type="image/svg+xml" href="favicon-denki.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="お金計算ツール集">
+<meta property="og:title" content="電気代 比較・試算ツール｜お金計算ツール集">
+<meta property="og:description" content="電気代の請求書を見て「高いな」と思ったら。契約アンペアと月の使用量から、大手電力会社の従量電灯プランを公式料金表の単価で安い順に並べます。">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/money-tools/denki.html">
+
+<meta property="og:image" content="https://yorozu-dougubako.github.io/money-tools/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/money-tools/ogp.png">
+<style>
+:root{
+  --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
+  --bg:#f4f2ec; --card:#ffffff; --ink:#1d2733; --mut:#68707c;
+  --line:#ddd6c8; --red:#b03a2e; --green:#1e7d46; --soft:#fdf6e0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--amber)}
+header .wrap{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:24px;letter-spacing:.04em}
+header h1 .accent{color:var(--amber)}
+header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(18,40,63,.06)}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--navy);border-left:5px solid var(--amber);padding-left:9px}
+.note{font-size:12.5px;color:var(--mut)}
+label.flabel{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 3px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;background:#e9e4d8;border:1px solid var(--line);border-radius:8px;padding:10px 8px;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--navy);color:#fff;font-weight:700;border-color:var(--navy)}
+input[type="number"]{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input[type="number"]:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+input[type="text"]{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input[type="text"]:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+select{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+select:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+select:disabled{background:#e9e4d8;color:var(--mut)}
+.addr-grid{display:flex;gap:10px;flex-wrap:wrap}
+.addr-grid .ag-zip{flex:1 1 150px}
+.addr-grid .ag-pref{flex:1 1 150px}
+.addr-grid .ag-city{flex:1 1 170px}
+.btn-clear{margin-top:12px;background:#e9e4d8;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.area-status{font-size:13.5px;background:var(--soft);border-radius:6px;padding:7px 10px;margin:8px 0}
+.plan{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;background:#fff}
+.plan .phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.plan .brand{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.05em}
+.plan .pname{font-size:17px;font-weight:800;color:var(--navy)}
+.plan .price{text-align:right}
+.plan .price .yen{font-size:26px;font-weight:800;color:var(--amber-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .price .per{font-size:12px;color:var(--mut)}
+.plan .breakdown{font-size:13px;color:var(--ink);background:var(--soft);border-radius:6px;padding:6px 10px;margin:8px 0}
+.plan .tiers{font-size:12.5px;color:var(--ink);margin:4px 0}
+.plan .meta{font-size:13px;color:var(--mut)}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 2px}
+.badges span{font-size:11.5px;background:#eef3f8;color:var(--navy);border:1px solid #cfdce8;border-radius:20px;padding:2px 9px}
+.badges span.best{background:#e5f3ea;color:var(--green);border-color:#bfe0cc;font-weight:700}
+.plan .pnote{font-size:12.5px;color:var(--mut);margin-top:6px}
+.count{font-size:15px;font-weight:700;color:var(--navy);margin:2px 0 6px}
+footer{margin:26px 0 40px}
+footer .card{font-size:12.5px;color:var(--mut)}
+.credit{text-align:center;color:var(--mut);font-size:12px;margin:10px 0 30px}
+.hidden{display:none}
+a{color:var(--navy)}
+ul.facts{margin:6px 0;padding-left:20px}
+ul.facts li{margin:5px 0;font-size:14px}
+.sitebar{background:var(--navy2);border-bottom:2px solid var(--amber)}
+.sitebar .sb-in{max-width:980px;margin:0 auto;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sitebar a{color:#fff;text-decoration:none;font-size:13px}
+.sitebar a:hover{color:var(--amber)}
+.sitebar .sb-name{font-weight:700;letter-spacing:.03em}
+</style>
+<style id="hud-theme-style">
+/* ===== DEF/HUD テーマ切替（共通） ===== */
+.ido-theme-switch{position:relative;z-index:1;display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.07);flex:none}
+.ido-theme-switch button{border:0;border-radius:999px;padding:6px 13px;background:transparent;box-shadow:none;color:#cfe2f3;font:inherit;font-size:12.5px;font-weight:800;line-height:1.25;cursor:pointer}
+.ido-theme-switch button[aria-pressed="true"]{background:linear-gradient(180deg,#ffc44d,var(--amber));color:#14273c}
+html[data-theme="andy"] .ido-theme-switch button[aria-pressed="true"]{background:linear-gradient(180deg,#8ff2ff,#46d9ec);color:#03222e;box-shadow:0 0 16px rgba(70,217,236,.55)}
+:root[data-theme="andy"]{color-scheme:dark;--navy:#1d4568;--navy2:#02070d;--amber:#46d9ec;--amber-d:#8ff2ff;--bg:#04090f;--card:#081623;--ink:#d8f1f6;--mut:#a9c9d9;--line:rgba(110,205,230,.32);--red:#ff6b61;--green:#3ddc97;--soft:rgba(70,217,236,.10);--good:#3ddc97;--bad:#ff6b61;--sat:#7cc7ff;--sun:#ff6b61}
+html[data-theme="andy"]{background:#04090f}
+html[data-theme="andy"] body{background:radial-gradient(900px 480px at 85% -120px,rgba(70,217,236,.13),rgba(70,217,236,0) 60%),repeating-linear-gradient(0deg,rgba(140,230,255,.022) 0 1px,transparent 1px 4px),linear-gradient(rgba(110,205,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(110,205,230,.045) 1px,transparent 1px),linear-gradient(180deg,#030a12,#04090f);background-size:auto,auto,52px 52px,52px 52px,auto}
+html[data-theme="andy"] a{color:#ffcf4d}
+html[data-theme="andy"] .sitebar a{color:#fff}
+/* 濃色文字（--navy）を担う見出し・数値類は明色に固定 */
+html[data-theme="andy"] :is(.card h2,.card h3,.tool-card h2,.today .word,.today.word,.result .word,.sumcard .val,.sumcard.white.val,.count,.date-line,.plan .pname,.plan.pname,.pname .pn,.prod .pname,.prod h4,.vs h3,.total3 h3,.bar-row .b-lab,.bar-row .bar-head .cat,.penline .amt,.bd-fixed,.stone .sname,.plabel,details summary,.adv-row .a-lab,.cal-title,.compat .ctext,.detail-rk,.detail-word,.dir-cell .d-dir,.dir-cell .d-star,.dnav .dlabel,.fortune-name,.grade,.kv dt,.lp-line .lp b,.person h3,.pos-name,.rank .bt,.read-head .pname,.result-word,.rname,.star-row .s-lab,.star-row .s-name,.sumline b){color:#d8f1f6}
+/* 白・淡色の面は背景と文字色をセットでダークパネル化 */
+html[data-theme="andy"] :is(.suggest,.chip,.plan,.rank li,.dir-cell,.hexbox.sub,.result .action,.checks label,.badges span,.rank-num,.prod .cond,.prod .nodatabox,.chips button,.tabs button,.cal-nav button,.btn-ghost,.btn.ghost,.presets button,.lp-line .lp,button.dbtn,.plan.dim){background:#0a1e30;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .btn-del{background:#0a1e30;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .btn-clear{background:#0a1e30;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] select:disabled{background:#0a1e30;color:#a9c9d9}
+html[data-theme="andy"] .sumcard.white{background:#0a1e30;color:#d8f1f6}
+html[data-theme="andy"] .seg button{background:#0a1e30;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .seg button.active{background:#1d4568;color:#fff}
+html[data-theme="andy"] :is(th,table.anchors th){background:#0d2a42;color:#d8f1f6}
+html[data-theme="andy"] table.cal td{background:#0a1e30;color:#d8f1f6}
+html[data-theme="andy"] table.cal td.empty{background:#060f18;color:#a9c9d9}
+html[data-theme="andy"] tr.total td{background:rgba(70,217,236,.12)}
+html[data-theme="andy"] :is(.bar-track,.bar-row .b-track){background:rgba(110,205,230,.15)}
+html[data-theme="andy"] :is(.warn,.sumcard.alert,.chip.unknown){background:rgba(255,82,82,.13)}
+html[data-theme="andy"] :is(.total3 .plan.win,.vs .side.win){background:rgba(61,220,151,.12)}
+html[data-theme="andy"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),html[data-theme="andy"] select,html[data-theme="andy"] textarea{background-color:#0a1a29;color:#d8f1f6;border-color:rgba(110,205,230,.42)}
+/* アンバー地に白文字だったバッジ類は濃色文字に */
+html[data-theme="andy"] :is(.badge,.best-b,.birthday-banner,.rank-num.top,.chip.active,button.draw,.mini.kyo,.mini.kichi){color:#03222e}
+html[data-theme="andy"] .rank-num.top{background:var(--amber)}
+/* サイコロの目は白いままにする */
+html[data-theme="andy"] .die{background:#eef3f8;color:#1d2733}
+/* 色付きバッジ変種は白文字に戻す／淡色バッジ変種はダーク化する */
+html[data-theme="andy"] :is(.badge.badge-ins,.badge.badge-uranai,.badge.badge-mob,.badge.na,.badge.agency){color:#fff}
+html[data-theme="andy"] .badge.mid{background:#6b6557;color:#fff}
+html[data-theme="andy"] .badge.t1{background:rgba(255,82,82,.16);color:#ff9d94;border-color:rgba(255,82,82,.4)}
+html[data-theme="andy"] .badge.t2{background:#0d2a42;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .badge.t3{background:rgba(61,220,151,.14);color:#3ddc97;border-color:rgba(61,220,151,.4)}
+html[data-theme="andy"] .badges span.best-b{background:var(--amber);color:#03222e}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://yorozu-dougubako.github.io/money-tools/denki.html",
+  "name": "電気代 比較・試算ツール",
+  "description": "電気代の請求書を見て「高いな」と思ったら。契約アンペアと月の使用量から、大手電力会社の従量電灯プランを公式料金表の単価で安い順に並べます。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Webブラウザ",
+  "inLanguage": "ja",
+  "isFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://yorozu-dougubako.github.io/money-tools/",
+    "name": "お金計算ツール集"
+  }
+}
+</script>
+
+<style>
+/* プライバシーポリシー（共通・移動サイトと同一文面/同一流儀） */
+.pp-footer{text-align:center;margin:1rem 0 0;}
+.pp-link{background:none;border:0;padding:10px 14px;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;cursor:pointer;}
+.pp-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,18,30,.55);}
+.pp-overlay.open{display:flex;}
+.pp-dialog{width:100%;max-width:640px;max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d7dee6;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);color:#1c2b3a;text-align:left;}
+.pp-scroll{overflow-y:auto;padding:22px 22px 8px;-webkit-overflow-scrolling:touch;}
+.pp-actions{border-top:1px solid #d7dee6;padding:12px 22px 14px;}
+.pp-btn-row{display:flex;gap:10px;}
+.pp-close-btn{flex:1;min-height:48px;border:0;border-radius:9px;cursor:pointer;background:#16324f;color:#fff;font-size:15px;font-weight:700;}
+.privacy-policy h2{font-size:16px;margin:0 0 6px;}
+.privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
+</style>
+<!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
+<meta name="robots" content="noindex,nofollow">
+<style>
+/* よろず道具箱 共通テーマ（seo-tools/build_theme.py 生成）
+   紙の地に墨の文字。影・グラデーション・丸みを落として素朴に。
+   隠しテーマ html[data-theme="andy"] には一切触らない。 */
+html:not([data-theme="andy"]){
+  --navy:#2e2a24; --navy2:#211d18; --navy-2:#3a352c;
+  --amber:#b3541e; --amber-d:#8f3f0e;
+  --bg:#f7f4ec; --paper:#f7f4ec; --card:#fffdf8; --panel:#fffdf8;
+  --surface:#fffdf8; --surface-2:#f1ead9;
+  --ink:#26231f; --ink2:#4a463e; --ink-soft:#55514a; --ink-faint:#8a857a;
+  --mut:#6f6a60; --muted:#6f6a60; --sub:#6f6a60;
+  --line:#ddd5c4; --soft:#f1ead9; --chip:#f1ead9;
+  --accent:#b3541e; --red:#a83a2a; --green:#3d6b35;
+  --ido-amber:#b3541e; --ido-sky:#b3541e; --ido-ink:#26231f;
+  --ido-muted:#6f6a60; --ido-line:#ddd5c4; --ido-bg:#f7f4ec;
+  --ido-card:#fffdf8; --ido-shadow:none; --ido-radius:4px;
+}
+html:not([data-theme="andy"]) body{
+  background:#f7f4ec; color:#26231f; line-height:1.75;
+}
+html:not([data-theme="andy"]) ::selection{background:#e8d9b8}
+
+/* 見出しは明朝で、飾りは付けない */
+html:not([data-theme="andy"]) h1,
+html:not([data-theme="andy"]) h2,
+html:not([data-theme="andy"]) h3{
+  font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho",
+    "Yu Mincho","Noto Serif JP",serif;
+  letter-spacing:.02em; font-weight:700;
+}
+
+/* ヘッダー: 濃紺の帯とグラデーションをやめ、地の色に文字だけ */
+html:not([data-theme="andy"]) header{
+  background:#f7f4ec !important; color:#26231f;
+  border-bottom:1px solid #ddd5c4; box-shadow:none; text-shadow:none;
+}
+html:not([data-theme="andy"]) header h1{text-shadow:none}
+html:not([data-theme="andy"]) header h1 .accent{color:#8f3f0e}
+html:not([data-theme="andy"]) header p{color:#6f6a60; text-shadow:none; opacity:1}
+html:not([data-theme="andy"]) .sitebar,
+html:not([data-theme="andy"]) .ido-sitebar{
+  background:#f7f4ec; border-bottom:1px solid #ddd5c4;
+}
+html:not([data-theme="andy"]) .sitebar a,
+html:not([data-theme="andy"]) .sitebar .sb-name,
+html:not([data-theme="andy"]) .ido-sitebar a{color:#26231f}
+html:not([data-theme="andy"]) .sitenav{
+  background:transparent; border-bottom:1px solid #ddd5c4;
+}
+html:not([data-theme="andy"]) .sitenav a{color:#4a463e}
+html:not([data-theme="andy"]) .sitenav a.cur{color:#8f3f0e}
+
+/* カード類: 影なし・角は小さく・罫は一本 */
+html:not([data-theme="andy"]) .card,
+html:not([data-theme="andy"]) .tool,
+html:not([data-theme="andy"]) .tool-card,
+html:not([data-theme="andy"]) .entry,
+html:not([data-theme="andy"]) .plan,
+html:not([data-theme="andy"]) .example,
+html:not([data-theme="andy"]) .summary-box,
+html:not([data-theme="andy"]) .formula{
+  background:#fffdf8; border:1px solid #ddd5c4; border-radius:4px;
+  box-shadow:none;
+}
+html:not([data-theme="andy"]) .tool:hover,
+html:not([data-theme="andy"]) .tool-card:hover,
+html:not([data-theme="andy"]) .entry:hover{
+  border-color:#b3541e; box-shadow:none; transform:none;
+}
+html:not([data-theme="andy"]) .card h2{
+  border-left:none; padding-left:0; color:#26231f;
+}
+html:not([data-theme="andy"]) .card h3{color:#26231f}
+
+/* ボタン・入力: 平らに、四角く */
+html:not([data-theme="andy"]) button,
+html:not([data-theme="andy"]) .btn,
+html:not([data-theme="andy"]) input,
+html:not([data-theme="andy"]) select,
+html:not([data-theme="andy"]) textarea{
+  border-radius:4px; box-shadow:none;
+}
+html:not([data-theme="andy"]) input:focus,
+html:not([data-theme="andy"]) select:focus,
+html:not([data-theme="andy"]) textarea:focus{
+  outline:2px solid #b3541e; outline-offset:0; border-color:#b3541e;
+}
+html:not([data-theme="andy"]) .badge{border-radius:3px; font-weight:600}
+html:not([data-theme="andy"]) .chip{border-radius:4px; box-shadow:none}
+
+/* リンクと表 */
+html:not([data-theme="andy"]) a{color:#7a3c10; text-underline-offset:2px}
+html:not([data-theme="andy"]) .sitenav a,
+html:not([data-theme="andy"]) .sitebar a,
+html:not([data-theme="andy"]) .tool,
+html:not([data-theme="andy"]) .entry{text-decoration:none}
+html:not([data-theme="andy"]) th{background:#f1ead9}
+html:not([data-theme="andy"]) code,
+html:not([data-theme="andy"]) pre{background:#f1ead9; border-radius:3px}
+html:not([data-theme="andy"]) hr{border:none; border-top:1px solid #ddd5c4}
+
+/* テーマ切替スイッチも地に合わせる */
+html:not([data-theme="andy"]) .ido-theme-switch{
+  border:1px solid #ddd5c4; border-radius:4px; background:transparent;
+}
+html:not([data-theme="andy"]) .ido-theme-switch button{
+  border-radius:3px; color:#6f6a60;
+}
+html:not([data-theme="andy"]) .ido-theme-switch button[aria-pressed="true"]{
+  background:#2e2a24; color:#f7f4ec;
+}
+
+/* 全ツール検索（all-tools.js のUI） */
+html:not([data-theme="andy"]) .yd-at-bar{background:#f7f4ec;
+  border-bottom:1px solid #ddd5c4}
+html:not([data-theme="andy"]) .yd-at-btn{
+  background:transparent; color:#26231f; border:1px solid #b8ae97;
+  border-radius:4px; font-weight:600;
+}
+html:not([data-theme="andy"]) .yd-at-panel{
+  background:#fffdf8; color:#26231f; border:1px solid #b8ae97;
+  border-radius:6px; box-shadow:0 6px 24px rgba(38,35,31,.18);
+}
+html:not([data-theme="andy"]) .yd-at-title{color:#26231f}
+html:not([data-theme="andy"]) .yd-at-search{
+  border:1px solid #b8ae97; border-radius:4px; background:#fff;
+}
+html:not([data-theme="andy"]) .yd-at-corner{color:#8f3f0e}
+html:not([data-theme="andy"]) .yd-at-item{color:#26231f; border-radius:3px}
+html:not([data-theme="andy"]) .yd-at-close{background:#f1ead9; border-radius:3px}
+
+</style>
+</head>
+<body><div style="background:#2e2a24;color:#f7f4ec;padding:10px 16px;font-size:13.5px;line-height:1.6">デザインサンプルです（電気代ツールの複製に新テーマを当てたもの）。本番ページはまだ変えていません。<a href="https://yorozu-dougubako.github.io/money-tools/denki.html" style="color:#e8d9b8">元のページと見比べる</a></div>
+<div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">お金計算ツール集</a><a href="index.html">トップへ戻る</a><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></div></div>
+
+<header>
+  <div class="wrap">
+    <h1>電気代 <span class="accent">比較・試算ツール</span></h1>
+    <p>契約アンペアと月の使用量から、大手電力会社の従量電灯プランの月額を比べます。料金は各社の公式料金表で確認した単価（税込）だけを使っています。燃料費調整額は毎月変わるため含んでいません（下記の注記参照）。お住まいの地域を入れると、その地域を担当する電力会社だけに絞り込めます。</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>契約アンペア</h2>
+    <div class="seg" id="ampSeg">
+      <button type="button" data-amp="10">10A</button>
+      <button type="button" data-amp="15">15A</button>
+      <button type="button" data-amp="20">20A</button>
+      <button type="button" data-amp="30" class="on">30A</button>
+      <button type="button" data-amp="40">40A</button>
+      <button type="button" data-amp="50">50A</button>
+      <button type="button" data-amp="60">60A</button>
+    </div>
+    <p class="note">関西・中国・四国・沖縄はアンペアで基本料金が決まらない「最低料金制」のため、アンペアの選択はこの4社の料金に影響しません。</p>
+    <label class="flabel" for="kwhInput">月の使用量（kWh）</label>
+    <input type="number" id="kwhInput" value="300" min="0" max="9999" step="1" inputmode="numeric">
+    <p class="note">一般家庭の平均は月300kWh前後です。検針票（電気ご使用量のお知らせ）の「ご使用量」を入れると、その月の目安が出ます。入力すると自動で計算します。</p>
+  </div>
+
+  <div class="card">
+    <h2>お住まいの地域（任意）</h2>
+    <p class="note">郵便番号を入れるか、都道府県・市区町村を選ぶと、その地域を担当する電力会社だけを表示します。指定しなければ全社を表示します。エリアの区分は、各一般送配電事業者が公表している供給区域に基づきます。</p>
+    <div class="addr-grid">
+      <div class="ag-zip">
+        <label class="flabel" for="zipInput">郵便番号</label>
+        <input type="text" id="zipInput" placeholder="例：1000001" inputmode="numeric" autocomplete="postal-code">
+        <p class="note" id="zipMsg"></p>
+      </div>
+      <div class="ag-pref">
+        <label class="flabel" for="prefSel">都道府県</label>
+        <select id="prefSel"><option value="">選択しない（全社表示）</option></select>
+      </div>
+      <div class="ag-city">
+        <label class="flabel" for="citySel">市区町村</label>
+        <select id="citySel" disabled><option value="">都道府県を先に選択</option></select>
+      </div>
+    </div>
+    <div class="area-status hidden" id="areaStatus"></div>
+    <button type="button" class="btn-clear hidden" id="areaClear">地域の指定を解除して全社表示に戻す</button>
+    <p class="note">静岡県（富士川の東側は東京電力、西側は中部電力）など、県の中で担当が分かれる地域は市区町村まで見て判定します。市の中でも分かれる地域（静岡県富士宮市、愛媛県今治市など）は、両方の会社を表示します。番地単位の境界までは判定できないため、境界付近では各社にご確認ください。離島など一部地域では供給区域が異なる場合があります。</p>
+  </div>
+
+  <div class="card">
+    <h2>比較結果（安い順）</h2>
+    <p class="count" id="resultHead"></p>
+    <div id="results"></div>
+    <p class="note">月額は「基本料金（または最低料金）＋電力量料金＋再生可能エネルギー発電促進賦課金（2026年度単価 4.18円/kWh）」の合計で、円未満は切り捨てています。<strong>燃料費調整額は含んでいません。実際の請求では、別途、燃料費調整額が加減されます。</strong></p>
+  </div>
+
+  <div class="card">
+    <h2>知っておくこと</h2>
+    <ul class="facts">
+      <li>比べているのは、各エリアの旧一般電気事業者の規制料金プラン（従量電灯）です。新電力や各社の自由料金プラン（ポイント還元・セット割のあるもの等）は対象外です。</li>
+      <li>燃料費調整額は、燃料価格に合わせて毎月変わるため、この試算には含んでいません。実際の請求額は、その月の燃料費調整単価に応じてここから増えたり減ったりします。</li>
+      <li>再生可能エネルギー発電促進賦課金は、2026年度の単価 1kWhあたり4.18円（経済産業省が2026年3月19日に公表、2026年5月検針分〜2027年4月検針分に適用）で計算に含めています。</li>
+      <li>関西電力・中国電力・四国電力の従量電灯Aと沖縄電力の従量電灯は最低料金制です。最低料金には最初の一定量（関西・中国は15kWhまで、四国は11kWhまで、沖縄は10kWhまで）の電力量料金が含まれています。</li>
+      <li>アンペア制の会社には最低月額料金があり、基本料金＋電力量料金がそれを下回る場合は最低月額料金が適用されます（内訳に「最低月額料金を適用」と表示します）。</li>
+      <li>北陸電力以外の9社は2026年11月1日に料金単価の見直しがあり、このツールは見直し後の単価を使っています。北陸電力は見直しの対象外で、2024年4月1日以降の単価です。</li>
+      <li>エリアをまたいで契約先を選べるわけではありません。在住エリアの会社の行が、自分の電気代の目安です。他エリアの行は「地域でどれくらい違うか」の参考として見てください。「お住まいの地域」を指定すると、担当の会社だけに絞り込めます。</li>
+      <li>担当エリアは、電気を届ける一般送配電事業者の供給区域で決まります。おおむね都道府県単位ですが、静岡県は富士川を境に東側が東京電力パワーグリッド、西側が中部電力パワーグリッドの区域です。ほかにも福井県（若狭地域は関西電力送配電）、三重県（熊野市・南牟婁郡は関西電力送配電）、香川県（小豆島と直島町は中国電力ネットワーク）、愛媛県（上島町は中国電力ネットワーク）など、県の中で分かれる地域があります。</li>
+    </ul>
+  </div>
+
+  <details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">検針票のkWhをそのまま入れるのが一番正確</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">検針票を手元に</h3><p style="margin:.3rem 0;">契約アンペア（10A〜のボタン）と月の使用量（kWh）を入れると、大手電力会社の従量電灯プランの月額が安い順に並びます。郵便番号や都道府県を入れると、お住まいの地域の会社が分かりやすくなります。検針票の使用量をそのまま入れるのが一番正確です。</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">公式料金表の単価で積み上げる</h3><p style="margin:.3rem 0;">各社の公式料金表で確認した単価（税込）で計算しています。基本料金は契約アンペア、使用量料金は段階制の単価で積み上げる方式です。</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">請求額とはずれる部分</h3><p style="margin:.3rem 0;">燃料費調整額や再エネ賦課金、契約プランの違いで実際の請求額は変わります。区域はおおむね都道府県単位ですが、県内で送配電会社が分かれる地域もあるため、契約先の確認は公式ページで行ってください。</p>
+</div></details>
+<!-- yd-related:start -->
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/money-tools/gas.html" style="color:inherit;">ガス代 比較・試算</a> <span style="opacity:.65;font-size:.88em;">（お金）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/money-tools/suido.html" style="color:inherit;">水道代 比較・試算</a> <span style="opacity:.65;font-size:.88em;">（お金）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/money-tools/internet.html" style="color:inherit;">インターネット料金比較</a> <span style="opacity:.65;font-size:.88em;">（お金）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/money-tools/mobile.html" style="color:inherit;">携帯料金比較</a> <span style="opacity:.65;font-size:.88em;">（お金）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/money-tools/moving.html" style="color:inherit;">引っ越し費用の目安</a> <span style="opacity:.65;font-size:.88em;">（お金）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/mobility-simulator/rental.html" style="color:inherit;">レンタカー料金比較</a> <span style="opacity:.65;font-size:.88em;">（移動）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/mobility-simulator/ev.html" style="color:inherit;">EV電気代計算</a> <span style="opacity:.65;font-size:.88em;">（移動）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/physics/current-and-ohms-law.html" style="color:inherit;">電流とオームの法則</a> <span style="opacity:.65;font-size:.88em;">（物理）</span></li>
+  </ul>
+</nav>
+<!-- yd-related:end -->
+<footer>
+    <div class="card">
+      このツールは非公式の個人ツールです。料金は各社の公式料金表で確認した単価（税込）に基づく目安で、実際の請求額は燃料費調整額・契約内容・使用量の端数処理等により異なります。最新の料金は各社の公式ページでご確認ください。<br>
+      出典：<a href="https://www.hepco.co.jp/home/price/ratemenu/pdf/jyuuryou_b_c_dream8.pdf" target="_blank" rel="noopener">北海道電力 従量電灯B単価表</a>／<a href="https://www.tohoku-epco.co.jp/dprivate/plan/home/lightb/" target="_blank" rel="noopener">東北電力 従量電灯B</a>／<a href="https://www4.tepco.co.jp/ep/private/plan/pdf/20261101_teiatsu_minaoshi_kisei.pdf" target="_blank" rel="noopener">東京電力エナジーパートナー 料金単価表</a>／<a href="https://miraiz.chuden.co.jp/common/relocation/resource/catalog_hba.pdf" target="_blank" rel="noopener">中部電力ミライズ 電気料金単価表</a>／<a href="https://www.rikuden.co.jp/202404rate/ryokin.html" target="_blank" rel="noopener">北陸電力 電気料金単価表</a>／<a href="https://www.kepco.co.jp/ir/brief/disclosure/pdf/kaiji20260929_1.pdf" target="_blank" rel="noopener">関西電力 料金見直し資料</a>／<a href="https://www.energia.co.jp/assets/press/2026/p20260928-1b.pdf" target="_blank" rel="noopener">中国電力 電気料金単価表</a>／<a href="https://www.yonden.co.jp/business/price/200v/plan/juryo_a.html" target="_blank" rel="noopener">四国電力 従量電灯A</a>／<a href="https://www.kyuden.co.jp/td/application/general/user/menu/outline/juryo.html" target="_blank" rel="noopener">九州電力 従量電灯B</a>／<a href="https://www.okiden.co.jp/common/price/" target="_blank" rel="noopener">沖縄電力 電気料金単価表</a>／<a href="https://www.meti.go.jp/press/2025/03/20260319004/20260319004.html" target="_blank" rel="noopener">経済産業省 2026年度の賦課金単価</a><br>
+      エリアの出典：各一般送配電事業者が公表する供給区域（<a href="https://www.enecho.meti.go.jp/category/electricity_and_gas/electric/summary/electric_transmission_list/" target="_blank" rel="noopener">資源エネルギー庁 送配電事業者一覧</a>ほか）<br>
+      料金確認日：2026-11-18／エリア確認日：2026-11-19
+    </div>
+    <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
+    <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
+    <p class="pp-footer"><a class="pp-link" href="https://yorozu-dougubako.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://yorozu-dougubako.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var yen = function(n){ return Math.floor(n).toLocaleString("ja-JP") + "円"; };
+var num2 = function(n){ return (Math.round(n*100)/100).toLocaleString("ja-JP",{minimumFractionDigits:0, maximumFractionDigits:2}); };
+
+// 2026年度 再生可能エネルギー発電促進賦課金（円/kWh、経済産業省 2026-03-19公表）
+var REENE = 4.18;
+
+// type "amp": 基本料金 = per10（10Aあたり）× A/10、最低月額料金 min あり
+// type "min": 最低料金制。minCharge に最初の incl kWh 分の電力量料金を含む
+// tiers: [上限kWh, 1kWhあたり単価] の配列（最終要素の上限は Infinity）
+var PLANS = [
+{company:"北海道電力", area:"北海道", plan:"従量電灯B", type:"amp", per10:572.10, min:505.72,
+ tiers:[[120,35.77],[280,42.06],[Infinity,45.78]], since:"2026年11月1日実施単価",
+ src:"https://www.hepco.co.jp/home/price/ratemenu/pdf/jyuuryou_b_c_dream8.pdf"},
+{company:"東北電力", area:"東北", plan:"従量電灯B", type:"amp", per10:410.71, min:389.24,
+ tiers:[[120,31.01],[300,37.76],[Infinity,41.71]], since:"2026年11月1日実施単価",
+ src:"https://www.tohoku-epco.co.jp/dprivate/plan/home/lightb/"},
+{company:"東京電力エナジーパートナー", area:"東京", plan:"従量電灯B", type:"amp", per10:392.06, min:368.64,
+ tiers:[[120,29.85],[300,36.45],[Infinity,40.54]], since:"2026年11月1日実施単価",
+ src:"https://www4.tepco.co.jp/ep/private/plan/pdf/20261101_teiatsu_minaoshi_kisei.pdf"},
+{company:"中部電力ミライズ", area:"中部", plan:"従量電灯B", type:"amp", per10:447.92, min:340.88,
+ tiers:[[120,21.25],[300,25.73],[Infinity,28.68]], since:"2026年11月1日適用単価",
+ src:"https://miraiz.chuden.co.jp/common/relocation/resource/catalog_hba.pdf"},
+{company:"北陸電力", area:"北陸", plan:"従量電灯B", type:"amp", per10:302.50, min:302.50,
+ tiers:[[120,30.86],[300,34.75],[Infinity,36.46]], since:"2024年4月1日以降の単価",
+ src:"https://www.rikuden.co.jp/202404rate/ryokin.html"},
+{company:"関西電力", area:"関西", plan:"従量電灯A", type:"min", minCharge:763.81, incl:15,
+ tiers:[[120,20.89],[300,26.29],[Infinity,29.27]], since:"2026年11月1日実施単価",
+ src:"https://www.kepco.co.jp/ir/brief/disclosure/pdf/kaiji20260929_1.pdf"},
+{company:"中国電力", area:"中国", plan:"従量電灯A", type:"min", minCharge:983.37, incl:15,
+ tiers:[[120,33.32],[300,40.00],[Infinity,42.12]], since:"2026年11月1日実施単価",
+ src:"https://www.energia.co.jp/assets/press/2026/p20260928-1b.pdf"},
+{company:"四国電力", area:"四国", plan:"従量電灯A", type:"min", minCharge:953.13, incl:11,
+ tiers:[[120,31.42],[300,38.04],[Infinity,41.55]], since:"2026年11月1日実施単価",
+ src:"https://www.yonden.co.jp/business/price/200v/plan/juryo_a.html"},
+{company:"九州電力", area:"九州", plan:"従量電灯B", type:"amp", per10:441.69, min:397.58,
+ tiers:[[120,18.33],[300,23.93],[Infinity,26.93]], since:"2026年11月1日実施単価",
+ src:"https://www.kyuden.co.jp/td/application/general/user/menu/outline/juryo.html"},
+{company:"沖縄電力", area:"沖縄", plan:"従量電灯", type:"min", minCharge:767.82, incl:10,
+ tiers:[[120,42.06],[300,47.60],[Infinity,49.58]], since:"2026年11月1日実施単価",
+ src:"https://www.okiden.co.jp/common/price/"}
+];
+
+var state = { amp: 30, pref: "", city: "" };
+
+// ===== 供給エリア（一般送配電事業者の供給区域に基づく。エリア確認日：2026-11-19） =====
+// 会社名は PLANS の company と一致させる
+var PREFS = ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
+// 県全域が1社の都道府県
+var PREF_COMPANY = {
+ "北海道":"北海道電力",
+ "青森県":"東北電力","岩手県":"東北電力","宮城県":"東北電力","秋田県":"東北電力","山形県":"東北電力","福島県":"東北電力","新潟県":"東北電力",
+ "茨城県":"東京電力エナジーパートナー","栃木県":"東京電力エナジーパートナー","群馬県":"東京電力エナジーパートナー","埼玉県":"東京電力エナジーパートナー","千葉県":"東京電力エナジーパートナー","東京都":"東京電力エナジーパートナー","神奈川県":"東京電力エナジーパートナー","山梨県":"東京電力エナジーパートナー",
+ "長野県":"中部電力ミライズ","愛知県":"中部電力ミライズ",
+ "富山県":"北陸電力","石川県":"北陸電力",
+ "滋賀県":"関西電力","京都府":"関西電力","大阪府":"関西電力","奈良県":"関西電力","和歌山県":"関西電力",
+ "鳥取県":"中国電力","島根県":"中国電力","岡山県":"中国電力","広島県":"中国電力","山口県":"中国電力",
+ "徳島県":"四国電力","高知県":"四国電力",
+ "福岡県":"九州電力","佐賀県":"九州電力","長崎県":"九州電力","熊本県":"九州電力","大分県":"九州電力","宮崎県":"九州電力","鹿児島県":"九州電力",
+ "沖縄県":"沖縄電力"
+};
+// 県の中で担当が分かれる7県。def=原則の会社、only=その会社だけの市区町村、both=市の中で分かれるため両社表示する市区町村、cities=市区町村プルダウン用の一覧
+var SPLIT_PREF = {
+ "静岡県":{ def:"中部電力ミライズ",
+   only:{ "東京電力エナジーパートナー":["熱海市","沼津市","三島市","富士市","伊東市","御殿場市","裾野市","下田市","伊豆市","伊豆の国市","函南町","清水町","長泉町","小山町","東伊豆町","河津町","南伊豆町","松崎町","西伊豆町"] },
+   both:{ "富士宮市":["東京電力エナジーパートナー","中部電力ミライズ"] },
+   cities:["静岡市","浜松市","沼津市","熱海市","三島市","富士宮市","伊東市","島田市","富士市","磐田市","焼津市","掛川市","藤枝市","御殿場市","袋井市","下田市","裾野市","湖西市","伊豆市","御前崎市","菊川市","伊豆の国市","牧之原市","東伊豆町","河津町","南伊豆町","松崎町","西伊豆町","函南町","清水町","長泉町","小山町","吉田町","川根本町","森町"] },
+ "福井県":{ def:"北陸電力",
+   only:{ "関西電力":["小浜市","美浜町","高浜町","おおい町","若狭町"] },
+   both:{},
+   cities:["福井市","敦賀市","小浜市","大野市","勝山市","鯖江市","あわら市","越前市","坂井市","永平寺町","池田町","南越前町","越前町","美浜町","高浜町","おおい町","若狭町"] },
+ "岐阜県":{ def:"中部電力ミライズ",
+   only:{},
+   both:{ "飛驒市":["中部電力ミライズ","北陸電力"], "郡上市":["中部電力ミライズ","北陸電力"], "関ケ原町":["中部電力ミライズ","関西電力"] },
+   cities:["岐阜市","大垣市","高山市","多治見市","関市","中津川市","美濃市","瑞浪市","羽島市","恵那市","美濃加茂市","土岐市","各務原市","可児市","山県市","瑞穂市","飛驒市","本巣市","郡上市","下呂市","海津市","岐南町","笠松町","養老町","垂井町","関ケ原町","神戸町","輪之内町","安八町","揖斐川町","大野町","池田町","北方町","坂祝町","富加町","川辺町","七宗町","八百津町","白川町","東白川村","御嵩町","白川村"] },
+ "三重県":{ def:"中部電力ミライズ",
+   only:{ "関西電力":["御浜町","紀宝町"] },
+   both:{ "熊野市":["関西電力","中部電力ミライズ"] },
+   cities:["津市","四日市市","伊勢市","松阪市","桑名市","鈴鹿市","名張市","尾鷲市","亀山市","鳥羽市","熊野市","いなべ市","志摩市","伊賀市","木曽岬町","東員町","菰野町","朝日町","川越町","多気町","明和町","大台町","玉城町","度会町","大紀町","南伊勢町","紀北町","御浜町","紀宝町"] },
+ "兵庫県":{ def:"関西電力",
+   only:{},
+   both:{ "赤穂市":["関西電力","中国電力"] },
+   cities:["神戸市","姫路市","尼崎市","明石市","西宮市","洲本市","芦屋市","伊丹市","相生市","豊岡市","加古川市","赤穂市","西脇市","宝塚市","三木市","高砂市","川西市","小野市","三田市","加西市","丹波篠山市","養父市","丹波市","南あわじ市","朝来市","淡路市","宍粟市","加東市","たつの市","猪名川町","多可町","稲美町","播磨町","市川町","福崎町","神河町","太子町","上郡町","佐用町","香美町","新温泉町"] },
+ "香川県":{ def:"四国電力",
+   only:{ "中国電力":["土庄町","小豆島町","直島町"] },
+   both:{},
+   cities:["高松市","丸亀市","坂出市","善通寺市","観音寺市","さぬき市","東かがわ市","三豊市","土庄町","小豆島町","三木町","直島町","宇多津町","綾川町","琴平町","多度津町","まんのう町"] },
+ "愛媛県":{ def:"四国電力",
+   only:{ "中国電力":["上島町"] },
+   both:{ "今治市":["四国電力","中国電力"] },
+   cities:["松山市","今治市","宇和島市","八幡浜市","新居浜市","西条市","大洲市","伊予市","四国中央市","西予市","東温市","上島町","久万高原町","松前町","砥部町","内子町","伊方町","松野町","鬼北町","愛南町"] }
+};
+
+// 現在の地域指定から、表示する会社の一覧と説明文を返す。未指定なら null
+function currentFilter(){
+  var pref = state.pref, city = state.city;
+  if(!pref) return null;
+  if(PREF_COMPANY[pref]){
+    return { companies: [PREF_COMPANY[pref]], msg: pref + "は全域が" + PREF_COMPANY[pref] + "のエリアです。" };
+  }
+  var sp = SPLIT_PREF[pref];
+  if(!sp) return null;
+  if(!city){
+    var all = {};
+    all[sp.def] = true;
+    Object.keys(sp.only).forEach(function(c){ all[c] = true; });
+    Object.keys(sp.both).forEach(function(k){ sp.both[k].forEach(function(c){ all[c] = true; }); });
+    return { companies: Object.keys(all), msg: pref + "は市区町村によって担当が分かれます。市区町村まで選ぶと絞り込めます（現在は県内の全担当会社を表示中）。" };
+  }
+  if(sp.both[city]){
+    return { companies: sp.both[city], msg: pref + city + "は、市の中でも地域によって担当が分かれるため、" + sp.both[city].join("と") + "の両方を表示しています。番地によって担当が異なります。" };
+  }
+  var onlyCompanies = Object.keys(sp.only);
+  for(var i = 0; i < onlyCompanies.length; i++){
+    if(sp.only[onlyCompanies[i]].indexOf(city) >= 0){
+      return { companies: [onlyCompanies[i]], msg: pref + city + "は" + onlyCompanies[i] + "のエリアです。" };
+    }
+  }
+  return { companies: [sp.def], msg: pref + city + "は" + sp.def + "のエリアです。" };
+}
+
+function tierLabel(prev, up){
+  if(up === Infinity) return prev + "kWh超";
+  if(prev === 0) return "最初の" + up + "kWhまで";
+  return prev + "kWh超〜" + up + "kWh";
+}
+
+function calc(p, amp, kwh){
+  var basic = (p.type === "amp") ? p.per10 * amp / 10 : p.minCharge;
+  var start = (p.type === "min") ? p.incl : 0;
+  var energy = 0, detail = [], prev = start;
+  for(var i = 0; i < p.tiers.length; i++){
+    var up = p.tiers[i][0], rate = p.tiers[i][1];
+    if(kwh <= prev) break;
+    var use = Math.min(kwh, up) - prev;
+    if(use > 0){
+      energy += use * rate;
+      detail.push({ label: "第" + (i+1) + "段階（" + tierLabel(prev, up) + "）", kwh: use, rate: rate, amt: use * rate });
+    }
+    prev = up;
+  }
+  var sub = basic + energy;
+  var minApplied = false;
+  if(p.type === "amp" && sub < p.min){ sub = p.min; minApplied = true; }
+  var reene = kwh * REENE;
+  var total = Math.floor(sub + reene);
+  return { basic: basic, energy: energy, detail: detail, sub: sub, reene: reene, total: total, minApplied: minApplied };
+}
+
+function rateSummary(p){
+  if(p.type === "amp"){
+    return "基本料金 10Aあたり " + num2(p.per10) + "円／最低月額料金 " + num2(p.min) + "円";
+  }
+  return "最低料金 " + num2(p.minCharge) + "円（最初の" + p.incl + "kWhまでを含む）";
+}
+
+function render(){
+  var kwhRaw = $("kwhInput").value;
+  var kwh = parseFloat(kwhRaw);
+  var box = $("results");
+  var filt = currentFilter();
+  var statusEl = $("areaStatus");
+  if(filt){
+    statusEl.textContent = filt.msg;
+    statusEl.classList.remove("hidden");
+    $("areaClear").classList.remove("hidden");
+  } else {
+    statusEl.textContent = "";
+    statusEl.classList.add("hidden");
+    $("areaClear").classList.add("hidden");
+  }
+  if(kwhRaw === "" || isNaN(kwh) || kwh < 0){
+    $("resultHead").textContent = "使用量を入力すると、ここに比較結果が出ます。";
+    box.innerHTML = "";
+    return;
+  }
+  $("resultHead").textContent = state.amp + "A・月" + kwh.toLocaleString("ja-JP") + "kWh の場合の月額（燃料費調整額は含みません）" + (filt ? "／地域で絞り込み中（" + filt.companies.length + "社）" : "");
+  var plans = filt ? PLANS.filter(function(p){ return filt.companies.indexOf(p.company) >= 0; }) : PLANS;
+  var rows = plans.map(function(p){
+    return { p: p, r: calc(p, state.amp, kwh) };
+  });
+  rows.sort(function(a, b){ return a.r.total - b.r.total; });
+  box.innerHTML = rows.map(function(row, idx){
+    var p = row.p, r = row.r;
+    var baseLabel = (p.type === "amp") ? "基本料金（" + state.amp + "A）" : "最低料金（" + p.incl + "kWhまで含む）";
+    var bd = baseLabel + " " + yen(r.basic) + " ＋ 電力量料金 " + yen(r.energy) + " ＋ 再エネ賦課金 " + yen(r.reene);
+    if(r.minApplied) bd += "（最低月額料金 " + yen(p.min) + " を適用）";
+    var tiersHtml = r.detail.map(function(d){
+      return d.label + "：" + d.kwh.toLocaleString("ja-JP") + "kWh × " + num2(d.rate) + "円 ＝ " + yen(d.amt);
+    }).join("／");
+    if(!tiersHtml) tiersHtml = "電力量料金は最低料金に含まれています";
+    var badges = "<span>" + p.area + "エリア</span>" + (idx === 0 ? "<span class=\"best\">最安</span>" : "");
+    return "<div class=\"plan\">" +
+      "<div class=\"phead\"><div><div class=\"brand\">" + p.company + "</div><div class=\"pname\">" + p.plan + "</div></div>" +
+      "<div class=\"price\"><span class=\"yen\">" + yen(r.total) + "</span><div class=\"per\">月額（燃料費調整額を除く）</div></div></div>" +
+      "<div class=\"badges\">" + badges + "</div>" +
+      "<div class=\"breakdown\">" + bd + "</div>" +
+      "<div class=\"tiers\">" + tiersHtml + "</div>" +
+      "<p class=\"pnote\">" + rateSummary(p) + "／" + p.since + "／<a href=\"" + p.src + "\" target=\"_blank\" rel=\"noopener\">公式の料金表</a></p>" +
+      "</div>";
+  }).join("");
+}
+
+$("ampSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button");
+  if(!b) return;
+  state.amp = parseInt(b.getAttribute("data-amp"), 10);
+  var btns = $("ampSeg").querySelectorAll("button");
+  for(var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i] === b);
+  render();
+});
+$("kwhInput").addEventListener("input", render);
+
+// ===== 地域指定の配線 =====
+var prefSel = $("prefSel"), citySel = $("citySel"), zipInput = $("zipInput"), zipMsg = $("zipMsg");
+PREFS.forEach(function(pf){
+  var o = document.createElement("option");
+  o.value = pf; o.textContent = pf;
+  prefSel.appendChild(o);
+});
+
+function refreshCityOptions(){
+  var pref = state.pref;
+  citySel.innerHTML = "";
+  var sp = SPLIT_PREF[pref];
+  if(!pref){
+    citySel.disabled = true;
+    citySel.innerHTML = "<option value=\"\">都道府県を先に選択</option>";
+    return;
+  }
+  if(!sp){
+    citySel.disabled = true;
+    citySel.innerHTML = "<option value=\"\">全域が同じエリアです</option>";
+    state.city = "";
+    return;
+  }
+  citySel.disabled = false;
+  var o0 = document.createElement("option");
+  o0.value = ""; o0.textContent = "市区町村を選択（任意）";
+  citySel.appendChild(o0);
+  sp.cities.forEach(function(c){
+    var o = document.createElement("option");
+    o.value = c; o.textContent = c;
+    citySel.appendChild(o);
+  });
+  if(state.city && sp.cities.indexOf(state.city) < 0) state.city = "";
+  citySel.value = state.city || "";
+}
+
+prefSel.addEventListener("change", function(){
+  state.pref = prefSel.value;
+  state.city = "";
+  refreshCityOptions();
+  render();
+});
+citySel.addEventListener("change", function(){
+  state.city = citySel.value;
+  render();
+});
+$("areaClear").addEventListener("click", function(){
+  state.pref = ""; state.city = "";
+  prefSel.value = "";
+  zipInput.value = ""; zipMsg.textContent = "";
+  refreshCityOptions();
+  render();
+});
+
+// 郵便番号→都道府県・市区町村（zipcloud。invoice.html と同じ方式）
+var lastZip = "";
+zipInput.addEventListener("input", function(){
+  var digits = zipInput.value.replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^0-9]/g, "");
+  if(digits.length !== 7){
+    zipMsg.textContent = "";
+    if(digits.length < 7) lastZip = "";
+    return;
+  }
+  if(digits === lastZip) return;
+  lastZip = digits;
+  zipMsg.textContent = "";
+  fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode=" + digits)
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      if(lastZip !== digits) return;
+      var r = data && data.results && data.results[0];
+      if(!r){
+        zipMsg.textContent = "住所が見つかりませんでした";
+        return;
+      }
+      var pref = r.address1 || "", cityRaw = r.address2 || "";
+      if(PREFS.indexOf(pref) < 0){
+        zipMsg.textContent = "都道府県を特定できませんでした";
+        return;
+      }
+      state.pref = pref;
+      prefSel.value = pref;
+      state.city = "";
+      var sp = SPLIT_PREF[pref];
+      if(sp && cityRaw){
+        // 政令指定都市は「静岡市葵区」のように区まで返るため、一覧の市区町村名で前方一致させる
+        for(var i = 0; i < sp.cities.length; i++){
+          if(cityRaw.indexOf(sp.cities[i]) === 0){ state.city = sp.cities[i]; break; }
+        }
+      }
+      refreshCityOptions();
+      zipMsg.textContent = pref + (state.city ? state.city : "") + "で絞り込みました";
+      render();
+    })
+    .catch(function(){
+      if(lastZip !== digits) return;
+      zipMsg.textContent = "住所を検索できませんでした";
+    });
+});
+
+refreshCityOptions();
+render();
+})();
+</script>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script src="mogura.js" defer></script>
+<div class="pp-overlay" data-pp-overlay>
+  <div class="pp-dialog privacy-policy" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+    <div class="pp-scroll">
+      <h2 id="ppTitle">プライバシーポリシー</h2>
+      <p>当サイト「お金計算ツール集」は、個人を特定する情報を収集しません。</p>
+      <p><strong>入力データについて：</strong>ツールに入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。ツールによっては、入力内容や設定を、お使いのブラウザの localStorage にのみ保存する場合があります。</p>
+      <p><strong>広告について：</strong>当サイトは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。パーソナライズ広告は、Google の「広告設定」から無効にできます。</p>
+      <p><strong>アクセス解析について：</strong>当サイトは、アクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用してサイトの利用状況を収集しますが、個人を特定する情報は含まれません。</p>
+      <p><strong>免責事項：</strong>計算結果や占い結果は目安・娯楽であり、実際の料金や判断は各事業者・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+      <p><strong>お問い合わせ：</strong>当サイトは個人運営のツールサイトです。</p>
+      <p>制定日：2026年11月15日</p>
+    </div>
+    <div class="pp-actions">
+      <div class="pp-btn-row">
+        <button type="button" class="pp-close-btn" data-pp-close>閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="policy-snippet.js" defer></script>
+
+</body>
+</html>
