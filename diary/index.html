@@ -21,7 +21,11 @@ a{color:var(--navy)}header{background:linear-gradient(135deg,var(--navy2),var(--
 .summary{background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:14px 18px;margin:22px 0 4px}.summary h2{border:0;padding:0;font-size:16px;margin:0 0 6px}.summary ul{margin:6px 0;padding-left:20px}.summary li{margin:4px 0}
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cal-head button{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:4px 14px;font:inherit;font-weight:700;cursor:pointer}.cal-title{font-weight:800;color:var(--navy);font-size:17px}
 table.cal{width:100%;border-collapse:collapse;table-layout:fixed}table.cal th{font-size:12px;color:var(--mut);padding:4px 0}table.cal td{border:1px solid var(--line);vertical-align:top;height:64px;padding:4px;font-size:12px;background:#fff}table.cal td.empty{background:transparent;border-color:transparent}table.cal .dnum{font-weight:700;color:var(--mut)}table.cal td.has{background:var(--soft)}table.cal td.has .dnum{color:var(--amber-d)}table.cal a{display:block;font-size:11px;line-height:1.45;margin-top:2px;text-decoration:none}table.cal a:hover{text-decoration:underline}
-footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}footer .wrap{padding:18px 12px}footer .note{color:#9fb0c1}footer .credit{margin:8px 0 0;font-size:13px;color:#fff}.pp-footer{text-align:center;margin:1rem 0 0}.pp-link{padding:10px 14px;color:inherit;opacity:.75;font-size:13px}</style>
+footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}footer .wrap{padding:18px 12px}footer .note{color:#9fb0c1}footer .credit{margin:8px 0 0;font-size:13px;color:#fff}.pp-footer{text-align:center;margin:1rem 0 0}.pp-link{padding:10px 14px;color:inherit;opacity:.75;font-size:13px}table.cal td{overflow:hidden}table.cal a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cal-badge{display:none}
+#calDayList{margin-top:10px}#calDayList h3{margin:0 0 6px;font-size:15px;color:var(--navy)}#calDayList a{display:block;padding:8px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+@media(max-width:640px){table.cal td{height:44px;padding:3px;text-align:center}table.cal a{display:none}.cal-badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:999px;background:var(--amber);color:#fff;font-size:11px;font-weight:700;line-height:18px}table.cal td.has{cursor:pointer}}
+</style>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 </head><body>
 <div class="sitebar"><div class="sb-in"><span class="sb-name">管理人達の日記</span><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a></div></div>
@@ -40,13 +44,13 @@ footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}footer .wrap{paddin
 <a href="https://yorozu-dougubako.github.io/timecode.html">タイムコード変換</a>
 </div></nav>
 <header><div class="wrap"><h1>管理人達の<span class="accent">日記</span></h1>
-<p>「熊八に聞いてみたら、アッサリできると言い放ちやがった！」AI相棒に頼んで道具を作る日々の記録。うまくいった頼み方も、失敗も、そのまま書く。</p></div></header>
+<p>「熊八に聞いてみたら、アッサリできると言い放ちやがった！」AI相棒に頼んで道具を作る日々の記録。うまくいった頼み方も、失敗も、そのまま書く。</p><p>※ここでは相棒のことは「熊八」と表記する。そう呼ぶのが一番しっくりくるからだ。</p></div></header>
 <div class="wrap">
 <section class="card"><h2>カレンダー</h2>
 <div class="cal-head"><button type="button" id="calPrev">前月</button><span class="cal-title" id="calTitle"></span><button type="button" id="calNext">次月</button></div>
-<table class="cal"><thead><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr></thead><tbody id="calBody"></tbody></table>
+<table class="cal"><thead><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr></thead><tbody id="calBody"></tbody></table><div id="calDayList"></div>
 </section>
-<section><h2 style="color:var(--navy);border-left:5px solid var(--amber);padding-left:10px">記事一覧</h2><a class="entry" href="sitemap-type-unknown.html"><span class="date">2026-12-10</span><h3>不明とか取得できませんとか、日本語おかしいだろ！サイトマップは全部正常だった</h3><p>管理画面でサイトマップが全部「型不明」「取得できませんでした」。調べたら全部正常なXMLで、Google側の読み取り待ちだった話。</p></a><a class="entry" href="descriptions-recheck.html"><span class="date">2026-12-10</span><h3>説明文を全部見直せと言ったら、熊八は八百ページ分やってきた</h3><p>八百ページ分の説明文を見直したら、同じ語尾の使い回しが山ほど出てきた。道具ごとに場面と数字を入れて書き分けた話。</p></a><a class="entry" href="own-counter.html"><span class="date">2026-12-10</span><h3>独自カウンター作れる？と聞いたら、熊八はもう設置まで終わらせていた</h3><p>来た人に見せる必要はない、自分だけ見られるアクセスカウンターを頼んだら、あっという間に設置まで終わった話。</p></a><a class="entry" href="shift-in-a-day.html"><span class="date">2026-12-10</span><h3>シフト機能が欲しいと言ったら、熊八はその日のうちに作り上げやがった</h3><p>希望日ベースでマスターが承認するシフト機能を頼んだら、その日のうちに共有カレンダーまで付いてきた話。</p></a><a class="entry" href="shrine-105936.html"><span class="date">2026-12-08</span><h3>神社を全部集めろと言ったら、熊八は十万社を超えて持ってきた</h3><p>全国の神社と祭神を集めた名録が十万社を超えた。分類のルールを決めるのが俺の仕事だった話。</p></a><a class="entry" href="ask-dont-guess.html"><span class="date">2026-12-05</span><h3>分からない時は推測で頷くなと言ったら、熊八は質問の仕方を変えた</h3><p>AIが推測で頷いて二転三転したので、分からない部分を引き出す質問をしろと教えた日の話。</p></a><a class="entry" href="bookkeeping-no-tax-accountant.html"><span class="date">2026-12-03</span><h3>税理士なしで申告できる帳簿を作れと言ったら、熊八は合格ラインを聞いてきた</h3><p>帳簿ツールの目的は税理士なしで申告できること。合格ラインを決めたら作り方が変わった話。</p></a><a class="entry" href="dont-thin-data.html"><span class="date">2026-11-24</span><h3>データを間引くなと言ったら、熊八は分割して全部送ってきた</h3><p>送るのが大変だからってデータを間引くな。精度を落とすくらいなら分割しろ、と言った日の話。</p></a><a class="entry" href="no-api-tools.html"><span class="date">2026-11-19</span><h3>APIに頼らない道具を作れと言ったら、熊八は静かに全部埋め込んだ</h3><p>外部APIに頼ると、鍵も料金も停止リスクも付いてくる。道具は静かに全部埋め込め、と決めた日の話。</p></a></section>
+<section><h2 style="color:var(--navy);border-left:5px solid var(--amber);padding-left:10px">記事一覧</h2><a class="entry" href="fcp-template-app.html"><span class="date">2026-12-10</span><h3>編集の雛形を読み替えるアプリが欲しいと言ったら、熊八はSwiftで作ってきた</h3><p>Final Cut Proの雛形編集を、新しい素材の尺に合わせて読み替えるアプリを頼んだら、Swiftで作ってきた話。再生速度は変えない、が絶対条件。</p></a><a class="entry" href="sitemap-type-unknown.html"><span class="date">2026-12-10</span><h3>不明とか取得できませんとか、日本語おかしいだろ！サイトマップは全部正常だった</h3><p>管理画面でサイトマップが全部「型不明」「取得できませんでした」。調べたら全部正常なXMLで、Google側の読み取り待ちだった話。</p></a><a class="entry" href="descriptions-recheck.html"><span class="date">2026-12-10</span><h3>説明文を全部見直せと言ったら、熊八は八百ページ分やってきた</h3><p>八百ページ分の説明文を見直したら、同じ語尾の使い回しが山ほど出てきた。道具ごとに場面と数字を入れて書き分けた話。</p></a><a class="entry" href="own-counter.html"><span class="date">2026-12-10</span><h3>独自カウンター作れる？と聞いたら、熊八はもう設置まで終わらせていた</h3><p>来た人に見せる必要はない、自分だけ見られるアクセスカウンターを頼んだら、あっという間に設置まで終わった話。</p></a><a class="entry" href="shift-in-a-day.html"><span class="date">2026-12-10</span><h3>シフト機能が欲しいと言ったら、熊八はその日のうちに作り上げやがった</h3><p>店で使うシステムにシフトの仕組みが欲しいと言ったら、その日のうちにできてきた話。</p></a><a class="entry" href="shrine-105936.html"><span class="date">2026-12-08</span><h3>神社を全部集めろと言ったら、熊八は十万社を超えて持ってきた</h3><p>全国の神社と祭神を集めた名録が十万社を超えた。分類のルールを決めるのが俺の仕事だった話。</p></a><a class="entry" href="ask-dont-guess.html"><span class="date">2026-12-05</span><h3>分からない時は推測で頷くなと言ったら、熊八は質問の仕方を変えた</h3><p>AIが推測で頷いて二転三転したので、分からない部分を引き出す質問をしろと教えた日の話。</p></a><a class="entry" href="bookkeeping-no-tax-accountant.html"><span class="date">2026-12-03</span><h3>税理士なしで申告できる帳簿を作れと言ったら、熊八は合格ラインを聞いてきた</h3><p>帳簿ツールの目的は税理士なしで申告できること。合格ラインを決めたら作り方が変わった話。</p></a><a class="entry" href="dont-thin-data.html"><span class="date">2026-11-24</span><h3>データを間引くなと言ったら、熊八は分割して全部送ってきた</h3><p>送るのが大変だからってデータを間引くな。精度を落とすくらいなら分割しろ、と言った日の話。</p></a><a class="entry" href="no-api-tools.html"><span class="date">2026-11-19</span><h3>APIに頼らない道具を作れと言ったら、熊八は静かに全部埋め込んだ</h3><p>外部APIに頼ると、鍵も料金も停止リスクも付いてくる。道具は静かに全部埋め込め、と決めた日の話。</p></a></section>
 </div>
 <footer><div class="wrap">
 <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>
@@ -55,17 +59,18 @@ footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}footer .wrap{paddin
 <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p></footer>
 <script>
 var TOOLS=[
+{site:"diary",name:"編集の雛形を読み替えるアプリが欲しいと言ったら、熊八はSwiftで作ってきた",cat:"日記",url:"fcp-template-app.html",desc:"Final Cut Proの雛形編集を、新しい素材の尺に合わせて読み替えるアプリを頼んだら、Swiftで作ってきた話。再生速度は変えない、が絶対条件。",keywords:"AI 使いこなし Final Cut Pro FCPXML Swift 動画編集 日記"},
 {site:"diary",name:"APIに頼らない道具を作れと言ったら、熊八は静かに全部埋め込んだ",cat:"日記",url:"no-api-tools.html",desc:"外部APIに頼ると、鍵も料金も停止リスクも付いてくる。道具は静かに全部埋め込め、と決めた日の話。",keywords:"AI 使いこなし API 静的サイト ツール開発 日記"},
 {site:"diary",name:"データを間引くなと言ったら、熊八は分割して全部送ってきた",cat:"日記",url:"dont-thin-data.html",desc:"送るのが大変だからってデータを間引くな。精度を落とすくらいなら分割しろ、と言った日の話。",keywords:"AI 使いこなし データ 精度 ツール開発 日記"},
 {site:"diary",name:"税理士なしで申告できる帳簿を作れと言ったら、熊八は合格ラインを聞いてきた",cat:"日記",url:"bookkeeping-no-tax-accountant.html",desc:"帳簿ツールの目的は税理士なしで申告できること。合格ラインを決めたら作り方が変わった話。",keywords:"AI 使いこなし 帳簿 確定申告 ツール開発 日記"},
 {site:"diary",name:"分からない時は推測で頷くなと言ったら、熊八は質問の仕方を変えた",cat:"日記",url:"ask-dont-guess.html",desc:"AIが推測で頷いて二転三転したので、分からない部分を引き出す質問をしろと教えた日の話。",keywords:"AI 使いこなし 質問 推測 コミュニケーション 日記"},
 {site:"diary",name:"神社を全部集めろと言ったら、熊八は十万社を超えて持ってきた",cat:"日記",url:"shrine-105936.html",desc:"全国の神社と祭神を集めた名録が十万社を超えた。分類のルールを決めるのが俺の仕事だった話。",keywords:"AI 使いこなし 神社 神名録 データベース 日記"},
-{site:"diary",name:"シフト機能が欲しいと言ったら、熊八はその日のうちに作り上げやがった",cat:"日記",url:"shift-in-a-day.html",desc:"希望日ベースでマスターが承認するシフト機能を頼んだら、その日のうちに共有カレンダーまで付いてきた話。",keywords:"AI 使いこなし シフト 会計システム 開発 日記"},
+{site:"diary",name:"シフト機能が欲しいと言ったら、熊八はその日のうちに作り上げやがった",cat:"日記",url:"shift-in-a-day.html",desc:"店で使うシステムにシフトの仕組みが欲しいと言ったら、その日のうちにできてきた話。",keywords:"AI 使いこなし シフト 開発 日記"},
 {site:"diary",name:"独自カウンター作れる？と聞いたら、熊八はもう設置まで終わらせていた",cat:"日記",url:"own-counter.html",desc:"来た人に見せる必要はない、自分だけ見られるアクセスカウンターを頼んだら、あっという間に設置まで終わった話。",keywords:"AI 使いこなし アクセスカウンター Cloudflare 日記"},
 {site:"diary",name:"説明文を全部見直せと言ったら、熊八は八百ページ分やってきた",cat:"日記",url:"descriptions-recheck.html",desc:"八百ページ分の説明文を見直したら、同じ語尾の使い回しが山ほど出てきた。道具ごとに場面と数字を入れて書き分けた話。",keywords:"AI 使いこなし 説明文 見直し 日記"},
 {site:"diary",name:"不明とか取得できませんとか、日本語おかしいだろ！サイトマップは全部正常だった",cat:"日記",url:"sitemap-type-unknown.html",desc:"管理画面でサイトマップが全部「型不明」「取得できませんでした」。調べたら全部正常なXMLで、Google側の読み取り待ちだった話。",keywords:"AI 使いこなし Search Console サイトマップ 型不明 日記"}
 ];
-var ENTRIES=[{"date": "2026-11-19", "title": "APIに頼らない道具を作れと言ったら、熊八は静かに全部埋め込んだ", "slug": "no-api-tools"}, {"date": "2026-11-24", "title": "データを間引くなと言ったら、熊八は分割して全部送ってきた", "slug": "dont-thin-data"}, {"date": "2026-12-03", "title": "税理士なしで申告できる帳簿を作れと言ったら、熊八は合格ラインを聞いてきた", "slug": "bookkeeping-no-tax-accountant"}, {"date": "2026-12-05", "title": "分からない時は推測で頷くなと言ったら、熊八は質問の仕方を変えた", "slug": "ask-dont-guess"}, {"date": "2026-12-08", "title": "神社を全部集めろと言ったら、熊八は十万社を超えて持ってきた", "slug": "shrine-105936"}, {"date": "2026-12-10", "title": "シフト機能が欲しいと言ったら、熊八はその日のうちに作り上げやがった", "slug": "shift-in-a-day"}, {"date": "2026-12-10", "title": "独自カウンター作れる？と聞いたら、熊八はもう設置まで終わらせていた", "slug": "own-counter"}, {"date": "2026-12-10", "title": "説明文を全部見直せと言ったら、熊八は八百ページ分やってきた", "slug": "descriptions-recheck"}, {"date": "2026-12-10", "title": "不明とか取得できませんとか、日本語おかしいだろ！サイトマップは全部正常だった", "slug": "sitemap-type-unknown"}];
+var ENTRIES=[{"date": "2026-12-10", "title": "編集の雛形を読み替えるアプリが欲しいと言ったら、熊八はSwiftで作ってきた", "slug": "fcp-template-app"}, {"date": "2026-11-19", "title": "APIに頼らない道具を作れと言ったら、熊八は静かに全部埋め込んだ", "slug": "no-api-tools"}, {"date": "2026-11-24", "title": "データを間引くなと言ったら、熊八は分割して全部送ってきた", "slug": "dont-thin-data"}, {"date": "2026-12-03", "title": "税理士なしで申告できる帳簿を作れと言ったら、熊八は合格ラインを聞いてきた", "slug": "bookkeeping-no-tax-accountant"}, {"date": "2026-12-05", "title": "分からない時は推測で頷くなと言ったら、熊八は質問の仕方を変えた", "slug": "ask-dont-guess"}, {"date": "2026-12-08", "title": "神社を全部集めろと言ったら、熊八は十万社を超えて持ってきた", "slug": "shrine-105936"}, {"date": "2026-12-10", "title": "シフト機能が欲しいと言ったら、熊八はその日のうちに作り上げやがった", "slug": "shift-in-a-day"}, {"date": "2026-12-10", "title": "独自カウンター作れる？と聞いたら、熊八はもう設置まで終わらせていた", "slug": "own-counter"}, {"date": "2026-12-10", "title": "説明文を全部見直せと言ったら、熊八は八百ページ分やってきた", "slug": "descriptions-recheck"}, {"date": "2026-12-10", "title": "不明とか取得できませんとか、日本語おかしいだろ！サイトマップは全部正常だった", "slug": "sitemap-type-unknown"}];
 var cur=new Date(2026,11,1);
 function renderCal(){
  var y=cur.getFullYear(),m=cur.getMonth();
@@ -76,7 +81,7 @@ function renderCal(){
    if((r===0&&c<first)||d>days){html+='<td class="empty"></td>';continue;}
    var ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
    var es=ENTRIES.filter(function(e){return e.date===ds;});
-   html+='<td class="'+(es.length?'has':'')+'"><span class="dnum">'+d+'</span>';
+   html+='<td class="'+(es.length?'has':'')+'" data-date="'+ds+'"><span class="dnum">'+d+'</span>'+(es.length?'<br><span class="cal-badge">'+es.length+'</span>':'');
    es.forEach(function(e){html+='<a href="'+e.slug+'.html">'+e.title+'</a>';});
    html+='</td>';d++;
   }
@@ -90,5 +95,6 @@ renderCal();
 </script>
 <script src="../kumagames.js" defer></script>
 <script src="../policy-snippet.js" defer></script>
-<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=92b2eb646f" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=92b2eb646f" defer>document.getElementById('calBody').addEventListener('click',function(ev){var td=ev.target.closest('td[data-date]');if(!td)return;var ds=td.getAttribute('data-date');var es=ENTRIES.filter(function(e){return e.date===ds;});var box=document.getElementById('calDayList');if(!es.length){box.innerHTML='';return;}box.innerHTML='<h3>'+ds+' の記事</h3>'+es.map(function(e){return '<a href="'+e.slug+'.html">'+e.title+'</a>';}).join('');});
+</script>
 </body></html>
