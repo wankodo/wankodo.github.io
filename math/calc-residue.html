@@ -158,12 +158,12 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">複素積分と留数：まず何を入れるか</summary>
-<p style="line-height:1.8;margin:10px 0;">この計算機は「f(z) ＝ (p z ＋ q) / ((z − a)(z − b)) の留数と閉曲線積分を求めます」という作りです。「p（分子の z の係数）」、「q（分子の定数項）」、「a（1つ目の極） b と異なる値」、「b（2つ目の極） a と異なる値」の各欄へ手元の値を入れ、「計算する」を押すと結果が表示されます。欄の並びは式の中の量の並びに対応しているので、上から順に埋めるのが自然な進め方です。</p>
+<p style="line-height:1.8;margin:10px 0;">f(z)=(pz+q)/((z−a)(z−b))の係数p・qと極a・bを入れる。2つの極での留数と、両方を含む閉曲線の積分値が出る。aとbが重なる場合はこの型の外なので注意が要る。</p>
 <p style="line-height:1.8;margin:10px 0;">結果の読み方で迷ったら、解説記事側の例題と見比べる手があります。同じ種類の値を「p（分子の z の係数）」、「q（分子の定数項）」、「a（1つ目の極） b と異なる値」、「b（2つ目の極） a と異なる値」へ入れれば、複素積分と留数の手計算と計算機の出力がどう対応するか確かめられます。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">留数と閉曲線積分、極のまわりの情報――その中身</summary>
-<p style="line-height:1.8;margin:10px 0;">複素積分と留数の根拠は下部の解説節に集約されていて、計算機はその実装です。本文では「各極での留数と、両方の極を内部に含む閉曲線 C に沿った積分 ∮ f(z) dz ＝ 2πi ×（留数の和）を手順つきで表示します」という形が示されています。なぜその手順になるのか知りたいときは、結果画面と解説節を行き来しながら読むのが一番の近道です。</p>
+<p style="line-height:1.8;margin:10px 0;">f(z)＝(pz＋q)/((z−a)(z−b))の係数p・qと極a・bを入れる。各極での留数と、両方の極を囲む閉曲線Cに沿った積分∮f(z)dz＝2πi×（留数の和）が出る。aとbが重なるとこの型から外れるので、極が2つに分かれていることが前提だ。</p>
 <p style="line-height:1.8;margin:10px 0;">この計算機の出力は、複素積分と留数の学習と検算のための目安として設計されています。大事な判断に使う場合は、公式の情報や手計算での裏付けを添えるのが安全です。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

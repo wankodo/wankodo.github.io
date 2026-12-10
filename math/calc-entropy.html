@@ -155,12 +155,12 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">入力欄の意味と押す順番（情報量とエントロピー）</summary>
-<p style="line-height:1.8;margin:10px 0;">情報量とエントロピーの入力は「確率のリスト カンマ区切り、合計が1になるように」が中心です。入力欄は「確率のリスト カンマ区切り、合計が1になるように」で、ラベルに書かれた量の対応をそのまま守ることが正確な結果への近道です。値を入れたら「計算する」を押し、出てきた結果が求めていた量かどうか、見出しの「確率分布から、自己情報量とエントロピー（ビット）を求めます」と照らして読み取ってください。</p>
+<p style="line-height:1.8;margin:10px 0;">確率のリストをカンマ区切りで入れる。合計が1になっていない入力をわざと試すと、自己情報量とエントロピーH（ビット）の意味がかえって掴みやすい。均等なほどHは大きい。</p>
 <p style="line-height:1.8;margin:10px 0;">結果が複数行で出る場合は、上から順に「条件の確認」「途中の計算」「最終結果」という流れで読むと情報量とエントロピーの手順が追えます。入力欄の近くには「各事象の確率をカンマ区切りで入力してください（例：0.5,0.25,0.25）」という案内も置かれています。急ぐ日でも最終行の直前だけは目を通すと、取り違えに気付けます。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">この計算機が扱う情報量とエントロピーの範囲</summary>
-<p style="line-height:1.8;margin:10px 0;">情報量とエントロピーの根拠は下部の解説節に集約されていて、計算機はその実装です。本文では「各事象の自己情報量 −log₂(p) と、エントロピー H ＝ −Σ p·log₂(p) を手順つきで表示します」という形が示されています。なぜその手順になるのか知りたいときは、結果画面と解説節を行き来しながら読むのが一番の近道です。</p>
+<p style="line-height:1.8;margin:10px 0;">確率pの事象1つなら自己情報量は−log₂(p)ビット、分布全体ならH＝−Σ p·log₂(p)。pが小さい事象ほど「起きたときの驚き」は大きい。確率の合計が1からずれた入力ではHの意味もずれるので、リストを入れたらまず合計を見る癖が要る。</p>
 <p style="line-height:1.8;margin:10px 0;">表示される桁数や丸め方は、結果の読み方に直結します。情報量とエントロピーの厳密な値が必要な場面では、表示値が近似である可能性を念頭に置き、解説記事の公式で確かめる余地を残してください。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

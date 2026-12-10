@@ -158,12 +158,12 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">マルコフ連鎖：まず何を入れるか</summary>
-<p style="line-height:1.8;margin:10px 0;">この計算機は「2状態のマルコフ連鎖の分布の移り変わりを求めます」という作りです。「p（状態1→状態1 の確率） 0以上1以下」、「q（状態2→状態1 の確率） 0以上1以下」、「v（初期分布で状態1にいる確率） 0以上1以下。状態1に確定なら1、状態2に確定なら0」、「n（ステップ数） 0以上50以下の整数」の各欄へ手元の値を入れ、「計算する」を押すと結果が表示されます。欄の並びは式の中の量の並びに対応しているので、上から順に埋めるのが自然な進め方です。</p>
+<p style="line-height:1.8;margin:10px 0;">遷移確率p・q、初期分布v、ステップ数n（0〜50）を入れる。分布が1ステップごとにどう寄っていくか眺めると、定常分布へ落ち着く速さの違いが数字で分かる。</p>
 <p style="line-height:1.8;margin:10px 0;">値を変えて何度も試せるのが計算機の強みです。マルコフ連鎖で一つの量だけ動かして結果の変化を眺めると、式の中でその量が果たす役割が見えてきます。入力欄の近くには「遷移行列は、行が「今の状態」、列が「次の状態」です」という案内も置かれています。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">この計算機が扱うマルコフ連鎖の範囲</summary>
-<p style="line-height:1.8;margin:10px 0;">2状態マルコフ連鎖について、nステップ後の分布と定常分布を、1ステップごとの手順つきで計算する無料の計算機ですというのがこの計算機の守備範囲です。本文では「p ＝ 1 かつ q ＝ 0 のときは、どちらの状態からも出られないため定常分布は一意に決まりません」という形が示されています。範囲の外の問題を無理に入れると、数値が出ても意味を持たないことがあるので、守備範囲の確認が仕組み理解の入口になります。</p>
+<p style="line-height:1.8;margin:10px 0;">遷移確率p・qと初期分布、ステップ数n（0〜50）を入れると、分布が1ステップごとにどう寄っていくかと定常分布が出る。ただしp＝1かつq＝0では、どちらの状態からも出られないため定常分布は1つに決まらない。初期分布を変えても同じ所へ落ち着くかどうかが読みどころだ。</p>
 <p style="line-height:1.8;margin:10px 0;">入力値の組み合わせによっては、マルコフ連鎖の特殊なケースに当たることがあります。そのとき結果の形が普段と違って見えたら、解説節の条件の話と照らすと理由が見つかります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
