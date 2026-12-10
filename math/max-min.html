@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>二次関数の最大・最小の求め方と場合分け｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="定義域つき二次関数の最大・最小を、頂点と端点の比較と場合分けで求める方法を例題で解説。最適化など、現場での使われ方も紹介します。数値を入れ替えて試せる計算機もあわせて使えます。">
+<meta name="description" content="定義域つき二次関数の最大・最小は、頂点が範囲の中にあるかどうかで場合分けが決まる。端点だけ見て答えるミスを、最適化の話と一緒に潰す。定義域の端が答えになる場合は、微分だけでは見つからない。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="二次関数の最大・最小の求め方と場合分け｜数学ツール集">
-<meta property="og:description" content="定義域つき二次関数の最大・最小を、頂点と端点の比較と場合分けで求める方法を例題で解説。最適化など、現場での使われ方も紹介します。数値を入れ替えて試せる計算機もあわせて使えます。">
+<meta property="og:description" content="定義域つき二次関数の最大・最小は、頂点が範囲の中にあるかどうかで場合分けが決まる。端点だけ見て答えるミスを、最適化の話と一緒に潰す。定義域の端が答えになる場合は、微分だけでは見つからない。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/max-min.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/max-min.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"二次関数の最大・最小の求め方と場合分け","url":"https://yorozu-dougubako.github.io/math/max-min.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/max-min.html","description":"定義域つき二次関数の最大・最小を、頂点と端点の比較と場合分けで求める方法を例題で解説。最適化など、現場での使われ方も紹介します。数値を入れ替えて試せる計算機もあわせて使えます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"二次関数の最大・最小の求め方と場合分け","url":"https://yorozu-dougubako.github.io/math/max-min.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/max-min.html","description":"定義域つき二次関数の最大・最小は、頂点が範囲の中にあるかどうかで場合分けが決まる。端点だけ見て答えるミスを、最適化の話と一緒に潰す。定義域の端が答えになる場合は、微分だけでは見つからない。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -229,7 +229,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">関数の最大・最小の読み進め方</summary>
-<p style="line-height:1.8;margin:10px 0;">時間がないときは「例題」だけ先に眺めても構いません。ただし関数の最大・最小の例題は「問題：長さ12mのロープで長方形の花壇を囲む。面積がいちばん大きくなるのは、縦・横が何mのときで、面積は何m 2 か」という設定なので、設定が自分の問題と違う場合は「どんな問題に使うか」へ戻って「定義域（例：0 ≦ x ≦ 3）が付いた二次関数の最大値・最小値を求める問題」、「長さや個数に制限がある条件で、面積や量を最大にする問題」との距離を測り直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">定義域つきの最大・最小は、頂点が範囲の中にあるかどうかで場合分けが決まる。端点だけ見て答えるミスが定番なので、その判断の順番を先に押さえてほしい。</p>
 <p style="line-height:1.8;margin:10px 0;">一通り読んだ後は、計算機ページで自分の値を入れて関数の最大・最小の結果を出すか、「限られた材料で最大の効果を出す最適化」、「利益を最大にする量や価格の検討」の事例を思い浮かべながら手順を声に出してなぞるか、どちらかで手を動かすと定着が違います。読むだけでは手順の順番が曖昧なまま残りがちです。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

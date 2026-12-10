@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>結晶とブラッグ反射 2d sinθ＝nλの解き方｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="結晶とブラッグ反射（ブラッグの法則 2d sinθ＝nλ）を、公式・手順・例題で解説。X線回折で結晶構造を調べる仕組みや、粉末回折計など実際の現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="結晶にX線を当てると、格子面の間隔で決まる角度で強く反射する。ブラッグの法則2d sinθ＝nλで結晶構造を調べる仕組みと、粉末回折計の話まで。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="結晶とブラッグ反射 2d sinθ＝nλの解き方｜物理ツール集">
-<meta property="og:description" content="結晶とブラッグ反射を、ブラッグの法則 2d sinθ＝nλ の公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="結晶にX線を当てると、格子面の間隔で決まる角度で強く反射する。ブラッグの法則2d sinθ＝nλで結晶構造を調べる仕組みと、粉末回折計の話まで。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/bragg-diffraction-crystals.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/bragg-diffraction-crystals.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"結晶とブラッグ反射 2d sinθ＝nλの解き方","url":"https://yorozu-dougubako.github.io/physics/bragg-diffraction-crystals.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/bragg-diffraction-crystals.html","description":"結晶とブラッグ反射（ブラッグの法則 2d sinθ＝nλ）を、公式・手順・例題で解説。X線回折で結晶構造を調べる仕組みや、粉末回折計など実際の現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"結晶とブラッグ反射 2d sinθ＝nλの解き方","url":"https://yorozu-dougubako.github.io/physics/bragg-diffraction-crystals.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/bragg-diffraction-crystals.html","description":"結晶にX線を当てると、格子面の間隔で決まる角度で強く反射する。ブラッグの法則2d sinθ＝nλで結晶構造を調べる仕組みと、粉末回折計の話まで。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -237,7 +237,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">結晶とブラッグ反射については、まず「現場での使われ方」の「X線回折（XRD）による結晶構造の同定」から入る読み方もあります。実物で何が起きているかを知ってから「公式・考え方」に戻ると、記号の一つひとつに顔が付きます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「X線回折（XRD）による結晶構造の同定」という現場の例が、結晶とブラッグ反射への入口になります。実物で何が起きているかを知ってから「公式・考え方」に戻ると、記号の一つひとつに顔が付きます。</p>
     <p style="margin:.6em 0;line-height:1.8;">計算の練習に入る段階では「解き方の手順」を手元に置き、「θ ＝ sin^−1(nλ/(2d)) でブラッグ角を求める」という最後の確認まで毎回通す癖を付けてください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

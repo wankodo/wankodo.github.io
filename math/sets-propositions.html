@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>集合と命題｜真理表・ド・モルガンの法則と例題｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="集合の演算と命題の真理表、ド・モルガンの法則の使い方を例題で解説します。プログラムの条件分岐やデータベース検索、デジタル回路など、現場での使われ方も紹介します。計算機で答え合わせをしながら読み進められます。">
+<meta name="description" content="集合の演算と命題の真理表、ド・モルガンの法則は、条件を正確に言葉にするための道具だ。プログラムの条件分岐やデータベース検索、デジタル回路も同じ言葉で書かれている。真理表は、命題の同値性を機械的に判定する最終手段だ。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="集合と命題｜真理表・ド・モルガンの法則と例題｜数学ツール集">
-<meta property="og:description" content="集合の演算と命題の真理表、ド・モルガンの法則の使い方を例題で解説します。プログラムの条件分岐やデータベース検索、デジタル回路など、現場での使われ方も紹介します。計算機で答え合わせをしながら読み進められます。">
+<meta property="og:description" content="集合の演算と命題の真理表、ド・モルガンの法則は、条件を正確に言葉にするための道具だ。プログラムの条件分岐やデータベース検索、デジタル回路も同じ言葉で書かれている。真理表は、命題の同値性を機械的に判定する最終手段だ。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/sets-propositions.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/sets-propositions.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"集合と命題","url":"https://yorozu-dougubako.github.io/math/sets-propositions.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/sets-propositions.html","description":"集合の演算と命題の真理表、ド・モルガンの法則の使い方を例題で解説します。プログラムの条件分岐やデータベース検索、デジタル回路など、現場での使われ方も紹介します。計算機で答え合わせをしながら読み進められます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"集合と命題","url":"https://yorozu-dougubako.github.io/math/sets-propositions.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/sets-propositions.html","description":"集合の演算と命題の真理表、ド・モルガンの法則は、条件を正確に言葉にするための道具だ。プログラムの条件分岐やデータベース検索、デジタル回路も同じ言葉で書かれている。真理表は、命題の同値性を機械的に判定する最終手段だ。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -237,7 +237,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">集合と命題の読み進め方</summary>
-<p style="line-height:1.8;margin:10px 0;">時間がないときは「例題」だけ先に眺めても構いません。ただし集合と命題の例題は「問題：あるクラス40人のうち、サッカー部に入っている生徒は18人、吹奏楽部に入っている生徒は15人、両方に入っている生徒は7人いる。どちらか一方でも入っている生徒と、どちらにも入っ」という設定なので、設定が自分の問題と違う場合は「どんな問題に使うか」へ戻って「「AにもBにも当てはまるもの」「どちらか一方でも当てはまるもの」を数えたり拾い上げたりする問題」、「「〜でないもの」を全体から考える補集合の問題」との距離を測り直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">集合の言葉と命題の言葉は、同じ条件を2通りに書いたものだ。ド・モルガンの法則は、否定を分配すると「かつ」と「または」が入れ替わる、という一文に尽きる。</p>
 <p style="line-height:1.8;margin:10px 0;">「考え出した人」の節は集合と命題の来歴を知るための読み物で、計算そのものには必須ではありません。逆に「プログラムの条件分岐」、「データベース検索とデータ分析」の話は、方法の使いどころを具体的にイメージする助けになるので、例題の後に一度目を通す価値があります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

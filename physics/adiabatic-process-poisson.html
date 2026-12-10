@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>断熱変化とポアソンの式 解き方と比熱比γの意味｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="断熱変化とポアソンの式（TV^(γ−1)＝一定、pV^γ＝一定）の使い方を、公式・手順・例題で解説。比熱比γの意味、ディーゼルエンジンの圧縮加熱や大気の断熱減率など現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="熱の出入りなしに圧縮すると気体は熱くなる。ポアソンの式TV^(γ−1)＝一定、pV^γ＝一定と比熱比γの意味、ディーゼルエンジンの圧縮加熱や大気の断熱減率への当てはめまで。計算機つき。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="断熱変化とポアソンの式 解き方と比熱比γの意味｜物理ツール集">
-<meta property="og:description" content="断熱圧縮で気体が熱くなる理由はポアソンの式で計算できる。公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="熱の出入りなしに圧縮すると気体は熱くなる。ポアソンの式TV^(γ−1)＝一定、pV^γ＝一定と比熱比γの意味、ディーゼルエンジンの圧縮加熱や大気の断熱減率への当てはめまで。計算機つき。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/adiabatic-process-poisson.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/adiabatic-process-poisson.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"断熱変化とポアソンの式 解き方と比熱比γの意味","url":"https://yorozu-dougubako.github.io/physics/adiabatic-process-poisson.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/adiabatic-process-poisson.html","description":"断熱変化とポアソンの式（TV^(γ−1)＝一定、pV^γ＝一定）の使い方を、公式・手順・例題で解説。比熱比γの意味、ディーゼルエンジンの圧縮加熱や大気の断熱減率など現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"断熱変化とポアソンの式 解き方と比熱比γの意味","url":"https://yorozu-dougubako.github.io/physics/adiabatic-process-poisson.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/adiabatic-process-poisson.html","description":"熱の出入りなしに圧縮すると気体は熱くなる。ポアソンの式TV^(γ−1)＝一定、pV^γ＝一定と比熱比γの意味、ディーゼルエンジンの圧縮加熱や大気の断熱減率への当てはめまで。計算機つき。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -239,7 +239,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">まず自分の疑問が、「断熱圧縮したあとの気体の温度を求める問題（自転車の空気入れが熱くなる理由の定…」に近いかどうかを確かめてください。近いと感じたら「解き方の手順」を開き、「γ の値を決める」から順に自分の数値を当てはめていくのが近道です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">出発点は、「断熱圧縮したあとの気体の温度を求める問題（自転車の空気入れが熱くなる理由の定…」という場面に自分の問題が当てはまるかの見分けです。近いと感じたら「解き方の手順」を開き、「γ の値を決める」から順に自分の数値を当てはめていくのが近道です。</p>
     <p style="margin:.6em 0;line-height:1.8;">断熱変化とポアソンの式の手順でつまずいたら、その都度「公式・考え方」に戻って記号の意味を確認する読み方が向いています。最後に「気体の状態方程式」など関連項目へ目を通すと、次に学ぶべきものも決まります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

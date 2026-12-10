@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ベルヌーイの定理 流速と圧力の関係・解き方｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="ベルヌーイの定理の使い方を、公式・手順・例題で解説。流速と圧力と高さの関係、動圧の求め方、ピトー管やベンチュリ流量計、飛行機の翼など現場での使われ方まで紹介します。対応する計算機つき。">
+<meta name="description" content="流れが速い所では圧力が下がる。流速と圧力と高さの関係、動圧の求め方、ピトー管やベンチュリ流量計、飛行機の翼への当てはめまで。計算機も付いている。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="ベルヌーイの定理 流速と圧力の関係・解き方｜物理ツール集">
-<meta property="og:description" content="流れが速い場所では圧力が下がる。ベルヌーイの定理による圧力と動圧の計算を、公式・手順・例題と「現場での使われ方」で解説。計算機つき。">
+<meta property="og:description" content="流れが速い所では圧力が下がる。流速と圧力と高さの関係、動圧の求め方、ピトー管やベンチュリ流量計、飛行機の翼への当てはめまで。計算機も付いている。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/bernoullis-theorem.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/bernoullis-theorem.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ベルヌーイの定理 流速と圧力の関係・解き方","url":"https://yorozu-dougubako.github.io/physics/bernoullis-theorem.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/bernoullis-theorem.html","description":"ベルヌーイの定理の使い方を、公式・手順・例題で解説。流速と圧力と高さの関係、動圧の求め方、ピトー管やベンチュリ流量計、飛行機の翼など現場での使われ方まで紹介します。対応する計算機つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ベルヌーイの定理 流速と圧力の関係・解き方","url":"https://yorozu-dougubako.github.io/physics/bernoullis-theorem.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/physics/bernoullis-theorem.html","description":"流れが速い所では圧力が下がる。流速と圧力と高さの関係、動圧の求め方、ピトー管やベンチュリ流量計、飛行機の翼への当てはめまで。計算機も付いている。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -246,7 +246,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">おすすめは「例題」から逆向きに読む方法です。「水（密度 1,000 kg/m^3）の流れで、点1の圧力が 2,000 hPa、流速が 1.0 m/s、点2の流…」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「例題」から逆向きに読むと、式の各部分の役割が見えやすくなります。「水（密度 1,000 kg/m^3）の流れで、点1の圧力が 2,000 hPa、流速が 1.0 m/s、点2の流…」という問題を見て、どの量が与えられ何を求めるのかを先に掴んでから「公式・考え方」へ戻ると、式の各部分が何のためにあるのか分かりやすくなります。</p>
     <p style="margin:.6em 0;line-height:1.8;">そのあと「解き方の手順」で自分の解き方と比べ、最後の「必要なら hPa に戻す」まで含めて検算の習慣を付けると、似た問題でも崩れにくくなります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

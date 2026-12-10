@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>循環小数を分数に直す方法と例題・有理数の判定｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="循環小数を分数に直す手順を、循環節の扱い方と例題で解説します。有理数かどうかの判定や、コンピュータの計算誤差との関わりなど、現場での使われ方もあわせて紹介します。歴史的な背景や考え出した人にも触れています。">
+<meta name="description" content="循環小数は、xと置いて10の累乗倍した式を引くと分数に戻る。有理数かどうかの判定や、コンピュータの計算誤差の話も、この往復の上にある。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="循環小数を分数に直す方法と例題・有理数の判定｜数学ツール集">
-<meta property="og:description" content="循環小数を分数に直す手順を、循環節の扱い方と例題で解説します。有理数かどうかの判定や、コンピュータの計算誤差との関わりなど、現場での使われ方もあわせて紹介します。歴史的な背景や考え出した人にも触れています。">
+<meta property="og:description" content="循環小数は、xと置いて10の累乗倍した式を引くと分数に戻る。有理数かどうかの判定や、コンピュータの計算誤差の話も、この往復の上にある。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/recurring-decimal.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/recurring-decimal.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"循環小数を分数に直す方法と例題・有理数の判定","url":"https://yorozu-dougubako.github.io/math/recurring-decimal.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/recurring-decimal.html","description":"循環小数を分数に直す手順を、循環節の扱い方と例題で解説します。有理数かどうかの判定や、コンピュータの計算誤差との関わりなど、現場での使われ方もあわせて紹介します。歴史的な背景や考え出した人にも触れています。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"循環小数を分数に直す方法と例題・有理数の判定","url":"https://yorozu-dougubako.github.io/math/recurring-decimal.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/recurring-decimal.html","description":"循環小数は、xと置いて10の累乗倍した式を引くと分数に戻る。有理数かどうかの判定や、コンピュータの計算誤差の話も、この往復の上にある。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -233,7 +233,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">このページの歩き方――循環小数を分数に直す</summary>
-<p style="line-height:1.8;margin:10px 0;">このページは「0.272727… のような循環小数を分数に直す問題」、「0.1232323… のように、循環しない部分と循環する部分が混ざった小数を直す問題」のような場面を入口に置いています。自分の課題がそこに近いと分かったら、次は「公式・考え方」の順に考え方を追い、最後に例題で数字の動きを確かめる読み方が循環小数を分数に直すには合います。</p>
+<p style="line-height:1.8;margin:10px 0;">循環小数を分数に戻す作業は、循環節の長さだけ10を掛けて引く、という一点だ。どこから繰り返すかを見極める所が最初の分かれ目になる。</p>
 <p style="line-height:1.8;margin:10px 0;">途中で記号の意味を見失ったら、「公式・考え方」あたりまで戻るのが確実です。循環小数を分数に直すでは記号の置き方そのものが考え方の一部なので、前に戻ることは後退ではなく、むしろ本筋の読み方です。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">

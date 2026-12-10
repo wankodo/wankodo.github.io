@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>交流回路とリアクタンス 計算機｜物理ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-physics.svg">
-<meta name="description" content="交流回路の誘導性・容量性リアクタンスとインピーダンスを解き方の手順つきで計算する無料の計算機です。XL＝2πfL、XC＝1/(2πfC)、Z＝√(R²＋(XL−XC)²) と、電圧があれば電流まで求めます。交流回路の解説記事つき。">
+<meta name="description" content="XL＝2πfL、XC＝1/(2πfC)、Z＝√(R²＋(XL−XC)²)。誘導性・容量性リアクタンスとインピーダンスを出し、電圧があれば電流まで求める計算機。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="物理ツール集">
 <meta property="og:title" content="交流回路とリアクタンス 計算機｜物理ツール集">
-<meta property="og:description" content="周波数と抵抗・インダクタンス・電気容量からリアクタンスとインピーダンスを手順つきで計算する無料の計算機です。">
+<meta property="og:description" content="XL＝2πfL、XC＝1/(2πfC)、Z＝√(R²＋(XL−XC)²)。誘導性・容量性リアクタンスとインピーダンスを出し、電圧があれば電流まで求める計算機。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/physics/calc-ac-circuits-reactance.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/physics/calc-ac-circuits-reactance.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/physics/ogp-physics.png">
@@ -126,7 +126,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"交流回路とリアクタンス 計算機","url":"https://yorozu-dougubako.github.io/physics/calc-ac-circuits-reactance.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"交流回路の誘導性・容量性リアクタンスとインピーダンスを解き方の手順つきで計算する無料の計算機です。XL＝2πfL、XC＝1/(2πfC)、Z＝√(R²＋(XL−XC)²) と、電圧があれば電流まで求めます。交流回路の解説記事つき。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"交流回路とリアクタンス 計算機","url":"https://yorozu-dougubako.github.io/physics/calc-ac-circuits-reactance.html","applicationCategory":"EducationalApplication","operatingSystem":"Webブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"XL＝2πfL、XC＝1/(2πfC)、Z＝√(R²＋(XL−XC)²)。誘導性・容量性リアクタンスとインピーダンスを出し、電圧があれば電流まで求める計算機。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -203,7 +203,7 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">このページの歩き方</summary>
-    <p style="margin:.6em 0;line-height:1.8;">まず「何を求めたいか」を決めてください。交流回路とリアクタンスでは、求める量によって入れる欄が変わります。「周波数 f [Hz]」、「抵抗 R [Ω]」、「インダクタンス L [H]」、「電気容量 C [μF]」と「電圧の実効値 V [V]」のうち必要な欄を埋めて「計算する」を押します。</p>
+    <p style="margin:.6em 0;line-height:1.8;">入口で「何を求めたいか」を選んでから数値を入れてください。交流回路とリアクタンスでは、求める量によって入れる欄が変わります。「周波数 f [Hz]」、「抵抗 R [Ω]」、「インダクタンス L [H]」、「電気容量 C [μF]」と「電圧の実効値 V [V]」のうち必要な欄を埋めて「計算する」を押します。</p>
     <p style="margin:.6em 0;line-height:1.8;">交流回路とリアクタンスの結果の読み方は、手順の最後に置かれた数値が答えで、その手前が途中経過です。桁数が常識的かどうかも、あわせて眺めてください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">

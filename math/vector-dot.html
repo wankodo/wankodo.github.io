@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ベクトルの内積の公式となす角の求め方・例題｜数学ツール集</title>
 <link rel="icon" type="image/svg+xml" href="favicon-math.svg">
-<meta name="description" content="ベクトルの和・差・大きさ・なす角の公式と、内積の計算手順を例題で解説します。3Dの明るさや力の仕事など、内積が現場で果たす役割もあわせて紹介します。考え出した人の話もあわせて読めます。">
+<meta name="description" content="内積は、2つのベクトルがどれだけ同じ向きを向いているかの数だ。なす角の求め方まで進むと、3Dの明るさや力の仕事みたいな計算の意味が見える。内積の符号で、なす角が鋭角か鈍角かも判定できる。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="数学ツール集">
 <meta property="og:title" content="ベクトルの内積の公式となす角の求め方・例題｜数学ツール集">
-<meta property="og:description" content="ベクトルの和・差・大きさ・なす角の公式と、内積の計算手順を例題で解説します。3Dの明るさや力の仕事など、内積が現場で果たす役割もあわせて紹介します。考え出した人の話もあわせて読めます。">
+<meta property="og:description" content="内積は、2つのベクトルがどれだけ同じ向きを向いているかの数だ。なす角の求め方まで進むと、3Dの明るさや力の仕事みたいな計算の意味が見える。内積の符号で、なす角が鋭角か鈍角かも判定できる。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/math/vector-dot.html">
 <link rel="canonical" href="https://yorozu-dougubako.github.io/math/vector-dot.html">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/math/ogp-math.png">
@@ -125,7 +125,7 @@ gtag('config', 'G-QQ4435VBMK');
 .privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
 </style>
 <!-- yd-jsonld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ベクトルの内積の公式となす角の求め方・例題","url":"https://yorozu-dougubako.github.io/math/vector-dot.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/vector-dot.html","description":"ベクトルの和・差・大きさ・なす角の公式と、内積の計算手順を例題で解説します。3Dの明るさや力の仕事など、内積が現場で果たす役割もあわせて紹介します。考え出した人の話もあわせて読めます。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ベクトルの内積の公式となす角の求め方・例題","url":"https://yorozu-dougubako.github.io/math/vector-dot.html","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/math/vector-dot.html","description":"内積は、2つのベクトルがどれだけ同じ向きを向いているかの数だ。なす角の求め方まで進むと、3Dの明るさや力の仕事みたいな計算の意味が見える。内積の符号で、なす角が鋭角か鈍角かも判定できる。"}</script>
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
 </head>
@@ -253,7 +253,7 @@ gtag('config', 'G-QQ4435VBMK');
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">このページの歩き方――ベクトルの成分計算・内積</summary>
-<p style="line-height:1.8;margin:10px 0;">時間がないときは「例題」だけ先に眺めても構いません。ただしベクトルの成分計算・内積の例題は「問題： a ＝ (1, 2)、 b ＝ (3, 4) のとき、内積 a ・ b と、2つのベクトルのなす角を求めよ」という設定なので、設定が自分の問題と違う場合は「どんな問題に使うか」へ戻って「ベクトル a ＝ (a 1 , a 2 )、 b ＝ (b 1 , b 2 ) の和・差・大きさを求める問題」、「2つのベクトルの 内積 a ・ b を求め、なす角や垂直かどうかを調べる問題」との距離を測り直してください。</p>
+<p style="line-height:1.8;margin:10px 0;">内積は、2つのベクトルがどれだけ同じ向きを向いているかの数だ。成分の計算と、大きさとなす角の式が同じ値になる理由を並べて読むとよい。</p>
 <p style="line-height:1.8;margin:10px 0;">一通り読んだ後は、計算機ページで自分の値を入れてベクトルの成分計算・内積の結果を出すか、「3Dゲーム・アニメーションの明るさ（ Lambert 反射）」、「力の仕事」の事例を思い浮かべながら手順を声に出してなぞるか、どちらかで手を動かすと定着が違います。読むだけでは手順の順番が曖昧なまま残りがちです。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
