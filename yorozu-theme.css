@@ -7,7 +7,7 @@ html[data-yd-theme="shinto"]:not([data-theme="andy"]){
   --amber:#b93a26; --amber-d:#9c2f1d;
   --bg:#faf8f2; --paper:#faf8f2; --card:#ffffff; --panel:#ffffff;
   --surface:#ffffff; --surface-2:#f3efe4;
-  --ink:#26231f; --ink2:#4a463e; --ink-soft:#55514a; --ink-faint:#8a857a;
+  --ink:#26231f; --ink2:#4a463e; --ink-soft:#55514a; --ink-faint:#6f6a60;
   --mut:#6f6a60; --muted:#6f6a60; --sub:#6f6a60;
   --line:#e3ded2; --soft:#f3efe4; --chip:#f3efe4;
   --accent:#b93a26; --red:#a83a2a; --green:#3d6b35;
@@ -87,6 +87,18 @@ html[data-yd-theme="shinto"]:not([data-theme="andy"]) textarea:focus{
   outline:2px solid #b93a26; outline-offset:0; border-color:#b93a26;
 }
 html[data-yd-theme="shinto"]:not([data-theme="andy"]) .badge{border-radius:3px; font-weight:600}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .badge-genre{
+  background:#f3efe4; color:#9c2f1d; border-color:#c9c2b2;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .badge-lv{
+  background:#eef0ea; color:#2e2a24; border-color:#c9c2b2;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .badge-calc{
+  background:#e9efe4; color:#33582c; border-color:#b9c4ae;
+}
+html[data-yd-theme="shinto"]:not([data-theme="andy"]) .btn{
+  background:#b93a26; color:#ffffff;
+}
 html[data-yd-theme="shinto"]:not([data-theme="andy"]) .chip{border-radius:2px; box-shadow:none}
 
 /* リンクと表 */
