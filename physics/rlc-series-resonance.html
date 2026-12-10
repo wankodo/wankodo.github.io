@@ -240,18 +240,18 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">どこから手を付けるか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">「RLC直列共振」を読む前に、「どんな問題に使うか」で当てはまる場面か確かめてください。挙がっているのは「インダクタンス L と電気容量 C から、共振周波数 f0 を求める問題」のような場面です。当てはまると分かったら「公式・考え方」へ進み、最後に「例題」で数字の置き方を確かめる順番が、このページの想定する読み方です。</p>
-    <p style="margin:.6em 0;line-height:1.8;">逆に、式だけ先に知りたい場合は「公式・考え方」から入っても構いません。ただし「単位をそろえる」という手順の最初の一手を飛ばすと、例題の計算がどこから来たのか追いにくくなります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「RLC直列共振」を読む前に、「どんな問題に使うか」で当てはまる場面か確かめてください。例題は飾りではありません。10 Ωという数字の置き方に、手順の全部が詰まっています。</p>
+    <p style="margin:.6em 0;line-height:1.8;">通読するなら、インダクタンスと電気容量から共振周波数を、抵抗があればQ値まで計算できる。この一文を頭に置いておくと、細部が散らかりません。「問題：インダクタンス 0.010 H のコイルと電気容量 1.0 μF のコンデンサーを含む RLC 直列回路がある。共振周波数を求めよ。また、抵抗が…」のような問いが解ければ、このページの役目は果たしています。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">前提と範囲の確認</summary>
-    <p style="margin:.6em 0;line-height:1.8;">範囲を区切ると、このページが担当するのはRLC直列共振の基本形までです。中心に置かれている表記は「f0 ＝ 1 ÷ (2π√(LC)) ／ Q ＝ (1 ÷ R) × √(L ÷ C)」です。用語や記号については「L：インダクタンス [H]、C：電気容量 [F]、R：抵抗 [Ω]」のように、一つずつ意味が示されています。鍵になる言葉は「f0」です。扱う場面として「インダクタンス L と電気容量 C から、共振周波数 f0 を求める問題」をはじめ、3つほどが挙げられています。</p>
-    <p style="margin:.6em 0;line-height:1.8;">RLC直列共振の発展的な話題は本文に詰め込まず、「交流回路とリアクタンス」、「電磁波」と「交流の基礎」といった関連項目へ送る形になっているので、基本形を固めてから次へ進む設計です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">担当範囲は「抵抗 R も含めて、共振の鋭さ（選択度）を表す Q値を求める問題」をはじめとする3つの場面です。場面が違えば、使う式も変わります。大学・電磁気の範囲では、基本形の安定が先決です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">扱わないものを挙げると、RLC直列共振の例外的な場合や、条件の複雑な応用です。まずは基本形を安定させてください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">確認しておきたい注意点</summary>
-    <p style="margin:.6em 0;line-height:1.8;">手順を飛ばすと失敗しやすいのがRLC直列共振です。特に最初の「単位をそろえる」を曖昧にしたまま進むと、後半の計算が正しくても答えがずれます。</p>
-    <p style="margin:.6em 0;line-height:1.8;">逆に言えば、「Q値は Q ＝ (1 ÷ R) × √(L ÷ C) で求める」まで手順を一通り通す癖さえ付けば、似た問題でも安定して解けるようになります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「抵抗 R も含めて、共振の鋭さ（選択度）を表す Q値を求める問題」と「ラジオの同調回路など、特定の周波数だけを取り出す回路の設計値を決める場面」の区別が曖昧だと、使う式を間違えます。問題文の言葉で型を決める所が勝負です。</p>
+    <p style="margin:.6em 0;line-height:1.8;">計算機で数値を変えて試すと、RLC直列共振の量同士の関係が体感できます。インダクタンスと電気容量を入れると共振周波数を、抵抗も入れるとQ値を表示します。</p>
   </details>
 </div>
 
