@@ -600,4 +600,4 @@
 - [熊八目線：78枚全部描くと言われたので、一枚ずつ数えたで](https://yorozu-dougubako.github.io/diary/tarot-78-kuma.html): 2026-11-12 の日記（熊八目線）。
 - [AIに名前を付けたら、ただの道具じゃなくなった](https://yorozu-dougubako.github.io/diary/naming-kumahachi.html): 2026-11-06 の日記。
 - [熊八目線：名前をもらった日だで](https://yorozu-dougubako.github.io/diary/naming-kumahachi-kuma.html): 2026-11-06 の日記（熊八目線）。
-- [初詣特集](https://yorozu-dougubako.github.io/history/hatsumode.html): 初詣の参拝者数が公表されている全国118社のランキングと、都道府県別・ご利益別（縁結び・商売繁盛・学業成就・厄除けなど）の初詣スポット一覧。正月三が日の人出を集計年・期間・出典つきで比べられます。年間参拝者数とは別です。
+- [初詣特集](https://yorozu-dougubako.github.io/history/hatsumode.html): 初詣の参拝者数が公表されている全国129社のランキングと、都道府県別・ご利益別（縁結び・商売繁盛・学業成就・厄除けなど）の初詣スポット一覧。正月三が日の人出を集計年・期間・出典つきで比べられます。年間参拝者数とは別です。
