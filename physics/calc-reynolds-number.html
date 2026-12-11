@@ -200,17 +200,17 @@ gtag('config', 'G-QQ4435VBMK');
 <div class="wrap" data-fold-guide="1" style="margin-top:1.2em;margin-bottom:1.2em;">
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">まず何から読むか</summary>
-    <p style="margin:.6em 0;line-height:1.8;">この道具の守備範囲は「密度・流速・代表長さ・粘性係数からレイノルズ数を計算します」ところまでです。例の数値1.0あたりを入れて一度計算し、結果の桁を眺める所から始めるのがおすすめです。</p>
-    <p style="margin:.6em 0;line-height:1.8;">結果が出たら、単位と桁を必ず眺めてください。手順表示の途中経過も、検算の材料として使えます。</p>
+    <p style="margin:.6em 0;line-height:1.8;">この道具の守備範囲は「密度・流速・代表長さ・粘性係数からレイノルズ数を計算します」ところまでです。結果が予想と大きく違ったら、「流体の密度 ρ [kg/m³]」の単位[kg/m³]との対応を疑ってください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「風洞・水槽の模型実験（相似則）」を思い浮かべると、「L」[m]と「η」[Pa・s]を取り違えると、答えの桁が場面に合わなくなります。「配管・化学プラントの設計」の場面でも同じで、式「Re ＝ ρvL ÷ η」の形だけ覚えて記号の意味を忘れると、応用で手が止まります。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">内容の中心と前提</summary>
     <p style="margin:.6em 0;line-height:1.8;">扱うのはレイノルズ数の標準的な形です。流速 v [m/s]や代表長さ L [m]といった量の対応付けを自動化しています。配管設計では、層流と乱流で圧力損失の見積もり方が変わります。</p>
-    <p style="margin:.6em 0;line-height:1.8;">扱わないものは、条件の崩れた場面と、範囲外の応用です。基本形の計算に絞ってあります。</p>
+    <p style="margin:.6em 0;line-height:1.8;">「飛行機の翼や船体は、実物大で実験できないため模型で風洞・水槽実験を行います」——「風洞・水槽の模型実験（相似則）」のこの読み方が、結果の意味を決めます。「実物と模型で流れを再現する相似実験で、合わせるべき条件を求める問題」と「配管の中を流れる水や油が、層流か乱流かを見積もる問題」では入り方が違うので、自分の型を先に決めてください。</p>
   </details>
   <details style="border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7em 1em;margin:.6em 0;">
     <summary style="cursor:pointer;font-weight:700;">確認しておきたい注意点</summary>
-    <p style="margin:.6em 0;line-height:1.8;">層流・遷移域・乱流の境目（2,300／4,000）は管内流の場合の目安です。結果を読む時は、その前提を思い出してください。「流速 v」と「代表長さ L」は、指で追いながら入れてください。</p>
+    <p style="margin:.6em 0;line-height:1.8;">層流・遷移域・乱流の境目（2,300／4,000）は管内流の場合の目安です。結果を読む時は、その前提を思い出してください。「η」[Pa・s]と「L」[m]を取り違えると、答えの桁が場面に合わなくなります。</p>
     <p style="margin:.6em 0;line-height:1.8;">単位と桁の確認を最後に通す癖さえ付けば、レイノルズ数の計算で大きく崩れることはありません。</p>
   </details>
 </div>
