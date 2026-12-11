@@ -547,6 +547,14 @@
 > スマホもネットもAIも、「情報をどう表し、どう処理するか」の学問として捉える情報コーナー。トップは [情報ツール集](https://yorozu-dougubako.github.io/informatics/) です。
 
 - [特集：アラン・チューリング](https://yorozu-dougubako.github.io/informatics/alan-turing.html): 「計算とは何か」を定義し、「機械は考えられるか」と問うた人の問いと人生。チューリングマシン、エニグマ解読、チューリングテストまで。
+- [パスワード強度チェッカー](https://yorozu-dougubako.github.io/informatics/password-strength.html): 長さと文字の種類から強さをエントロピーと総当たり時間で判定。強いパスワードの生成もできます。仕組みの解説付き。
+- [QRコード生成](https://yorozu-dougubako.github.io/informatics/qr-code.html): 文字列からQRコードをブラウザ内だけで生成し、PNGで保存できます。仕組みの解説付き。
+- [文字数・バイト数カウンタ](https://yorozu-dougubako.github.io/informatics/text-counter.html): 見た目の文字数・符号位置・UTF-8バイト数を分けて数えます。原稿用紙換算つき。仕組みの解説付き。
+- [ハッシュ計算（SHA-256など）](https://yorozu-dougubako.github.io/informatics/hash.html): 文字列とファイルのSHA-256などのハッシュ値を計算し、照合もできます。仕組みの解説付き。
+- [進数変換（2進・10進・16進）](https://yorozu-dougubako.github.io/informatics/base-conversion.html): 2進・8進・10進・16進と任意の進数を、大きな整数でも正確に変換します。仕組みの解説付き。
+- [色コード変換（RGB・HEX・HSL）](https://yorozu-dougubako.github.io/informatics/color-conversion.html): RGB・HEX・HSL・HSVを相互変換し、文字とのコントラスト比も測れます。仕組みの解説付き。
+- [IPアドレス・サブネット計算](https://yorozu-dougubako.github.io/informatics/subnet.html): IPアドレスとCIDRからネットワークの範囲と使えるホスト数を計算します。仕組みの解説付き。
+- [データ容量変換（GB・TB・ビット）](https://yorozu-dougubako.github.io/informatics/data-size.html): バイト・GB・TB・ビットを1000倍と1024倍の両方で換算し、転送時間も出します。仕組みの解説付き。
 
 ## 映像制作
 

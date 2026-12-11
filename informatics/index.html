@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>情報ツール(解説付き)</title>
 <link rel="icon" type="image/svg+xml" href="favicon-informatics.svg">
-<meta name="description" content="スマホもAIも、突き詰めれば「情報をどう表し、どう処理するか」の話。今はアラン・チューリング特集を公開中。計算機ではなく、考え方を読むコーナーです。">
+<meta name="description" content="パスワード強度、QRコード生成、ハッシュ、進数変換、サブネット計算など、情報系の計算機8本を仕組みの解説付きで公開中。特集「アラン・チューリング」も読めます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="情報ツール集">
 <meta property="og:title" content="情報ツール(解説付き)">
-<meta property="og:description" content="スマホもAIも、突き詰めれば「情報をどう表し、どう処理するか」の話。今はアラン・チューリング特集を公開中。計算機ではなく、考え方を読むコーナーです。">
+<meta property="og:description" content="パスワード強度、QRコード生成、ハッシュ、進数変換、サブネット計算など、情報系の計算機8本を仕組みの解説付きで公開中。特集「アラン・チューリング」も読めます。">
 <meta property="og:url" content="https://yorozu-dougubako.github.io/informatics/">
 <meta property="og:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
 <meta property="og:image:width" content="1200">
@@ -163,6 +163,60 @@ html[data-theme="andy"] .result-group-head{color:#d8f1f6}
 </header>
 
 <div class="wrap">
+<!-- informatics-tools:start -->
+  <section class="card">
+    <h2>計算機・ツール（仕組みの解説付き）</h2>
+    <p>どれもブラウザの中だけで計算し、入力は送信されません。計算機の下に「どういう仕組みなのか」の解説を置いています。</p>
+    <div class="tool-card">
+      <h3><a href="password-strength.html">パスワード強度チェッカー</a></h3>
+      <p><span class="badge badge-genre">セキュリティ</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+      <p>長さと文字の種類から「破るのに何通り試す必要があるか」を数え、総当たりにかかる時間の目安まで出します。入力はこの端末の外に出ません。</p>
+      <p class="tc-links"><a href="password-strength.html">使ってみる・仕組みを読む</a></p>
+    </div>
+    <div class="tool-card">
+      <h3><a href="qr-code.html">QRコード生成</a></h3>
+      <p><span class="badge badge-genre">データの表現</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+      <p>文字列を白黒のマス目に変える仕組みを、その場で実行します。誤り訂正レベルM、最大213バイトまで。入力は送信されません。</p>
+      <p class="tc-links"><a href="qr-code.html">使ってみる・仕組みを読む</a></p>
+    </div>
+    <div class="tool-card">
+      <h3><a href="text-counter.html">文字数・バイト数カウンタ</a></h3>
+      <p><span class="badge badge-genre">データの表現</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+      <p>「何文字か」は数え方で変わります。見た目の文字数、Unicodeの符号位置、UTF-8のバイト数を分けて数えます。</p>
+      <p class="tc-links"><a href="text-counter.html">使ってみる・仕組みを読む</a></p>
+    </div>
+    <div class="tool-card">
+      <h3><a href="hash.html">ハッシュ計算（SHA-256など）</a></h3>
+      <p><span class="badge badge-genre">セキュリティ</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+      <p>文字列やファイルから「指紋」を作ります。1文字変えるだけで指紋は別物になる、その仕組みも解説します。</p>
+      <p class="tc-links"><a href="hash.html">使ってみる・仕組みを読む</a></p>
+    </div>
+    <div class="tool-card">
+      <h3><a href="base-conversion.html">進数変換（2進・10進・16進）</a></h3>
+      <p><span class="badge badge-genre">データの表現</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+      <p>同じ数を、2進数・8進数・10進数・16進数で書き分けます。大きな整数も桁落ちなく変換します。</p>
+      <p class="tc-links"><a href="base-conversion.html">使ってみる・仕組みを読む</a></p>
+    </div>
+    <div class="tool-card">
+      <h3><a href="color-conversion.html">色コード変換（RGB・HEX・HSL）</a></h3>
+      <p><span class="badge badge-genre">データの表現</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+      <p>同じ色を、光の三原色・16進コード・色相と明るさの3つの書き方で行き来します。文字とのコントラスト比も測れます。</p>
+      <p class="tc-links"><a href="color-conversion.html">使ってみる・仕組みを読む</a></p>
+    </div>
+    <div class="tool-card">
+      <h3><a href="subnet.html">IPアドレス・サブネット計算</a></h3>
+      <p><span class="badge badge-genre">ネットワーク</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+      <p>192.168.1.10/24 の「/24」が何を区切っているのか。ネットワークの範囲と使えるアドレス数を計算します。</p>
+      <p class="tc-links"><a href="subnet.html">使ってみる・仕組みを読む</a></p>
+    </div>
+    <div class="tool-card">
+      <h3><a href="data-size.html">データ容量変換（GB・TB・ビット）</a></h3>
+      <p><span class="badge badge-genre">データの表現</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+      <p>1GBは何MBか、なぜ買ったディスクは表示より小さく見えるのか。1000倍と1024倍の両方で換算します。</p>
+      <p class="tc-links"><a href="data-size.html">使ってみる・仕組みを読む</a></p>
+    </div>
+  </section>
+<!-- informatics-tools:end -->
   <section class="card">
     <h2>特集</h2>
     <div class="tool-card">
@@ -177,13 +231,13 @@ html[data-theme="andy"] .result-group-head{color:#d8f1f6}
 <section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">情報コーナーの読み方</summary>
-<p style="line-height:1.8;margin:10px 0;">このコーナーは、スマホやネットやAIを「情報をどう表し、どう処理するか」の学問として捉える入口です。現在は特集記事「アラン・チューリング」が公開中で、まずはその特集から読むのがこのコーナーの想定する進み方です。</p>
-<p style="line-height:1.8;margin:10px 0;">特集は計算の定義から戦争での暗号解読、機械が考えられるかという問いまでを扱う読み物です。数式の計算機ではなく、情報という分野の土台の考え方を読むページとして開いてください。</p>
+<p style="line-height:1.8;margin:10px 0;">このコーナーは、スマホやネットやAIを「情報をどう表し、どう処理するか」の学問として捉える入口です。パスワード強度やQRコード生成などの計算機8本と、特集記事「アラン・チューリング」が公開中です。気になる道具から触って、下の解説で仕組みを読む進み方が合います。</p>
+<p style="line-height:1.8;margin:10px 0;">計算機はどれも入力を送信せずブラウザ内だけで処理します。特集は計算の定義から暗号解読、機械が考えられるかという問いまでを扱う読み物です。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">このページで扱う内容</summary>
-<p style="line-height:1.8;margin:10px 0;">情報ツール集は、移動やお金のような実用計算ではなく、情報そのものの表し方と処理の仕方を扱うコーナーです。特集記事ではチューリングマシン、ブレッチリー・パークでのエニグマ解読、チューリングテストといった話題が柱になっています。</p>
-<p style="line-height:1.8;margin:10px 0;">他の学習コーナーが解法と計算機の対で構成されるのに対し、こちらは特集記事を中心に据えています。記事の各節が一つの問いに対応しているので、節ごとに立ち止まって読む進め方が合います。</p>
+<p style="line-height:1.8;margin:10px 0;">情報ツール集は、情報そのものの表し方と処理の仕方を扱うコーナーです。計算機ではパスワードの強さ、QRコード、ハッシュ、進数、色、サブネット、容量などを扱い、特集記事ではチューリングマシンやエニグマ解読が柱になっています。</p>
+<p style="line-height:1.8;margin:10px 0;">各計算機ページは、道具そのものと「どういう仕組みなのか」の解説が対になっています。まず触って結果を見てから解説を読むと、仕組みが腑に落ちやすくなります。</p>
 </details>
 <details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
 <summary style="cursor:pointer;font-weight:700;">読むときの注意点</summary>
@@ -228,6 +282,6 @@ html[data-theme="andy"] .result-group-head{color:#d8f1f6}
   </div>
 </div>
 <script src="../policy-snippet.js" defer></script>
-<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=581a9590bd" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=3c6c2a5316" defer></script>
 </body>
 </html>

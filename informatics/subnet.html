@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>try{var _t=localStorage.getItem("ido_theme_v1");if(_t==="andy"||_t==="kuma")document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPアドレス・サブネット計算｜情報ツール集</title>
+<link rel="icon" type="image/svg+xml" href="favicon-informatics.svg">
+<meta name="description" content="IPv4アドレスとCIDR表記から、ネットワークアドレス、ブロードキャストアドレス、サブネットマスク、使えるホスト数と範囲を計算。IPアドレスの仕組みとプライベートアドレスの範囲も解説します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="情報ツール集">
+<meta property="og:title" content="IPアドレス・サブネット計算｜情報ツール集">
+<meta property="og:description" content="IPv4アドレスとCIDR表記から、ネットワークアドレス、ブロードキャストアドレス、サブネットマスク、使えるホスト数と範囲を計算。IPアドレスの仕組みとプライベートアドレスの範囲も解説します。">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/informatics/subnet.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/informatics/subnet.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQ4435VBMK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QQ4435VBMK');
+</script>
+<style>
+:root{
+  --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
+  --bg:#f4f2ec; --card:#ffffff; --ink:#1d2733; --mut:#68707c;
+  --line:#ddd6c8; --red:#b03a2e; --green:#1e7d46; --soft:#fdf6e0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7}
+a{color:var(--navy)}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--amber)}
+header .wrap{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:24px;letter-spacing:.04em}
+header h1 .accent{color:var(--amber)}
+header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.note{font-size:12.5px;color:var(--mut)}
+.sitebar{background:var(--navy2);border-bottom:2px solid var(--amber)}
+.sitebar .sb-in{max-width:980px;margin:0 auto;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sitebar a{color:#fff;text-decoration:none;font-size:13px}
+.sitebar a:hover{color:var(--amber)}
+.sitebar .sb-name{font-weight:700;letter-spacing:.03em;color:#fff;font-size:13px}
+.sitenav{background:var(--card);border-bottom:1px solid var(--line)}
+.sitenav .sn-in{max-width:980px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.sitenav a{font-size:13px;text-decoration:none;color:var(--navy)}
+.sitenav a:hover{text-decoration:underline;color:var(--amber-d)}
+.sitenav a.cur{font-weight:700;color:var(--amber-d)}
+.crumb{font-size:12.5px;color:var(--mut);margin:14px 0 2px}
+.crumb a{color:var(--navy);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(18,40,63,.06)}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.card h3{margin:16px 0 6px;font-size:16px;color:var(--navy)}
+.card p{margin:8px 0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.7}
+.badge-lv{background:var(--navy);color:#fff}
+.badge-genre{background:var(--amber);color:#231a00}
+.badge-calc{background:var(--green);color:#fff}
+.tool-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(18,40,63,.06);color:var(--ink);margin:12px 0}
+.tool-card:hover{border-color:var(--amber);box-shadow:0 2px 10px rgba(18,40,63,.13)}
+.tool-card h3{margin:0;font-size:17px;color:var(--navy)}
+.tool-card h3 a{color:var(--navy);text-decoration:none}
+.tool-card h3 a:hover{text-decoration:underline}
+.tool-card p{margin:8px 0 0;font-size:13.5px}
+.tool-card .tc-links{margin-top:10px;font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.chip{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:6px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+#searchResults h3{margin:14px 0 4px;font-size:16px;color:var(--navy)}
+.result-group-head{margin:18px 0 2px;font-size:16px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.result-group-head .rg-note{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:8px}
+.jump-link{display:block;background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--ink);text-decoration:none;font-weight:700}
+.jump-link:hover{border-color:var(--amber-d);text-decoration:underline}
+section.card{scroll-margin-top:12px}
+.summary-box{background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:14px 16px;font-size:15px;margin:12px 0}
+.summary-box .sb-lab{font-weight:700;color:var(--amber-d);font-size:12.5px;display:block;margin-bottom:4px}
+.formula{font-size:21px;text-align:center;padding:16px 10px;background:#fbfcfd;border:1px solid var(--line);border-radius:10px;margin:12px 0;letter-spacing:.03em}
+ol.steps{margin:8px 0;padding-left:22px}
+ol.steps li{margin-bottom:7px}
+.example{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.example .ex-q{font-weight:700}
+.tri-fig{text-align:center;margin:10px 0;color:var(--navy)}
+.linkcard{display:block;background:var(--navy);color:#fff;border-radius:10px;padding:16px;text-decoration:none;margin:14px 0}
+.linkcard:hover{background:var(--navy2)}
+.linkcard .lc-t{font-weight:700;font-size:16px}
+.linkcard .lc-d{font-size:13px;color:#cfd9e4;margin-top:4px}
+.field{margin:0 0 14px}
+.field label{display:block;font-weight:700;margin-bottom:5px}
+.field .fl-note{font-weight:400;font-size:12.5px;color:var(--mut)}
+.field input{width:100%;padding:12px 14px;font-size:17px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus{outline:3px solid var(--amber);outline-offset:0;border-color:var(--amber-d)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffc44d,var(--amber));color:#231a00;font-size:16px;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.err{display:none;background:#fdecea;border:1px solid var(--red);color:var(--red);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}
+.result{display:none;background:var(--card);border:2px solid var(--amber);border-radius:10px;padding:16px;margin:14px 0}
+.result .ans{font-size:23px;font-weight:800;color:var(--navy);margin:0 0 8px}
+footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}
+footer .wrap{max-width:980px;margin:0 auto;padding:18px 12px}
+footer .note{color:#9fb0c1}
+footer .credit{margin:8px 0 0;font-size:13px;color:#fff}
+
+
+/* 数学コーナー固有のHUD調整 */
+html[data-theme="andy"] .sitenav{background:#0a1e30}
+html[data-theme="andy"] :is(.formula,.example){background:#0a1e30;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .badge-lv{color:#fff}
+html[data-theme="andy"] .badge-calc{color:#fff}
+html[data-theme="andy"] .tri-fig{color:#d8f1f6}
+html[data-theme="andy"] .linkcard{background:#0d2a42}
+html[data-theme="andy"] .err{background:rgba(255,82,82,.13);color:#ff9d94}
+html[data-theme="andy"] .chip[aria-pressed="true"]{background:linear-gradient(180deg,#8ff2ff,#46d9ec);color:#03222e;border-color:#46d9ec}
+html[data-theme="andy"] .jump-link{background:rgba(70,217,236,.10);color:#d8f1f6}
+html[data-theme="andy"] .result-group-head{color:#d8f1f6}
+
+
+/* プライバシーポリシー（共通・移動サイトと同一文面/同一流儀） */
+.pp-footer{text-align:center;margin:1rem 0 0;}
+.pp-link{background:none;border:0;padding:10px 14px;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;cursor:pointer;}
+.pp-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,18,30,.55);}
+.pp-overlay.open{display:flex;}
+.pp-dialog{width:100%;max-width:640px;max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d7dee6;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);color:#1c2b3a;text-align:left;}
+.pp-scroll{overflow-y:auto;padding:22px 22px 8px;-webkit-overflow-scrolling:touch;}
+.pp-actions{border-top:1px solid #d7dee6;padding:12px 22px 14px;}
+.pp-btn-row{display:flex;gap:10px;}
+.pp-close-btn{flex:1;min-height:48px;border:0;border-radius:9px;cursor:pointer;background:#16324f;color:#fff;font-size:15px;font-weight:700;}
+.privacy-policy h2{font-size:16px;margin:0 0 6px;}
+.privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
+
+.article-lead{font-size:16px}
+.card ul{margin:8px 0;padding-left:22px}
+.card li{margin-bottom:7px}
+
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.field textarea,.field select{width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+.field textarea:focus,.field select:focus{outline:3px solid var(--amber);border-color:var(--amber-d)}
+.field input[type="color"]{height:52px;padding:4px}
+.field input[type="range"]{padding:0;border:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+table.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.meter{height:16px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0}
+.meter>i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0}
+.kv dt{font-weight:700;color:var(--navy)}
+.kv dd{margin:0}
+.copy-btn{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.copy-btn:hover{border-color:var(--amber-d)}
+.swatch{height:110px;border-radius:10px;border:1px solid var(--line);margin:10px 0}
+#qrCanvas{display:block;margin:12px auto;max-width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.checks label{display:inline-flex;gap:6px;align-items:center;margin:0 14px 8px 0;font-weight:400}
+.checks input{width:auto}
+html[data-theme="andy"] .field textarea,html[data-theme="andy"] .field select,html[data-theme="andy"] .field input{background:#0a1e30;color:#d8f1f6}
+html[data-theme="andy"] table.tbl th{background:#0d2a42;color:#d8f1f6}
+html[data-theme="andy"] .kv dt{color:#d8f1f6}
+</style>
+<!-- yd-jsonld:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IPアドレス・サブネット計算","url":"https://yorozu-dougubako.github.io/informatics/subnet.html","inLanguage":"ja","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"IPv4アドレスとCIDR表記から、ネットワークアドレス、ブロードキャストアドレス、サブネットマスク、使えるホスト数と範囲を計算。IPアドレスの仕組みとプライベートアドレスの範囲も解説します。"}</script>
+<!-- yd-jsonld:end -->
+<!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
+<!-- yd-theme --><link rel="stylesheet" href="https://yorozu-dougubako.github.io/yorozu-theme.css?v=861b5b960a"><script src="https://yorozu-dougubako.github.io/yorozu-theme.js?v=861b5b960a"></script>
+</head>
+<body>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">情報ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<nav class="sitenav"><div class="sn-in">
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/math/">数学ツール集</a>
+<a href="https://yorozu-dougubako.github.io/physics/">物理ツール集</a>
+<a href="https://yorozu-dougubako.github.io/chemistry/">化学ツール集</a>
+<a href="./" class="cur">情報ツール集</a>
+<a href="https://yorozu-dougubako.github.io/timecode.html">タイムコード変換</a>
+</div></nav>
+<header><div class="wrap"><h1>IPアドレス・<span class="accent">サブネット計算</span></h1><p>192.168.1.10/24 の「/24」が何を区切っているのか。ネットワークの範囲と使えるアドレス数を計算します。</p></div></header>
+<div class="wrap">
+<p class="crumb"><a href="./">情報ツール集トップ</a> ＞ ネットワーク ＞ IPアドレス・サブネット計算</p>
+<p><span class="badge badge-genre">ネットワーク</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+
+<section class="card">
+<h2>アドレスの範囲を計算する</h2>
+<div class="field">
+<label for="subIn">IPアドレス／プレフィックス長 <span class="fl-note">（例：192.168.1.10/24。マスク表記 192.168.1.10 255.255.255.0 も可）</span></label>
+<input id="subIn" type="text" value="192.168.1.10/24" spellcheck="false">
+</div>
+<p class="err" id="subErr"></p>
+<table class="tbl">
+<tr><th>ネットワークアドレス</th><td class="mono" id="subNet">—</td></tr>
+<tr><th>ブロードキャストアドレス</th><td class="mono" id="subBcast">—</td></tr>
+<tr><th>サブネットマスク</th><td class="mono" id="subMask">—</td></tr>
+<tr><th>ワイルドカードマスク</th><td class="mono" id="subWild">—</td></tr>
+<tr><th>使えるホストの範囲</th><td class="mono" id="subRange">—</td></tr>
+<tr><th>使えるホスト数</th><td id="subHosts">—</td></tr>
+<tr><th>アドレスの種類</th><td id="subKind">—</td></tr>
+<tr><th>2進数表示</th><td class="mono" id="subBin" style="font-size:13px">—</td></tr>
+</table>
+<p class="note">2進数表示では、左側のネットワーク部と右側のホスト部の境目に「|」を入れています。プレフィックス長は、その境目が左から何ビット目かを示す数字です。</p>
+</section>
+
+<section class="card">
+<h2>どういう仕組みなのか</h2>
+<h3>IPアドレスは32ビットの番号</h3>
+<p>IPv4アドレスは32ビットの数で、人間向けに8ビットずつ4つに分け、10進数で書いています。192.168.1.10は、2進数では11000000.10101000.00000001.00001010という並びです。各区切りが0〜255なのは、8ビットで表せるのが256通りだからです。全体では約43億通りしかなく、世界中の機器には足りなくなったため、後継のIPv6（128ビット）への移行が進んでいます。この計算機はIPv4専用です。</p>
+<h3>「/24」は住所の「町名まで」の部分</h3>
+<p>アドレスの左側は「どのネットワークか」、右側は「その中の何番か」を表します。境目の位置を示すのがプレフィックス長で、/24なら左24ビットがネットワーク部、残り8ビットがホスト部です。ホスト部が8ビットなら256通りのアドレスがあり、そのうち最初（ホスト部が全部0）はネットワーク自体を指すネットワークアドレス、最後（全部1）は全員宛てのブロードキャストアドレスとして予約されるため、機器に割り当てられるのは254個になります。境目を右へ寄せる（/25、/26…）ほどネットワークは小さく数が増え、左へ寄せるほど大きく数が減ります。</p>
+<h3>サブネットマスクは境目の書き方違い</h3>
+<p>255.255.255.0というマスク表記は、ネットワーク部のビットを1、ホスト部を0で書いたものです。/24と255.255.255.0は同じ意味で、古い設定画面ではマスク表記、新しい文書ではCIDR表記（/24）が主流です。計算の実体は、アドレスとマスクのビットごとのAND演算で、結果がネットワークアドレスになります。ルーターはこの計算で「宛先は自分のネットワーク内か、外へ送るべきか」を判断しています。</p>
+<h3>プライベートアドレスという「内線番号」</h3>
+<p>192.168.x.x、10.x.x.x、172.16.x.x〜172.31.x.xの範囲は、家庭や社内のネットワーク専用に予約されたプライベートアドレスです。インターネット上では使われないため、どの家庭でも同じ192.168.1.10を使い回せます。外と通信するときは、ルーターがNATという仕組みで、家の代表アドレス（グローバルアドレス）に書き換えて送り出します。上の計算機では、入力がプライベート範囲かどうかも判定して表示します。</p>
+<h3>/31と/32の例外</h3>
+<p>通常はネットワークとブロードキャストの2つを除くため、/30で使えるのは2個です。ただしルーター同士を1対1でつなぐ用途では、/31でも両方のアドレスを機器に使う運用が標準化されています（RFC 3021）。/32はアドレス1個だけを指す表記で、経路情報などで使われます。この計算機では、/31は2個、/32は1個として表示し、その旨を注記します。</p>
+</section>
+<script>
+(function(){
+"use strict";
+var inEl=document.getElementById("subIn"),errEl=document.getElementById("subErr");
+function parseIp(s){
+  var parts=s.split(".");
+  if(parts.length!==4)return null;
+  var v=0;
+  for(var i=0;i<4;i++){
+    if(!/^\d{1,3}$/.test(parts[i]))return null;
+    var n=parseInt(parts[i],10);
+    if(n>255)return null;
+    v=v*256+n;
+  }
+  return v>>>0;
+}
+function fmtIp(v){
+  return [(v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255].join(".");
+}
+function kindOf(v){
+  var a=(v>>>24)&255,b=(v>>>16)&255;
+  if(a===10)return "プライベートアドレス（10.0.0.0/8）";
+  if(a===172&&b>=16&&b<=31)return "プライベートアドレス（172.16.0.0/12）";
+  if(a===192&&b===168)return "プライベートアドレス（192.168.0.0/16）";
+  if(a===127)return "ループバック（自分自身を指す）";
+  if(a===169&&b===254)return "リンクローカル（DHCPが失敗したときなどに自動で付く）";
+  if(a>=224&&a<=239)return "マルチキャスト（複数宛て）";
+  if(a===0)return "未指定・特殊用途";
+  return "グローバルアドレス（インターネットで使える範囲）";
+}
+function update(){
+  errEl.style.display="none";
+  var s=inEl.value.trim();
+  var m=s.match(/^(\d+\.\d+\.\d+\.\d+)\s*(?:\/\s*(\d{1,2})|\s+(\d+\.\d+\.\d+\.\d+))?$/);
+  function fail(msg){errEl.textContent=msg;errEl.style.display="block";}
+  if(!m){fail("192.168.1.10/24 の形で入れてください。");return;}
+  var ip=parseIp(m[1]);
+  if(ip===null){fail("IPアドレスの各区切りは0〜255で入れてください。");return;}
+  var prefix;
+  if(m[2]!==undefined){
+    prefix=parseInt(m[2],10);
+    if(prefix>32){fail("プレフィックス長は0〜32です。");return;}
+  }else if(m[3]!==undefined){
+    var mask=parseIp(m[3]);
+    if(mask===null){fail("サブネットマスクの各区切りは0〜255で入れてください。");return;}
+    var bits=mask.toString(2).padStart(32,"0");
+    if(!/^1*0*$/.test(bits)){fail("サブネットマスクは1が左に連続する形でなければなりません。");return;}
+    prefix=bits.indexOf("0");if(prefix<0)prefix=32;
+  }else{prefix=24;}
+  var maskBits=prefix===0?0:(0xFFFFFFFF<<(32-prefix))>>>0;
+  var network=(ip&maskBits)>>>0;
+  var broadcast=(network|(~maskBits>>>0))>>>0;
+  var total=Math.pow(2,32-prefix);
+  var hosts,range,note="";
+  if(prefix===32){hosts=1;range=fmtIp(ip)+" のみ";note="（単一アドレス）";}
+  else if(prefix===31){hosts=2;range=fmtIp(network)+" 〜 "+fmtIp(broadcast);
+    note="（1対1接続用。ネットワーク／ブロードキャストの予約なし）";}
+  else{
+    hosts=total-2;
+    range=fmtIp((network+1)>>>0)+" 〜 "+fmtIp((broadcast-1)>>>0);
+  }
+  document.getElementById("subNet").textContent=fmtIp(network)+"/"+prefix;
+  document.getElementById("subBcast").textContent=fmtIp(broadcast);
+  document.getElementById("subMask").textContent=fmtIp(maskBits);
+  document.getElementById("subWild").textContent=fmtIp((~maskBits)>>>0);
+  document.getElementById("subRange").textContent=range;
+  document.getElementById("subHosts").textContent=
+    hosts.toLocaleString("ja-JP")+"個（全体"+total.toLocaleString("ja-JP")+"個）"+note;
+  document.getElementById("subKind").textContent=kindOf(ip);
+  var bin=ip.toString(2).padStart(32,"0");
+  var withBar="",digits=0;
+  for(var bi=0;bi<32;bi++){
+    if(digits===8){withBar+=".";digits=0;}
+    if(bi===prefix)withBar+="|";
+    withBar+=bin[bi];digits++;
+  }
+  if(prefix===32)withBar+="|";
+  document.getElementById("subBin").textContent=withBar;
+}
+inEl.addEventListener("input",update);
+update();
+})();
+</script>
+
+</div>
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページの使い方</summary>
+<p style="line-height:1.8;margin:10px 0;">192.168.1.10/24 の形で入れると、ネットワークアドレス、ブロードキャスト、使える範囲と個数が表示されます。マスク表記（アドレスの後に255.255.255.0）でも計算できます。</p>
+<p style="line-height:1.8;margin:10px 0;">プレフィックス長を省略した場合は/24として計算します。IPv4専用で、IPv6には対応していません。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">数字の読み方</summary>
+<p style="line-height:1.8;margin:10px 0;">使えるホスト数は、全体のアドレス数からネットワークアドレスとブロードキャストアドレスの2つを引いた数です。/24なら254個、/25なら126個です。</p>
+<p style="line-height:1.8;margin:10px 0;">例外として/31は2個、/32は1個として表示します。家庭のルーター設定で見るのはたいてい/24です。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">2進数表示について</summary>
+<p style="line-height:1.8;margin:10px 0;">入力アドレスを2進数で表示し、ネットワーク部とホスト部の境目に縦線を入れています。プレフィックス長は境目の位置そのものです。</p>
+<p style="line-height:1.8;margin:10px 0;">同じネットワークかどうかは、境目より左側が一致するかで決まります。ルーターの経路判断もこの比較で行われています。</p>
+</details>
+</section>
+<!-- yd-related:start -->
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/data-size.html" style="color:inherit;">データ容量変換（GB・TB・ビット）</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/password-strength.html" style="color:inherit;">パスワード強度チェッカー</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/qr-code.html" style="color:inherit;">QRコード生成</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/text-counter.html" style="color:inherit;">文字数・バイト数カウンタ</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/hash.html" style="color:inherit;">ハッシュ計算（SHA-256など）</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/alan-turing.html" style="color:inherit;">特集：アラン・チューリング</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/number-bases.html" style="color:inherit;">二進法・n進法の変換方法と例題</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/timecode.html" style="color:inherit;">タイムコード変換・ズレ計算</a> <span style="opacity:.65;font-size:.88em;">（映像制作）</span></li>
+  </ul>
+</nav>
+<!-- yd-related:end -->
+<footer>
+  <div class="wrap">
+    <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>
+    <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
+    <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
+  </div>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+</footer>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script src="../kumagames.js" defer></script>
+<div class="pp-overlay" data-pp-overlay>
+  <div class="pp-dialog privacy-policy" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+    <div class="pp-scroll">
+      <h2 id="ppTitle">プライバシーポリシー</h2>
+      <p>当サイト「情報ツール集」は、個人を特定する情報を収集しません。</p>
+      <p><strong>入力データについて：</strong>ツールに入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。ツールによっては、入力内容や設定を、お使いのブラウザの localStorage にのみ保存する場合があります。</p>
+      <p><strong>広告について：</strong>当サイトは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。パーソナライズ広告は、Google の「広告設定」から無効にできます。</p>
+      <p><strong>アクセス解析について：</strong>当サイトは、アクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用してサイトの利用状況を収集しますが、個人を特定する情報は含まれません。</p>
+      <p><strong>免責事項：</strong>計算結果や占い結果は目安・娯楽であり、実際の料金や判断は各事業者・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+      <p><strong>お問い合わせ：</strong>当サイトは個人運営のツールサイトです。</p>
+      <p>制定日：2026年11月15日</p>
+    </div>
+    <div class="pp-actions">
+      <div class="pp-btn-row">
+        <button type="button" class="pp-close-btn" data-pp-close>閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../policy-snippet.js" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=3c6c2a5316" defer></script>
+</body>
+</html>

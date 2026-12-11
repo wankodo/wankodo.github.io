@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>try{var _t=localStorage.getItem("ido_theme_v1");if(_t==="andy"||_t==="kuma")document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>データ容量変換（GB・TB・ビット）｜情報ツール集</title>
+<link rel="icon" type="image/svg+xml" href="favicon-informatics.svg">
+<meta name="description" content="バイト・KB・MB・GB・TBとビットを相互変換し、1000倍（SI）と1024倍（二進接頭辞）の違いも表示。通信速度Mbpsと転送時間の計算つき。容量表示が食い違う理由も解説します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="情報ツール集">
+<meta property="og:title" content="データ容量変換（GB・TB・ビット）｜情報ツール集">
+<meta property="og:description" content="バイト・KB・MB・GB・TBとビットを相互変換し、1000倍（SI）と1024倍（二進接頭辞）の違いも表示。通信速度Mbpsと転送時間の計算つき。容量表示が食い違う理由も解説します。">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/informatics/data-size.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/informatics/data-size.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQ4435VBMK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QQ4435VBMK');
+</script>
+<style>
+:root{
+  --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
+  --bg:#f4f2ec; --card:#ffffff; --ink:#1d2733; --mut:#68707c;
+  --line:#ddd6c8; --red:#b03a2e; --green:#1e7d46; --soft:#fdf6e0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7}
+a{color:var(--navy)}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--amber)}
+header .wrap{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:24px;letter-spacing:.04em}
+header h1 .accent{color:var(--amber)}
+header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.note{font-size:12.5px;color:var(--mut)}
+.sitebar{background:var(--navy2);border-bottom:2px solid var(--amber)}
+.sitebar .sb-in{max-width:980px;margin:0 auto;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sitebar a{color:#fff;text-decoration:none;font-size:13px}
+.sitebar a:hover{color:var(--amber)}
+.sitebar .sb-name{font-weight:700;letter-spacing:.03em;color:#fff;font-size:13px}
+.sitenav{background:var(--card);border-bottom:1px solid var(--line)}
+.sitenav .sn-in{max-width:980px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.sitenav a{font-size:13px;text-decoration:none;color:var(--navy)}
+.sitenav a:hover{text-decoration:underline;color:var(--amber-d)}
+.sitenav a.cur{font-weight:700;color:var(--amber-d)}
+.crumb{font-size:12.5px;color:var(--mut);margin:14px 0 2px}
+.crumb a{color:var(--navy);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(18,40,63,.06)}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.card h3{margin:16px 0 6px;font-size:16px;color:var(--navy)}
+.card p{margin:8px 0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.7}
+.badge-lv{background:var(--navy);color:#fff}
+.badge-genre{background:var(--amber);color:#231a00}
+.badge-calc{background:var(--green);color:#fff}
+.tool-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(18,40,63,.06);color:var(--ink);margin:12px 0}
+.tool-card:hover{border-color:var(--amber);box-shadow:0 2px 10px rgba(18,40,63,.13)}
+.tool-card h3{margin:0;font-size:17px;color:var(--navy)}
+.tool-card h3 a{color:var(--navy);text-decoration:none}
+.tool-card h3 a:hover{text-decoration:underline}
+.tool-card p{margin:8px 0 0;font-size:13.5px}
+.tool-card .tc-links{margin-top:10px;font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.chip{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:6px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+#searchResults h3{margin:14px 0 4px;font-size:16px;color:var(--navy)}
+.result-group-head{margin:18px 0 2px;font-size:16px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.result-group-head .rg-note{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:8px}
+.jump-link{display:block;background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--ink);text-decoration:none;font-weight:700}
+.jump-link:hover{border-color:var(--amber-d);text-decoration:underline}
+section.card{scroll-margin-top:12px}
+.summary-box{background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:14px 16px;font-size:15px;margin:12px 0}
+.summary-box .sb-lab{font-weight:700;color:var(--amber-d);font-size:12.5px;display:block;margin-bottom:4px}
+.formula{font-size:21px;text-align:center;padding:16px 10px;background:#fbfcfd;border:1px solid var(--line);border-radius:10px;margin:12px 0;letter-spacing:.03em}
+ol.steps{margin:8px 0;padding-left:22px}
+ol.steps li{margin-bottom:7px}
+.example{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.example .ex-q{font-weight:700}
+.tri-fig{text-align:center;margin:10px 0;color:var(--navy)}
+.linkcard{display:block;background:var(--navy);color:#fff;border-radius:10px;padding:16px;text-decoration:none;margin:14px 0}
+.linkcard:hover{background:var(--navy2)}
+.linkcard .lc-t{font-weight:700;font-size:16px}
+.linkcard .lc-d{font-size:13px;color:#cfd9e4;margin-top:4px}
+.field{margin:0 0 14px}
+.field label{display:block;font-weight:700;margin-bottom:5px}
+.field .fl-note{font-weight:400;font-size:12.5px;color:var(--mut)}
+.field input{width:100%;padding:12px 14px;font-size:17px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus{outline:3px solid var(--amber);outline-offset:0;border-color:var(--amber-d)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffc44d,var(--amber));color:#231a00;font-size:16px;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.err{display:none;background:#fdecea;border:1px solid var(--red);color:var(--red);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}
+.result{display:none;background:var(--card);border:2px solid var(--amber);border-radius:10px;padding:16px;margin:14px 0}
+.result .ans{font-size:23px;font-weight:800;color:var(--navy);margin:0 0 8px}
+footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}
+footer .wrap{max-width:980px;margin:0 auto;padding:18px 12px}
+footer .note{color:#9fb0c1}
+footer .credit{margin:8px 0 0;font-size:13px;color:#fff}
+
+
+/* 数学コーナー固有のHUD調整 */
+html[data-theme="andy"] .sitenav{background:#0a1e30}
+html[data-theme="andy"] :is(.formula,.example){background:#0a1e30;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .badge-lv{color:#fff}
+html[data-theme="andy"] .badge-calc{color:#fff}
+html[data-theme="andy"] .tri-fig{color:#d8f1f6}
+html[data-theme="andy"] .linkcard{background:#0d2a42}
+html[data-theme="andy"] .err{background:rgba(255,82,82,.13);color:#ff9d94}
+html[data-theme="andy"] .chip[aria-pressed="true"]{background:linear-gradient(180deg,#8ff2ff,#46d9ec);color:#03222e;border-color:#46d9ec}
+html[data-theme="andy"] .jump-link{background:rgba(70,217,236,.10);color:#d8f1f6}
+html[data-theme="andy"] .result-group-head{color:#d8f1f6}
+
+
+/* プライバシーポリシー（共通・移動サイトと同一文面/同一流儀） */
+.pp-footer{text-align:center;margin:1rem 0 0;}
+.pp-link{background:none;border:0;padding:10px 14px;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;cursor:pointer;}
+.pp-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,18,30,.55);}
+.pp-overlay.open{display:flex;}
+.pp-dialog{width:100%;max-width:640px;max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d7dee6;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);color:#1c2b3a;text-align:left;}
+.pp-scroll{overflow-y:auto;padding:22px 22px 8px;-webkit-overflow-scrolling:touch;}
+.pp-actions{border-top:1px solid #d7dee6;padding:12px 22px 14px;}
+.pp-btn-row{display:flex;gap:10px;}
+.pp-close-btn{flex:1;min-height:48px;border:0;border-radius:9px;cursor:pointer;background:#16324f;color:#fff;font-size:15px;font-weight:700;}
+.privacy-policy h2{font-size:16px;margin:0 0 6px;}
+.privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
+
+.article-lead{font-size:16px}
+.card ul{margin:8px 0;padding-left:22px}
+.card li{margin-bottom:7px}
+
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.field textarea,.field select{width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+.field textarea:focus,.field select:focus{outline:3px solid var(--amber);border-color:var(--amber-d)}
+.field input[type="color"]{height:52px;padding:4px}
+.field input[type="range"]{padding:0;border:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+table.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.meter{height:16px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0}
+.meter>i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0}
+.kv dt{font-weight:700;color:var(--navy)}
+.kv dd{margin:0}
+.copy-btn{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.copy-btn:hover{border-color:var(--amber-d)}
+.swatch{height:110px;border-radius:10px;border:1px solid var(--line);margin:10px 0}
+#qrCanvas{display:block;margin:12px auto;max-width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.checks label{display:inline-flex;gap:6px;align-items:center;margin:0 14px 8px 0;font-weight:400}
+.checks input{width:auto}
+html[data-theme="andy"] .field textarea,html[data-theme="andy"] .field select,html[data-theme="andy"] .field input{background:#0a1e30;color:#d8f1f6}
+html[data-theme="andy"] table.tbl th{background:#0d2a42;color:#d8f1f6}
+html[data-theme="andy"] .kv dt{color:#d8f1f6}
+</style>
+<!-- yd-jsonld:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"データ容量変換（GB・TB・ビット）","url":"https://yorozu-dougubako.github.io/informatics/data-size.html","inLanguage":"ja","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"バイト・KB・MB・GB・TBとビットを相互変換し、1000倍（SI）と1024倍（二進接頭辞）の違いも表示。通信速度Mbpsと転送時間の計算つき。容量表示が食い違う理由も解説します。"}</script>
+<!-- yd-jsonld:end -->
+<!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
+<!-- yd-theme --><link rel="stylesheet" href="https://yorozu-dougubako.github.io/yorozu-theme.css?v=861b5b960a"><script src="https://yorozu-dougubako.github.io/yorozu-theme.js?v=861b5b960a"></script>
+</head>
+<body>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">情報ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<nav class="sitenav"><div class="sn-in">
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/math/">数学ツール集</a>
+<a href="https://yorozu-dougubako.github.io/physics/">物理ツール集</a>
+<a href="https://yorozu-dougubako.github.io/chemistry/">化学ツール集</a>
+<a href="./" class="cur">情報ツール集</a>
+<a href="https://yorozu-dougubako.github.io/timecode.html">タイムコード変換</a>
+</div></nav>
+<header><div class="wrap"><h1>データ容量変換<span class="accent">（GB・TB・ビット）</span></h1><p>1GBは何MBか、なぜ買ったディスクは表示より小さく見えるのか。1000倍と1024倍の両方で換算します。</p></div></header>
+<div class="wrap">
+<p class="crumb"><a href="./">情報ツール集トップ</a> ＞ データの表現 ＞ データ容量変換（GB・TB・ビット）</p>
+<p><span class="badge badge-genre">データの表現</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+
+<section class="card">
+<h2>容量を換算する</h2>
+<div class="row2">
+<div class="field"><label for="dsVal">大きさ</label>
+<input id="dsVal" type="number" min="0" step="any" value="1"></div>
+<div class="field"><label for="dsUnit">単位</label>
+<select id="dsUnit">
+<option value="bit">ビット (bit)</option>
+<option value="B">バイト (B)</option>
+<option value="KB">キロバイト (KB・1000倍)</option>
+<option value="KiB">キビバイト (KiB・1024倍)</option>
+<option value="MB">メガバイト (MB・1000倍)</option>
+<option value="MiB">メビバイト (MiB・1024倍)</option>
+<option value="GB" selected>ギガバイト (GB・1000倍)</option>
+<option value="GiB">ギビバイト (GiB・1024倍)</option>
+<option value="TB">テラバイト (TB・1000倍)</option>
+<option value="TiB">テビバイト (TiB・1024倍)</option>
+<option value="PB">ペタバイト (PB・1000倍)</option>
+<option value="PiB">ペビバイト (PiB・1024倍)</option>
+</select></div>
+</div>
+<table class="tbl" id="dsTable"></table>
+<h3>転送にかかる時間</h3>
+<div class="row2">
+<div class="field"><label for="dsMbps">通信速度（Mbps）</label>
+<input id="dsMbps" type="number" min="0" step="any" value="100"></div>
+<div class="field"><label>かかる時間の目安</label>
+<p id="dsTime" style="margin:10px 0 0;font-weight:700">—</p></div>
+</div>
+<p class="note">転送時間は、速度がずっと一定で、通信の余分なやり取り（オーバーヘッド）がない場合の理論値です。実際はこれより長くなります。</p>
+</section>
+
+<section class="card">
+<h2>どういう仕組みなのか</h2>
+<h3>ビットとバイト</h3>
+<p>情報の最小単位はビットで、0か1の1桁です。8ビット集まると1バイトになり、256通りの値を表せます。半角英数字1文字は1バイト、日本語1文字はUTF-8でたいてい3バイトです。容量の単位はバイトを基準に、キロ・メガ・ギガ・テラと大きくなります。問題は、その「1000倍ずつ」なのか「1024倍ずつ」なのかが、場面によって違うことです。</p>
+<h3>1000倍と1024倍の二つの流儀</h3>
+<p>国際単位系（SI）の接頭辞は1000倍刻みで、1KB＝1000バイト、1GB＝10億バイトです。ストレージ製品の容量表示はこの流儀です。一方、コンピュータ内部では2の累乗が都合がよいため、1024倍刻みの数え方が長く使われてきました。こちらは本来KiB・MiB・GiBという別の記号が用意されていますが、OSの表示では1024倍で数えて「GB」と書くことが今も多いのです。</p>
+<h3>「1TBのディスクが約931GBに見える」理由</h3>
+<p>1TBのディスクは、メーカー表示では1兆バイトです。これを1024倍刻みで数え直すと、1兆÷1024の3乗で約0.909TiB、つまり約931GiBになります。容量が減ったわけではなく、ものさしが違うだけです。単位が大きくなるほど差は開き、TB級では約9%の差になります。上の換算表でGBとGiBの行を見比べると、この差がそのまま出ます。</p>
+<h3>通信速度はビット、容量はバイト</h3>
+<p>回線速度の「100Mbps」は毎秒100メガビットで、バイトに直すと毎秒12.5メガバイトです。8で割る一手間を忘れると、転送時間の見積もりが8倍ずれます。上の転送時間の計算は、この換算を含めて行っています。また、表示速度は理論上の最大値で、実際の速度は回線の混雑や機器の性能で下がります。ダウンロードの残り時間が表示より長くかかるのは、たいていこの二つが理由です。</p>
+</section>
+<script>
+(function(){
+"use strict";
+var UNITS=[
+ ["bit","ビット",1/8],["B","バイト",1],
+ ["KB","キロバイト (KB)",1e3],["KiB","キビバイト (KiB)",1024],
+ ["MB","メガバイト (MB)",1e6],["MiB","メビバイト (MiB)",1024**2],
+ ["GB","ギガバイト (GB)",1e9],["GiB","ギビバイト (GiB)",1024**3],
+ ["TB","テラバイト (TB)",1e12],["TiB","テビバイト (TiB)",1024**4],
+ ["PB","ペタバイト (PB)",1e15],["PiB","ペビバイト (PiB)",1024**5]
+];
+var valEl=document.getElementById("dsVal"),unitEl=document.getElementById("dsUnit"),
+    tableEl=document.getElementById("dsTable"),mbpsEl=document.getElementById("dsMbps"),
+    timeEl=document.getElementById("dsTime");
+function fmt(v){
+  if(v===0)return "0";
+  if(v>=1e15||v<0.0001)return v.toExponential(4);
+  return v.toLocaleString("ja-JP",{maximumFractionDigits:6});
+}
+function fmtTime(sec){
+  if(!isFinite(sec))return "—";
+  if(sec<1)return "1秒未満";
+  if(sec<60)return "約"+sec.toFixed(1)+"秒";
+  if(sec<3600)return "約"+Math.floor(sec/60)+"分"+Math.round(sec%60)+"秒";
+  if(sec<86400)return "約"+(sec/3600).toFixed(1)+"時間";
+  return "約"+(sec/86400).toFixed(1)+"日";
+}
+function update(){
+  var val=parseFloat(valEl.value);
+  var unit=UNITS.filter(function(u){return u[0]===unitEl.value;})[0];
+  if(isNaN(val)||val<0||!unit){
+    tableEl.innerHTML="<tr><td>0以上の数を入れてください。</td></tr>";
+    timeEl.textContent="—";return;
+  }
+  var bytes=val*unit[2];
+  tableEl.innerHTML=UNITS.map(function(u){
+    var v=bytes/u[2];
+    var strong=u[0]===unit[0]?" style='font-weight:700'":"";
+    return "<tr"+strong+"><th>"+u[1]+"</th><td>"+fmt(v)+"</td></tr>";
+  }).join("");
+  var mbps=parseFloat(mbpsEl.value);
+  if(isNaN(mbps)||mbps<=0){timeEl.textContent="速度を入れてください。";return;}
+  var sec=bytes*8/(mbps*1e6);
+  timeEl.textContent=fmtTime(sec)+"（"+mbps+"Mbpsで送る場合の理論値）";
+}
+[valEl,unitEl,mbpsEl].forEach(function(el){
+  el.addEventListener("input",update);el.addEventListener("change",update);
+});
+update();
+})();
+</script>
+
+</div>
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページの使い方</summary>
+<p style="line-height:1.8;margin:10px 0;">大きさと単位を入れると、ビットからペビバイトまでの全単位での換算が表に出ます。通信速度を入れると転送時間の理論値も出ます。</p>
+<p style="line-height:1.8;margin:10px 0;">単位の選択肢では、1000倍刻み（KB・MB・GB）と1024倍刻み（KiB・MiB・GiB）を分けています。製品表示は前者、OS表示は後者が多いことを意識して選んでください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">数字の読み方</summary>
+<p style="line-height:1.8;margin:10px 0;">同じ容量でも、GBで書くかGiBで書くかで数字が変わります。1TBは約931GiBで、差は約9%です。容量が減ったわけではなく、ものさしの違いです。</p>
+<p style="line-height:1.8;margin:10px 0;">転送時間は理論値です。実際の通信ではオーバーヘッドや速度低下があるため、これより長くかかります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">ビットとバイトの注意</summary>
+<p style="line-height:1.8;margin:10px 0;">回線速度はビット単位（Mbps）、ファイル容量はバイト単位（MB）が通例です。換算では8で割る必要があります。</p>
+<p style="line-height:1.8;margin:10px 0;">100Mbpsは毎秒12.5MBです。この8倍の取り違えが、転送時間の見積もりずれの最大の原因です。</p>
+</details>
+</section>
+<!-- yd-related:start -->
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/password-strength.html" style="color:inherit;">パスワード強度チェッカー</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/qr-code.html" style="color:inherit;">QRコード生成</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/text-counter.html" style="color:inherit;">文字数・バイト数カウンタ</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/hash.html" style="color:inherit;">ハッシュ計算（SHA-256など）</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/base-conversion.html" style="color:inherit;">進数変換（2進・10進・16進）</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/alan-turing.html" style="color:inherit;">特集：アラン・チューリング</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/number-bases.html" style="color:inherit;">二進法・n進法の変換方法と例題</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/timecode.html" style="color:inherit;">タイムコード変換・ズレ計算</a> <span style="opacity:.65;font-size:.88em;">（映像制作）</span></li>
+  </ul>
+</nav>
+<!-- yd-related:end -->
+<footer>
+  <div class="wrap">
+    <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>
+    <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
+    <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
+  </div>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+</footer>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script src="../kumagames.js" defer></script>
+<div class="pp-overlay" data-pp-overlay>
+  <div class="pp-dialog privacy-policy" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+    <div class="pp-scroll">
+      <h2 id="ppTitle">プライバシーポリシー</h2>
+      <p>当サイト「情報ツール集」は、個人を特定する情報を収集しません。</p>
+      <p><strong>入力データについて：</strong>ツールに入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。ツールによっては、入力内容や設定を、お使いのブラウザの localStorage にのみ保存する場合があります。</p>
+      <p><strong>広告について：</strong>当サイトは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。パーソナライズ広告は、Google の「広告設定」から無効にできます。</p>
+      <p><strong>アクセス解析について：</strong>当サイトは、アクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用してサイトの利用状況を収集しますが、個人を特定する情報は含まれません。</p>
+      <p><strong>免責事項：</strong>計算結果や占い結果は目安・娯楽であり、実際の料金や判断は各事業者・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+      <p><strong>お問い合わせ：</strong>当サイトは個人運営のツールサイトです。</p>
+      <p>制定日：2026年11月15日</p>
+    </div>
+    <div class="pp-actions">
+      <div class="pp-btn-row">
+        <button type="button" class="pp-close-btn" data-pp-close>閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../policy-snippet.js" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=3c6c2a5316" defer></script>
+</body>
+</html>

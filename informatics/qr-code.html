@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>try{var _t=localStorage.getItem("ido_theme_v1");if(_t==="andy"||_t==="kuma")document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRコード生成｜情報ツール集</title>
+<link rel="icon" type="image/svg+xml" href="favicon-informatics.svg">
+<meta name="description" content="URLや文字列からQRコードをブラウザ内だけで生成し、PNGで保存できます。3つの目印、タイミングパターン、リード・ソロモン誤り訂正、マスク処理など、QRコードが読める仕組みもあわせて解説します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="情報ツール集">
+<meta property="og:title" content="QRコード生成｜情報ツール集">
+<meta property="og:description" content="URLや文字列からQRコードをブラウザ内だけで生成し、PNGで保存できます。3つの目印、タイミングパターン、リード・ソロモン誤り訂正、マスク処理など、QRコードが読める仕組みもあわせて解説します。">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/informatics/qr-code.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/informatics/qr-code.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQ4435VBMK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QQ4435VBMK');
+</script>
+<style>
+:root{
+  --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
+  --bg:#f4f2ec; --card:#ffffff; --ink:#1d2733; --mut:#68707c;
+  --line:#ddd6c8; --red:#b03a2e; --green:#1e7d46; --soft:#fdf6e0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7}
+a{color:var(--navy)}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--amber)}
+header .wrap{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:24px;letter-spacing:.04em}
+header h1 .accent{color:var(--amber)}
+header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.note{font-size:12.5px;color:var(--mut)}
+.sitebar{background:var(--navy2);border-bottom:2px solid var(--amber)}
+.sitebar .sb-in{max-width:980px;margin:0 auto;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sitebar a{color:#fff;text-decoration:none;font-size:13px}
+.sitebar a:hover{color:var(--amber)}
+.sitebar .sb-name{font-weight:700;letter-spacing:.03em;color:#fff;font-size:13px}
+.sitenav{background:var(--card);border-bottom:1px solid var(--line)}
+.sitenav .sn-in{max-width:980px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.sitenav a{font-size:13px;text-decoration:none;color:var(--navy)}
+.sitenav a:hover{text-decoration:underline;color:var(--amber-d)}
+.sitenav a.cur{font-weight:700;color:var(--amber-d)}
+.crumb{font-size:12.5px;color:var(--mut);margin:14px 0 2px}
+.crumb a{color:var(--navy);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(18,40,63,.06)}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.card h3{margin:16px 0 6px;font-size:16px;color:var(--navy)}
+.card p{margin:8px 0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.7}
+.badge-lv{background:var(--navy);color:#fff}
+.badge-genre{background:var(--amber);color:#231a00}
+.badge-calc{background:var(--green);color:#fff}
+.tool-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(18,40,63,.06);color:var(--ink);margin:12px 0}
+.tool-card:hover{border-color:var(--amber);box-shadow:0 2px 10px rgba(18,40,63,.13)}
+.tool-card h3{margin:0;font-size:17px;color:var(--navy)}
+.tool-card h3 a{color:var(--navy);text-decoration:none}
+.tool-card h3 a:hover{text-decoration:underline}
+.tool-card p{margin:8px 0 0;font-size:13.5px}
+.tool-card .tc-links{margin-top:10px;font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.chip{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:6px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+#searchResults h3{margin:14px 0 4px;font-size:16px;color:var(--navy)}
+.result-group-head{margin:18px 0 2px;font-size:16px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.result-group-head .rg-note{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:8px}
+.jump-link{display:block;background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--ink);text-decoration:none;font-weight:700}
+.jump-link:hover{border-color:var(--amber-d);text-decoration:underline}
+section.card{scroll-margin-top:12px}
+.summary-box{background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:14px 16px;font-size:15px;margin:12px 0}
+.summary-box .sb-lab{font-weight:700;color:var(--amber-d);font-size:12.5px;display:block;margin-bottom:4px}
+.formula{font-size:21px;text-align:center;padding:16px 10px;background:#fbfcfd;border:1px solid var(--line);border-radius:10px;margin:12px 0;letter-spacing:.03em}
+ol.steps{margin:8px 0;padding-left:22px}
+ol.steps li{margin-bottom:7px}
+.example{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.example .ex-q{font-weight:700}
+.tri-fig{text-align:center;margin:10px 0;color:var(--navy)}
+.linkcard{display:block;background:var(--navy);color:#fff;border-radius:10px;padding:16px;text-decoration:none;margin:14px 0}
+.linkcard:hover{background:var(--navy2)}
+.linkcard .lc-t{font-weight:700;font-size:16px}
+.linkcard .lc-d{font-size:13px;color:#cfd9e4;margin-top:4px}
+.field{margin:0 0 14px}
+.field label{display:block;font-weight:700;margin-bottom:5px}
+.field .fl-note{font-weight:400;font-size:12.5px;color:var(--mut)}
+.field input{width:100%;padding:12px 14px;font-size:17px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus{outline:3px solid var(--amber);outline-offset:0;border-color:var(--amber-d)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffc44d,var(--amber));color:#231a00;font-size:16px;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.err{display:none;background:#fdecea;border:1px solid var(--red);color:var(--red);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}
+.result{display:none;background:var(--card);border:2px solid var(--amber);border-radius:10px;padding:16px;margin:14px 0}
+.result .ans{font-size:23px;font-weight:800;color:var(--navy);margin:0 0 8px}
+footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}
+footer .wrap{max-width:980px;margin:0 auto;padding:18px 12px}
+footer .note{color:#9fb0c1}
+footer .credit{margin:8px 0 0;font-size:13px;color:#fff}
+
+
+/* 数学コーナー固有のHUD調整 */
+html[data-theme="andy"] .sitenav{background:#0a1e30}
+html[data-theme="andy"] :is(.formula,.example){background:#0a1e30;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .badge-lv{color:#fff}
+html[data-theme="andy"] .badge-calc{color:#fff}
+html[data-theme="andy"] .tri-fig{color:#d8f1f6}
+html[data-theme="andy"] .linkcard{background:#0d2a42}
+html[data-theme="andy"] .err{background:rgba(255,82,82,.13);color:#ff9d94}
+html[data-theme="andy"] .chip[aria-pressed="true"]{background:linear-gradient(180deg,#8ff2ff,#46d9ec);color:#03222e;border-color:#46d9ec}
+html[data-theme="andy"] .jump-link{background:rgba(70,217,236,.10);color:#d8f1f6}
+html[data-theme="andy"] .result-group-head{color:#d8f1f6}
+
+
+/* プライバシーポリシー（共通・移動サイトと同一文面/同一流儀） */
+.pp-footer{text-align:center;margin:1rem 0 0;}
+.pp-link{background:none;border:0;padding:10px 14px;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;cursor:pointer;}
+.pp-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,18,30,.55);}
+.pp-overlay.open{display:flex;}
+.pp-dialog{width:100%;max-width:640px;max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d7dee6;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);color:#1c2b3a;text-align:left;}
+.pp-scroll{overflow-y:auto;padding:22px 22px 8px;-webkit-overflow-scrolling:touch;}
+.pp-actions{border-top:1px solid #d7dee6;padding:12px 22px 14px;}
+.pp-btn-row{display:flex;gap:10px;}
+.pp-close-btn{flex:1;min-height:48px;border:0;border-radius:9px;cursor:pointer;background:#16324f;color:#fff;font-size:15px;font-weight:700;}
+.privacy-policy h2{font-size:16px;margin:0 0 6px;}
+.privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
+
+.article-lead{font-size:16px}
+.card ul{margin:8px 0;padding-left:22px}
+.card li{margin-bottom:7px}
+
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.field textarea,.field select{width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+.field textarea:focus,.field select:focus{outline:3px solid var(--amber);border-color:var(--amber-d)}
+.field input[type="color"]{height:52px;padding:4px}
+.field input[type="range"]{padding:0;border:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+table.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.meter{height:16px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0}
+.meter>i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0}
+.kv dt{font-weight:700;color:var(--navy)}
+.kv dd{margin:0}
+.copy-btn{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.copy-btn:hover{border-color:var(--amber-d)}
+.swatch{height:110px;border-radius:10px;border:1px solid var(--line);margin:10px 0}
+#qrCanvas{display:block;margin:12px auto;max-width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.checks label{display:inline-flex;gap:6px;align-items:center;margin:0 14px 8px 0;font-weight:400}
+.checks input{width:auto}
+html[data-theme="andy"] .field textarea,html[data-theme="andy"] .field select,html[data-theme="andy"] .field input{background:#0a1e30;color:#d8f1f6}
+html[data-theme="andy"] table.tbl th{background:#0d2a42;color:#d8f1f6}
+html[data-theme="andy"] .kv dt{color:#d8f1f6}
+</style>
+<!-- yd-jsonld:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QRコード生成","url":"https://yorozu-dougubako.github.io/informatics/qr-code.html","inLanguage":"ja","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"URLや文字列からQRコードをブラウザ内だけで生成し、PNGで保存できます。3つの目印、タイミングパターン、リード・ソロモン誤り訂正、マスク処理など、QRコードが読める仕組みもあわせて解説します。"}</script>
+<!-- yd-jsonld:end -->
+<!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
+<!-- yd-theme --><link rel="stylesheet" href="https://yorozu-dougubako.github.io/yorozu-theme.css?v=861b5b960a"><script src="https://yorozu-dougubako.github.io/yorozu-theme.js?v=861b5b960a"></script>
+</head>
+<body>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">情報ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<nav class="sitenav"><div class="sn-in">
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/math/">数学ツール集</a>
+<a href="https://yorozu-dougubako.github.io/physics/">物理ツール集</a>
+<a href="https://yorozu-dougubako.github.io/chemistry/">化学ツール集</a>
+<a href="./" class="cur">情報ツール集</a>
+<a href="https://yorozu-dougubako.github.io/timecode.html">タイムコード変換</a>
+</div></nav>
+<header><div class="wrap"><h1>QRコード<span class="accent">生成</span></h1><p>文字列を白黒のマス目に変える仕組みを、その場で実行します。誤り訂正レベルM、最大213バイトまで。入力は送信されません。</p></div></header>
+<div class="wrap">
+<p class="crumb"><a href="./">情報ツール集トップ</a> ＞ データの表現 ＞ QRコード生成</p>
+<p><span class="badge badge-genre">データの表現</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+
+<section class="card">
+<h2>QRコードを作る</h2>
+<div class="field">
+<label for="qrText">入れる文字列 <span class="fl-note">（URL・連絡先・短い文章など。UTF-8で最大213バイト）</span></label>
+<textarea id="qrText" rows="3" placeholder="例：https://example.com/"></textarea>
+</div>
+<div class="row2">
+<div class="field"><label for="qrSize">画像の大きさ</label>
+<select id="qrSize">
+<option value="256">256 × 256</option>
+<option value="512" selected>512 × 512</option>
+<option value="1024">1024 × 1024</option>
+</select></div>
+<div class="field"><label>状態</label>
+<p id="qrInfo" style="margin:10px 0 0">文字列を入れると自動で描きます。</p></div>
+</div>
+<canvas id="qrCanvas" width="512" height="512" aria-label="生成されたQRコード"></canvas>
+<p><button class="btn" id="qrDl" type="button">PNG画像として保存する</button></p>
+<p class="note">生成はこの端末の中だけで行われ、入力した文字列は送信されません。印刷や掲示に使う場合は、周囲の白い余白（クワイエットゾーン）を切り取らないでください。あの余白も読み取りの目印の一部です。</p>
+</section>
+
+<section class="card">
+<h2>どういう仕組みで読めているのか</h2>
+<h3>3つの「目」がある理由</h3>
+<p>QRコードの三隅にある大きな四角は位置検出パターンで、カメラが「ここにコードがある」「どちらが上か」「どれくらい傾いているか」を一瞬で知るための目印です。4隅ではなく3隅なのは、残りの1隅が欠けていることで向きが一意に決まるからです。黒と白の幅の比が1:1:3:1:1という、自然の風景にはまず現れない並びになっているので、写真の中からでも見つけやすくなっています。</p>
+<h3>マス目の地図</h3>
+<p>コードの中身は、モジュールと呼ばれる小さなマス目の集まりです。左上・右上・左下の目印のほか、目印同士をつなぐ点線状のタイミングパターンが「1マスの大きさ」を伝え、大きなコードでは途中に置かれた小さな四角（位置合わせパターン）が歪みの補正に使われます。残りのマスに、データと誤り訂正用の符号が、右下からジグザグに折り返しながら詰め込まれています。コードの大きさは「型番（バージョン）」で決まり、型番1は21×21マス、1つ上がるごとに4マスずつ増えます。このページでは入れる文字列の長さに応じて型番1〜10（最大57×57マス）を自動で選びます。</p>
+<h3>汚れても読めるのは誤り訂正のおかげ</h3>
+<p>QRコードには、データそのものとは別に「リード・ソロモン符号」という誤り訂正用の冗長データが混ぜ込まれています。読み取り側は、欠けた部分や汚れた部分をこの冗長データから計算で復元できます。訂正の強さはL・M・Q・Hの4段階で、目安として全体の約7%・15%・25%・30%までの損傷に耐えます。強くするほど同じ大きさに入るデータは減るので、印刷物ではM、汚れやすい場所ではQやH、という使い分けになります。このページはM（約15%）で生成します。中央にロゴを重ねたQRコードが読めるのも、この冗長分を食いつぶしているからです。</p>
+<h3>白黒の偏りをなくすマスク処理</h3>
+<p>データの並び方によっては、大きな黒の塊や目印そっくりの模様が偶然できて、読み取りを邪魔することがあります。そこで生成側は、決められた8種類の模様（マスク）をデータ部分に重ねて反転させてみて、偏りや紛らわしさが一番少ないものを選びます。どのマスクを使ったかは、目印の周りに置かれた形式情報に記録されるので、読み取り側は元に戻せます。同じ文字列でも生成ソフトによって見た目が違うことがあるのは、この選択の違いが主な理由です。</p>
+<h3>文字はどう入っているのか</h3>
+<p>QRコードには数字専用・英数字・漢字など複数の詰め込み方式がありますが、このページでは汎用的なバイトモードで、文字列をUTF-8のバイト列にして入れています。日本語1文字はUTF-8でたいてい3バイト使うので、最大213バイトでも日本語だけなら約70文字が上限です。URLのように長い文字列ほど型番が上がってマス目が細かくなり、印刷が小さいと読み取りにくくなります。短いURLにしておくこと自体が、読み取りやすさの工夫になります。</p>
+</section>
+<script>
+/* QRコード生成（バイトモード・誤り訂正レベルM・型番1〜10）
+   外部ライブラリを使わず、このページ内の計算だけで生成する。 */
+/* qr-impl-start */
+var QR_M_TABLE=[
+ null,
+ {ec:10,blocks:[[1,16]],align:[],rem:0},
+ {ec:16,blocks:[[1,28]],align:[6,18],rem:7},
+ {ec:26,blocks:[[1,44]],align:[6,22],rem:7},
+ {ec:18,blocks:[[2,32]],align:[6,26],rem:7},
+ {ec:24,blocks:[[2,43]],align:[6,30],rem:7},
+ {ec:16,blocks:[[4,27]],align:[6,34],rem:7},
+ {ec:18,blocks:[[4,31]],align:[6,22,38],rem:0},
+ {ec:22,blocks:[[2,38],[2,39]],align:[6,24,42],rem:0},
+ {ec:22,blocks:[[3,36],[2,37]],align:[6,26,46],rem:0},
+ {ec:26,blocks:[[4,43],[1,44]],align:[6,28,50],rem:0}
+];
+var QR_EXP=[],QR_LOG=[];
+(function(){var x=1;for(var i=0;i<255;i++){QR_EXP[i]=x;QR_LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d;}for(var i=255;i<512;i++)QR_EXP[i]=QR_EXP[i-255];})();
+function qrGfMul(a,b){return (a===0||b===0)?0:QR_EXP[QR_LOG[a]+QR_LOG[b]];}
+function qrRsDivisor(deg){
+  var poly=[0,0];poly[deg-1]=1;
+  var root=1;
+  for(var i=0;i<deg;i++){
+    for(var j=0;j<poly.length;j++){
+      poly[j]=qrGfMul(poly[j],root);
+      if(j+1<poly.length)poly[j]^=poly[j+1];
+    }
+    root=qrGfMul(root,2);
+  }
+  return poly;
+}
+function qrRsRemainder(data,divisor){
+  var res=new Array(divisor.length).fill(0);
+  data.forEach(function(b){
+    var factor=b^res.shift();res.push(0);
+    divisor.forEach(function(coef,i){res[i]^=qrGfMul(coef,factor);});
+  });
+  return res;
+}
+function qrDataCodewords(bytes,version){
+  var spec=QR_M_TABLE[version];
+  var dataTotal=spec.blocks.reduce(function(s,g){return s+g[0]*g[1];},0);
+  var bits=[];
+  function push(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1);}
+  push(0b0100,4);
+  push(bytes.length,version<=9?8:16);
+  bytes.forEach(function(b){push(b,8);});
+  var cap=dataTotal*8;
+  if(bits.length>cap)return null;
+  var term=Math.min(4,cap-bits.length);
+  for(var i=0;i<term;i++)bits.push(0);
+  while(bits.length%8!==0)bits.push(0);
+  var pads=[0xEC,0x11],pi=0;
+  while(bits.length<cap){push(pads[pi%2],8);pi++;}
+  var out=[];
+  for(var j=0;j<bits.length;j+=8){
+    var v=0;for(var k=0;k<8;k++)v=(v<<1)|bits[j+k];out.push(v);
+  }
+  return out;
+}
+function qrInterleave(data,version){
+  var spec=QR_M_TABLE[version],blocks=[],pos=0;
+  spec.blocks.forEach(function(g){
+    for(var i=0;i<g[0];i++){
+      var block=data.slice(pos,pos+g[1]);pos+=g[1];
+      var ec=qrRsRemainder(block,qrRsDivisor(spec.ec));
+      blocks.push({data:block,ec:ec});
+    }
+  });
+  var out=[],maxData=Math.max.apply(null,blocks.map(function(b){return b.data.length;}));
+  for(var i=0;i<maxData;i++)blocks.forEach(function(b){if(i<b.data.length)out.push(b.data[i]);});
+  for(var j=0;j<spec.ec;j++)blocks.forEach(function(b){out.push(b.ec[j]);});
+  return out;
+}
+function qrFormatBits(mask){
+  var data=(0b00<<3)|mask,rem=data;
+  for(var i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+  return ((data<<10)|rem)^0x5412;
+}
+function qrVersionBits(v){
+  var rem=v;
+  for(var i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);
+  return (v<<12)|rem;
+}
+function qrBuildMatrix(bytes,version,mask){
+  var spec=QR_M_TABLE[version],size=version*4+17;
+  var mod=[],func=[];
+  for(var y=0;y<size;y++){mod.push(new Array(size).fill(0));func.push(new Array(size).fill(false));}
+  function set(x,y,v){if(0<=x&&x<size&&0<=y&&y<size){mod[y][x]=v;func[y][x]=true;}}
+  function getBit(v,i){return (v>>>i)&1;}
+  // タイミング
+  for(var i=0;i<size;i++){set(i,6,i%2===0?1:0);set(6,i,i%2===0?1:0);}
+  // 位置検出パターン（分離帯込み）
+  function finder(cx,cy){
+    for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+      var d=Math.max(Math.abs(dx),Math.abs(dy));
+      set(cx+dx,cy+dy,(d!==2&&d!==4)?1:0);
+    }
+  }
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  // 位置合わせパターン
+  spec.align.forEach(function(cy){spec.align.forEach(function(cx){
+    var corner=(cx===spec.align[0]&&cy===spec.align[0])||
+               (cx===spec.align[0]&&cy===spec.align[spec.align.length-1])||
+               (cx===spec.align[spec.align.length-1]&&cy===spec.align[0]);
+    if(corner)return;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
+      set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1?1:0);
+  });});
+  // 形式情報の場所を予約（値は後で）
+  for(var f=0;f<6;f++){set(8,f,0);set(f,8,0);}
+  set(8,7,0);set(8,8,0);set(7,8,0);
+  for(var f2=9;f2<15;f2++)set(14-f2,8,0);
+  for(var f3=0;f3<8;f3++)set(size-1-f3,8,0);
+  for(var f4=8;f4<15;f4++)set(8,size-15+f4,0);
+  set(8,size-8,1);
+  // 型番情報
+  if(version>=7){
+    var vb=qrVersionBits(version);
+    for(var vi=0;vi<18;vi++){
+      var bit=getBit(vb,vi);
+      set(size-11+vi%3,Math.floor(vi/3),bit);
+      set(Math.floor(vi/3),size-11+vi%3,bit);
+    }
+  }
+  // データ配置
+  var data=qrDataCodewords(bytes,version);
+  var codewords=qrInterleave(data,version);
+  var bits=[];
+  codewords.forEach(function(b){for(var i=7;i>=0;i--)bits.push((b>>>i)&1);});
+  for(var r=0;r<spec.rem;r++)bits.push(0);
+  var bi=0,up=true;
+  for(var x=size-1;x>0;x-=2){
+    if(x===6)x--;
+    for(var vert=0;vert<size;vert++){
+      var yy=up?size-1-vert:vert;
+      for(var dx=0;dx<2;dx++){
+        var xx=x-dx;
+        if(!func[yy][xx]){
+          var bit=bi<bits.length?bits[bi++]:0;
+          var invert=false;
+          switch(mask){
+            case 0:invert=(xx+yy)%2===0;break;
+            case 1:invert=yy%2===0;break;
+            case 2:invert=xx%3===0;break;
+            case 3:invert=(xx+yy)%3===0;break;
+            case 4:invert=(Math.floor(xx/3)+Math.floor(yy/2))%2===0;break;
+            case 5:invert=((xx*yy)%2+(xx*yy)%3)===0;break;
+            case 6:invert=(((xx*yy)%2+(xx*yy)%3)%2)===0;break;
+            case 7:invert=(((xx+yy)%2+(xx*yy)%3)%2)===0;break;
+          }
+          mod[yy][xx]=invert?bit^1:bit;
+        }
+      }
+    }
+    up=!up;
+  }
+  // 形式情報
+  var fb=qrFormatBits(mask);
+  for(var i2=0;i2<6;i2++)mod[i2][8]=getBit(fb,i2);
+  mod[7][8]=getBit(fb,6);mod[8][8]=getBit(fb,7);mod[8][7]=getBit(fb,8);
+  for(var i3=9;i3<15;i3++)mod[8][14-i3]=getBit(fb,i3);
+  for(var i4=0;i4<8;i4++)mod[8][size-1-i4]=getBit(fb,i4);
+  for(var i5=8;i5<15;i5++)mod[size-15+i5][8]=getBit(fb,i5);
+  mod[size-8][8]=1;
+  return mod;
+}
+function qrPenalty(mod){
+  var size=mod.length,pen=0,x,y;
+  // 同色の連続
+  function runs(line){
+    var p=0,run=1;
+    for(var i=1;i<line.length;i++){
+      if(line[i]===line[i-1])run++;
+      else{if(run>=5)p+=3+(run-5);run=1;}
+    }
+    if(run>=5)p+=3+(run-5);
+    return p;
+  }
+  for(y=0;y<size;y++){
+    pen+=runs(mod[y]);
+    var col=[];for(x=0;x<size;x++)col.push(mod[x][y]);
+    pen+=runs(col);
+  }
+  // 2x2の塊
+  for(y=0;y<size-1;y++)for(x=0;x<size-1;x++)
+    if(mod[y][x]===mod[y][x+1]&&mod[y][x]===mod[y+1][x]&&mod[y][x]===mod[y+1][x+1])pen+=3;
+  // 目印に似た並び
+  var pat1=[1,0,1,1,1,0,1,0,0,0,0],pat2=[0,0,0,0,1,0,1,1,1,0,1];
+  function matchPat(line,i,pat){
+    for(var k=0;k<11;k++)if(line[i+k]!==pat[k])return false;return true;
+  }
+  for(y=0;y<size;y++){
+    var col2=[];for(x=0;x<size;x++)col2.push(mod[x][y]);
+    for(var i=0;i+11<=size;i++){
+      if(matchPat(mod[y],i,pat1)||matchPat(mod[y],i,pat2))pen+=40;
+      if(matchPat(col2,i,pat1)||matchPat(col2,i,pat2))pen+=40;
+    }
+  }
+  // 黒の割合
+  var dark=0;mod.forEach(function(row){row.forEach(function(v){dark+=v;});});
+  var ratio=dark/(size*size)*100;
+  pen+=Math.floor(Math.abs(ratio-50)/5)*10;
+  return pen;
+}
+function qrGenerate(text){
+  var bytes=Array.from(new TextEncoder().encode(text));
+  for(var v=1;v<=10;v++){
+    var spec=QR_M_TABLE[v];
+    var dataTotal=spec.blocks.reduce(function(s,g){return s+g[0]*g[1];},0);
+    var headerBits=4+(v<=9?8:16);
+    if(headerBits+bytes.length*8<=dataTotal*8){
+      var best=null,bestPen=Infinity,bestMask=0;
+      for(var mask=0;mask<8;mask++){
+        var m=qrBuildMatrix(bytes,v,mask),p=qrPenalty(m);
+        if(p<bestPen){bestPen=p;best=m;bestMask=mask;}
+      }
+      return {matrix:best,version:v,mask:bestMask,bytes:bytes.length};
+    }
+  }
+  return null;
+}
+/* qr-impl-end */
+(function(){
+"use strict";
+var textEl=document.getElementById("qrText"),sizeEl=document.getElementById("qrSize"),
+    infoEl=document.getElementById("qrInfo"),canvas=document.getElementById("qrCanvas");
+var last=null;
+function draw(){
+  var text=textEl.value;
+  var px=parseInt(sizeEl.value,10);
+  canvas.width=px;canvas.height=px;
+  var ctx=canvas.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,px,px);
+  if(!text){infoEl.textContent="文字列を入れると自動で描きます。";last=null;return;}
+  var r=qrGenerate(text);
+  if(!r){
+    var n=new TextEncoder().encode(text).length;
+    infoEl.textContent="長すぎます（UTF-8で"+n+"バイト）。このページの上限は213バイトです。短くしてください。";
+    last=null;return;
+  }
+  last=r;
+  var size=r.matrix.length,quiet=4,total=size+quiet*2,cell=px/total;
+  ctx.fillStyle="#000000";
+  for(var y=0;y<size;y++)for(var x=0;x<size;x++){
+    if(r.matrix[y][x])
+      ctx.fillRect(Math.floor((x+quiet)*cell),Math.floor((y+quiet)*cell),
+                   Math.ceil(cell),Math.ceil(cell));
+  }
+  infoEl.textContent="型番"+r.version+"（"+size+"×"+size+"マス）・誤り訂正レベルM・"+r.bytes+"バイト";
+}
+textEl.addEventListener("input",draw);
+sizeEl.addEventListener("change",draw);
+document.getElementById("qrDl").addEventListener("click",function(){
+  if(!last){infoEl.textContent="先に文字列を入れてQRコードを描いてください。";return;}
+  var a=document.createElement("a");
+  a.href=canvas.toDataURL("image/png");
+  a.download="qrcode.png";
+  document.body.appendChild(a);a.click();a.remove();
+});
+draw();
+})();
+</script>
+
+</div>
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページの使い方</summary>
+<p style="line-height:1.8;margin:10px 0;">文字列を入れると、その場でQRコードが描かれます。大きさを選んでPNGとして保存できます。生成はブラウザの中だけで行われ、入力は送信されません。</p>
+<p style="line-height:1.8;margin:10px 0;">上限はUTF-8で213バイトです。日本語は1文字でたいてい3バイト使うので、日本語だけなら約70文字が目安になります。長いURLほどマス目が細かくなり、読み取りにくくなります。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">読み取りやすくするコツ</summary>
+<p style="line-height:1.8;margin:10px 0;">周囲の白い余白は読み取りの目印の一部なので、切り取らずに使ってください。印刷サイズは、入れた文字列が長いほど大きく取る必要があります。</p>
+<p style="line-height:1.8;margin:10px 0;">誤り訂正レベルはM（全体の約15%までの損傷に耐える設定）で生成しています。中央にロゴを重ねる場合は、その分だけ訂正の余裕を食うことを覚えておいてください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">仕組みの要点</summary>
+<p style="line-height:1.8;margin:10px 0;">三隅の大きな四角が位置と向きを伝え、タイミングパターンがマスの大きさを伝え、残りのマスにデータと誤り訂正符号がジグザグに詰め込まれています。</p>
+<p style="line-height:1.8;margin:10px 0;">白黒の偏りを避けるため、8種類のマスク模様を試して一番偏りの少ないものを選んでいます。同じ文字列でも生成ソフトで見た目が違うのは、主にこの選択の違いです。</p>
+</details>
+</section>
+<!-- yd-related:start -->
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/text-counter.html" style="color:inherit;">文字数・バイト数カウンタ</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/hash.html" style="color:inherit;">ハッシュ計算（SHA-256など）</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/base-conversion.html" style="color:inherit;">進数変換（2進・10進・16進）</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/color-conversion.html" style="color:inherit;">色コード変換（RGB・HEX・HSL）</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/subnet.html" style="color:inherit;">IPアドレス・サブネット計算</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/alan-turing.html" style="color:inherit;">特集：アラン・チューリング</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/number-bases.html" style="color:inherit;">二進法・n進法の変換方法と例題</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/timecode.html" style="color:inherit;">タイムコード変換・ズレ計算</a> <span style="opacity:.65;font-size:.88em;">（映像制作）</span></li>
+  </ul>
+</nav>
+<!-- yd-related:end -->
+<footer>
+  <div class="wrap">
+    <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>
+    <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
+    <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
+  </div>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+</footer>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script src="../kumagames.js" defer></script>
+<div class="pp-overlay" data-pp-overlay>
+  <div class="pp-dialog privacy-policy" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+    <div class="pp-scroll">
+      <h2 id="ppTitle">プライバシーポリシー</h2>
+      <p>当サイト「情報ツール集」は、個人を特定する情報を収集しません。</p>
+      <p><strong>入力データについて：</strong>ツールに入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。ツールによっては、入力内容や設定を、お使いのブラウザの localStorage にのみ保存する場合があります。</p>
+      <p><strong>広告について：</strong>当サイトは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。パーソナライズ広告は、Google の「広告設定」から無効にできます。</p>
+      <p><strong>アクセス解析について：</strong>当サイトは、アクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用してサイトの利用状況を収集しますが、個人を特定する情報は含まれません。</p>
+      <p><strong>免責事項：</strong>計算結果や占い結果は目安・娯楽であり、実際の料金や判断は各事業者・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+      <p><strong>お問い合わせ：</strong>当サイトは個人運営のツールサイトです。</p>
+      <p>制定日：2026年11月15日</p>
+    </div>
+    <div class="pp-actions">
+      <div class="pp-btn-row">
+        <button type="button" class="pp-close-btn" data-pp-close>閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../policy-snippet.js" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=3c6c2a5316" defer></script>
+</body>
+</html>

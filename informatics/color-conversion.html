@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>try{var _t=localStorage.getItem("ido_theme_v1");if(_t==="andy"||_t==="kuma")document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>色コード変換（RGB・HEX・HSL）｜情報ツール集</title>
+<link rel="icon" type="image/svg+xml" href="favicon-informatics.svg">
+<meta name="description" content="RGB・HEX（#RRGGBB）・HSL・HSVを相互変換し、CSSに貼れる形で表示。白と黒の文字に対するコントラスト比も計算します。色が数値で表される仕組みと、HSLが調整に向く理由も解説。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="情報ツール集">
+<meta property="og:title" content="色コード変換（RGB・HEX・HSL）｜情報ツール集">
+<meta property="og:description" content="RGB・HEX（#RRGGBB）・HSL・HSVを相互変換し、CSSに貼れる形で表示。白と黒の文字に対するコントラスト比も計算します。色が数値で表される仕組みと、HSLが調整に向く理由も解説。">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/informatics/color-conversion.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/informatics/color-conversion.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/informatics/ogp-informatics.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQ4435VBMK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QQ4435VBMK');
+</script>
+<style>
+:root{
+  --navy:#12283f; --navy2:#0b1a2c; --amber:#f2a007; --amber-d:#c77f02;
+  --bg:#f4f2ec; --card:#ffffff; --ink:#1d2733; --mut:#68707c;
+  --line:#ddd6c8; --red:#b03a2e; --green:#1e7d46; --soft:#fdf6e0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7}
+a{color:var(--navy)}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--amber)}
+header .wrap{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:24px;letter-spacing:.04em}
+header h1 .accent{color:var(--amber)}
+header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.note{font-size:12.5px;color:var(--mut)}
+.sitebar{background:var(--navy2);border-bottom:2px solid var(--amber)}
+.sitebar .sb-in{max-width:980px;margin:0 auto;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sitebar a{color:#fff;text-decoration:none;font-size:13px}
+.sitebar a:hover{color:var(--amber)}
+.sitebar .sb-name{font-weight:700;letter-spacing:.03em;color:#fff;font-size:13px}
+.sitenav{background:var(--card);border-bottom:1px solid var(--line)}
+.sitenav .sn-in{max-width:980px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.sitenav a{font-size:13px;text-decoration:none;color:var(--navy)}
+.sitenav a:hover{text-decoration:underline;color:var(--amber-d)}
+.sitenav a.cur{font-weight:700;color:var(--amber-d)}
+.crumb{font-size:12.5px;color:var(--mut);margin:14px 0 2px}
+.crumb a{color:var(--navy);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(18,40,63,.06)}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.card h3{margin:16px 0 6px;font-size:16px;color:var(--navy)}
+.card p{margin:8px 0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.7}
+.badge-lv{background:var(--navy);color:#fff}
+.badge-genre{background:var(--amber);color:#231a00}
+.badge-calc{background:var(--green);color:#fff}
+.tool-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(18,40,63,.06);color:var(--ink);margin:12px 0}
+.tool-card:hover{border-color:var(--amber);box-shadow:0 2px 10px rgba(18,40,63,.13)}
+.tool-card h3{margin:0;font-size:17px;color:var(--navy)}
+.tool-card h3 a{color:var(--navy);text-decoration:none}
+.tool-card h3 a:hover{text-decoration:underline}
+.tool-card p{margin:8px 0 0;font-size:13.5px}
+.tool-card .tc-links{margin-top:10px;font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.chip{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:6px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+#searchResults h3{margin:14px 0 4px;font-size:16px;color:var(--navy)}
+.result-group-head{margin:18px 0 2px;font-size:16px;color:var(--navy);border-left:5px solid var(--amber);padding-left:10px}
+.result-group-head .rg-note{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:8px}
+.jump-link{display:block;background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--ink);text-decoration:none;font-weight:700}
+.jump-link:hover{border-color:var(--amber-d);text-decoration:underline}
+section.card{scroll-margin-top:12px}
+.summary-box{background:var(--soft);border:1px solid var(--amber);border-radius:10px;padding:14px 16px;font-size:15px;margin:12px 0}
+.summary-box .sb-lab{font-weight:700;color:var(--amber-d);font-size:12.5px;display:block;margin-bottom:4px}
+.formula{font-size:21px;text-align:center;padding:16px 10px;background:#fbfcfd;border:1px solid var(--line);border-radius:10px;margin:12px 0;letter-spacing:.03em}
+ol.steps{margin:8px 0;padding-left:22px}
+ol.steps li{margin-bottom:7px}
+.example{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.example .ex-q{font-weight:700}
+.tri-fig{text-align:center;margin:10px 0;color:var(--navy)}
+.linkcard{display:block;background:var(--navy);color:#fff;border-radius:10px;padding:16px;text-decoration:none;margin:14px 0}
+.linkcard:hover{background:var(--navy2)}
+.linkcard .lc-t{font-weight:700;font-size:16px}
+.linkcard .lc-d{font-size:13px;color:#cfd9e4;margin-top:4px}
+.field{margin:0 0 14px}
+.field label{display:block;font-weight:700;margin-bottom:5px}
+.field .fl-note{font-weight:400;font-size:12.5px;color:var(--mut)}
+.field input{width:100%;padding:12px 14px;font-size:17px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus{outline:3px solid var(--amber);outline-offset:0;border-color:var(--amber-d)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffc44d,var(--amber));color:#231a00;font-size:16px;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.err{display:none;background:#fdecea;border:1px solid var(--red);color:var(--red);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}
+.result{display:none;background:var(--card);border:2px solid var(--amber);border-radius:10px;padding:16px;margin:14px 0}
+.result .ans{font-size:23px;font-weight:800;color:var(--navy);margin:0 0 8px}
+footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}
+footer .wrap{max-width:980px;margin:0 auto;padding:18px 12px}
+footer .note{color:#9fb0c1}
+footer .credit{margin:8px 0 0;font-size:13px;color:#fff}
+
+
+/* 数学コーナー固有のHUD調整 */
+html[data-theme="andy"] .sitenav{background:#0a1e30}
+html[data-theme="andy"] :is(.formula,.example){background:#0a1e30;color:#d8f1f6;border-color:rgba(110,205,230,.32)}
+html[data-theme="andy"] .badge-lv{color:#fff}
+html[data-theme="andy"] .badge-calc{color:#fff}
+html[data-theme="andy"] .tri-fig{color:#d8f1f6}
+html[data-theme="andy"] .linkcard{background:#0d2a42}
+html[data-theme="andy"] .err{background:rgba(255,82,82,.13);color:#ff9d94}
+html[data-theme="andy"] .chip[aria-pressed="true"]{background:linear-gradient(180deg,#8ff2ff,#46d9ec);color:#03222e;border-color:#46d9ec}
+html[data-theme="andy"] .jump-link{background:rgba(70,217,236,.10);color:#d8f1f6}
+html[data-theme="andy"] .result-group-head{color:#d8f1f6}
+
+
+/* プライバシーポリシー（共通・移動サイトと同一文面/同一流儀） */
+.pp-footer{text-align:center;margin:1rem 0 0;}
+.pp-link{background:none;border:0;padding:10px 14px;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;cursor:pointer;}
+.pp-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,18,30,.55);}
+.pp-overlay.open{display:flex;}
+.pp-dialog{width:100%;max-width:640px;max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d7dee6;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);color:#1c2b3a;text-align:left;}
+.pp-scroll{overflow-y:auto;padding:22px 22px 8px;-webkit-overflow-scrolling:touch;}
+.pp-actions{border-top:1px solid #d7dee6;padding:12px 22px 14px;}
+.pp-btn-row{display:flex;gap:10px;}
+.pp-close-btn{flex:1;min-height:48px;border:0;border-radius:9px;cursor:pointer;background:#16324f;color:#fff;font-size:15px;font-weight:700;}
+.privacy-policy h2{font-size:16px;margin:0 0 6px;}
+.privacy-policy p{font-size:13px;color:#42566b;line-height:1.8;}
+
+.article-lead{font-size:16px}
+.card ul{margin:8px 0;padding-left:22px}
+.card li{margin-bottom:7px}
+
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.field textarea,.field select{width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+.field textarea:focus,.field select:focus{outline:3px solid var(--amber);border-color:var(--amber-d)}
+.field input[type="color"]{height:52px;padding:4px}
+.field input[type="range"]{padding:0;border:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+table.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.meter{height:16px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0}
+.meter>i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0}
+.kv dt{font-weight:700;color:var(--navy)}
+.kv dd{margin:0}
+.copy-btn{border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.copy-btn:hover{border-color:var(--amber-d)}
+.swatch{height:110px;border-radius:10px;border:1px solid var(--line);margin:10px 0}
+#qrCanvas{display:block;margin:12px auto;max-width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.checks label{display:inline-flex;gap:6px;align-items:center;margin:0 14px 8px 0;font-weight:400}
+.checks input{width:auto}
+html[data-theme="andy"] .field textarea,html[data-theme="andy"] .field select,html[data-theme="andy"] .field input{background:#0a1e30;color:#d8f1f6}
+html[data-theme="andy"] table.tbl th{background:#0d2a42;color:#d8f1f6}
+html[data-theme="andy"] .kv dt{color:#d8f1f6}
+</style>
+<!-- yd-jsonld:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"色コード変換（RGB・HEX・HSL）","url":"https://yorozu-dougubako.github.io/informatics/color-conversion.html","inLanguage":"ja","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"RGB・HEX（#RRGGBB）・HSL・HSVを相互変換し、CSSに貼れる形で表示。白と黒の文字に対するコントラスト比も計算します。色が数値で表される仕組みと、HSLが調整に向く理由も解説。"}</script>
+<!-- yd-jsonld:end -->
+<!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
+<!-- yd-theme --><link rel="stylesheet" href="https://yorozu-dougubako.github.io/yorozu-theme.css?v=861b5b960a"><script src="https://yorozu-dougubako.github.io/yorozu-theme.js?v=861b5b960a"></script>
+</head>
+<body>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">情報ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<nav class="sitenav"><div class="sn-in">
+<a href="https://yorozu-dougubako.github.io/">よろず道具箱</a>
+<a href="https://yorozu-dougubako.github.io/mobility-simulator/">移動シミュレーター</a>
+<a href="https://yorozu-dougubako.github.io/money-tools/">お金計算ツール集</a>
+<a href="https://yorozu-dougubako.github.io/insurance/">保険ツール集</a>
+<a href="https://yorozu-dougubako.github.io/uranai/">占いツール集</a>
+<a href="https://yorozu-dougubako.github.io/history/">歴史人物名鑑</a>
+<a href="https://yorozu-dougubako.github.io/math/">数学ツール集</a>
+<a href="https://yorozu-dougubako.github.io/physics/">物理ツール集</a>
+<a href="https://yorozu-dougubako.github.io/chemistry/">化学ツール集</a>
+<a href="./" class="cur">情報ツール集</a>
+<a href="https://yorozu-dougubako.github.io/timecode.html">タイムコード変換</a>
+</div></nav>
+<header><div class="wrap"><h1>色コード変換<span class="accent">（RGB・HEX・HSL）</span></h1><p>同じ色を、光の三原色・16進コード・色相と明るさの3つの書き方で行き来します。文字とのコントラスト比も測れます。</p></div></header>
+<div class="wrap">
+<p class="crumb"><a href="./">情報ツール集トップ</a> ＞ データの表現 ＞ 色コード変換（RGB・HEX・HSL）</p>
+<p><span class="badge badge-genre">データの表現</span> <span class="badge badge-calc">計算機・解説付き</span></p>
+
+<section class="card">
+<h2>色を選ぶ・入力する</h2>
+<div class="row3">
+<div class="field"><label for="colPick">カラーピッカー</label>
+<input id="colPick" type="color" value="#f2a007"></div>
+<div class="field"><label for="colHex">HEX（16進）</label>
+<input id="colHex" type="text" value="#F2A007" spellcheck="false"></div>
+<div class="field"><label for="colRgb">RGB</label>
+<input id="colRgb" type="text" value="242, 160, 7" spellcheck="false"></div>
+</div>
+<div class="swatch" id="colSwatch" aria-label="選択中の色"></div>
+<table class="tbl">
+<tr><th>HEX</th><td class="mono" id="outHex">—</td><td><button class="copy-btn" data-copy="outHex" type="button">コピー</button></td></tr>
+<tr><th>RGB</th><td class="mono" id="outRgb">—</td><td><button class="copy-btn" data-copy="outRgb" type="button">コピー</button></td></tr>
+<tr><th>HSL</th><td class="mono" id="outHsl">—</td><td><button class="copy-btn" data-copy="outHsl" type="button">コピー</button></td></tr>
+<tr><th>HSV</th><td class="mono" id="outHsv">—</td><td><button class="copy-btn" data-copy="outHsv" type="button">コピー</button></td></tr>
+<tr><th>白文字との対比</th><td id="outContrastW">—</td><td rowspan="2">文字の読みやすさの目安（WCAG）。本文は4.5:1以上、大きな文字は3:1以上が基準です</td></tr>
+<tr><th>黒文字との対比</th><td id="outContrastB">—</td></tr>
+</table>
+<p class="err" id="colErr"></p>
+<p class="note" id="colMsg"></p>
+</section>
+
+<section class="card">
+<h2>どういう仕組みなのか</h2>
+<h3>画面の色は光の三原色の足し算</h3>
+<p>ディスプレイの色は、赤・緑・青の光をどれだけ強く出すかで決まります。各色の強さは0〜255の256段階で、3色の組み合わせは約1677万通り。これがRGB表記で、たとえばこのサイトの差し色は赤242・緑160・青7という配合です。光を足すほど明るくなる「加法混色」なので、全部最大で白、全部ゼロで黒になります。絵の具の混ぜ方（減法混色）とは逆向きです。</p>
+<h3>HEXはRGBを16進数で書いただけ</h3>
+<p>#F2A007という表記は、赤F2（＝242）、緑A0（＝160）、青07（＝7）を16進数2桁ずつ並べたものです。0〜255は16進数2桁でちょうど収まるため、この書き方が定着しました。#FA0のような3桁表記は、各桁を2回繰り返す省略形（#FFAA00）です。この計算機は3桁表記も受け付けます。</p>
+<h3>HSLは「人間が調整しやすい」座標</h3>
+<p>HSLは色を、色相（Hue：赤→黄→緑→青→紫と回る角度）、彩度（Saturation：鮮やかさ）、明度（Lightness：明るさ）で表します。RGBの数値をいじると色味まで一緒に変わってしまいますが、HSLなら「明るさだけ上げる」「色相だけずらす」という調整が1つの数値で済みます。配色のバリエーション作りや、明暗テーマの色生成でHSLが好まれるのはこのためです。HSVは明度の代わりに「明度（Value）＝一番強い光の強さ」を使う近縁の方式で、カラーピッカーの内部でよく使われます。</p>
+<h3>数値と見た目の明るさは比例しない</h3>
+<p>RGBの数値は、光の物理的な強さそのものではなく、人間の目が感じる明るさに合わせて調整された値（sRGB）です。だから「RGBを半分にした色」は、見た目には半分の明るさにはなりません。コントラスト比の計算では、この調整を一度戻して（線形化して）から明るさを比べます。上の対比表示はその手順で計算した値で、白や黒の文字をこの色の上に置いたときに読めるかどうかの目安になります。</p>
+</section>
+<script>
+(function(){
+"use strict";
+var pick=document.getElementById("colPick"),hexEl=document.getElementById("colHex"),
+    rgbEl=document.getElementById("colRgb"),errEl=document.getElementById("colErr");
+function clamp255(v){return Math.min(255,Math.max(0,Math.round(v)));}
+function parseHex(s){
+  s=s.trim().replace(/^#/,"");
+  if(/^[0-9a-fA-F]{3}$/.test(s))s=s.split("").map(function(c){return c+c;}).join("");
+  if(!/^[0-9a-fA-F]{6}$/.test(s))return null;
+  return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)];
+}
+function parseRgb(s){
+  var m=s.trim().match(/^(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})$/);
+  if(!m)return null;
+  var v=[+m[1],+m[2],+m[3]];
+  return v.every(function(x){return x<=255;})?v:null;
+}
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  var max=Math.max(r,g,b),min=Math.min(r,g,b),l=(max+min)/2,h=0,s=0,d=max-min;
+  if(d!==0){
+    s=l>0.5?d/(2-max-min):d/(max+min);
+    if(max===r)h=((g-b)/d+(g<b?6:0))*60;
+    else if(max===g)h=((b-r)/d+2)*60;
+    else h=((r-g)/d+4)*60;
+  }
+  return [h,s*100,l*100];
+}
+function rgbToHsv(r,g,b){
+  r/=255;g/=255;b/=255;
+  var max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,h=0;
+  if(d!==0){
+    if(max===r)h=((g-b)/d+(g<b?6:0))*60;
+    else if(max===g)h=((b-r)/d+2)*60;
+    else h=((r-g)/d+4)*60;
+  }
+  return [h,max===0?0:d/max*100,max*100];
+}
+function luminance(r,g,b){
+  function lin(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+  return 0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b);
+}
+function contrast(l1,l2){
+  var hi=Math.max(l1,l2),lo=Math.min(l1,l2);
+  return (hi+0.05)/(lo+0.05);
+}
+function show(rgb,src){
+  errEl.style.display="none";
+  var r=rgb[0],g=rgb[1],b=rgb[2];
+  var hex="#"+rgb.map(function(v){return v.toString(16).padStart(2,"0");}).join("").toUpperCase();
+  var hsl=rgbToHsl(r,g,b),hsv=rgbToHsv(r,g,b);
+  document.getElementById("colSwatch").style.background=hex;
+  document.getElementById("outHex").textContent=hex;
+  document.getElementById("outRgb").textContent="rgb("+r+", "+g+", "+b+")";
+  document.getElementById("outHsl").textContent=
+    "hsl("+Math.round(hsl[0])+", "+Math.round(hsl[1])+"%, "+Math.round(hsl[2])+"%)";
+  document.getElementById("outHsv").textContent=
+    "hsv("+Math.round(hsv[0])+", "+Math.round(hsv[1])+"%, "+Math.round(hsv[2])+"%)";
+  var lum=luminance(r,g,b);
+  document.getElementById("outContrastW").textContent=contrast(lum,1).toFixed(2)+" : 1";
+  document.getElementById("outContrastB").textContent=contrast(lum,0).toFixed(2)+" : 1";
+  if(src!=="pick")pick.value=hex.toLowerCase();
+  if(src!=="hex")hexEl.value=hex;
+  if(src!=="rgb")rgbEl.value=r+", "+g+", "+b;
+}
+pick.addEventListener("input",function(){show(parseHex(pick.value),"pick");});
+hexEl.addEventListener("input",function(){
+  var v=parseHex(hexEl.value);
+  if(v)show(v,"hex");
+  else{errEl.textContent="HEXは #RRGGBB か #RGB の形で入れてください。";errEl.style.display="block";}
+});
+rgbEl.addEventListener("input",function(){
+  var v=parseRgb(rgbEl.value);
+  if(v)show(v,"rgb");
+  else{errEl.textContent="RGBは 0〜255 の数を3つ、カンマ区切りで入れてください。";errEl.style.display="block";}
+});
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var t=document.getElementById(btn.dataset.copy).textContent;
+    var msg=document.getElementById("colMsg");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){msg.textContent=t+" をコピーしました。";},
+        function(){msg.textContent="コピーできませんでした。";});
+    }else{msg.textContent="このブラウザでは自動コピーできません。";}
+  });
+});
+show([242,160,7],"init");
+})();
+</script>
+
+</div>
+<section data-fold-guide="1" aria-label="このページの読み方と注意点" style="max-width:920px;margin:28px auto;padding:0 16px;">
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">このページの使い方</summary>
+<p style="line-height:1.8;margin:10px 0;">カラーピッカー、HEX、RGBのどれを変えても、他の表記と見本の色が追随します。表はCSSにそのまま貼れる形で、コピーボタン付きです。</p>
+<p style="line-height:1.8;margin:10px 0;">HEXは3桁の省略形（#FA0など）も受け付けます。RGBは0〜255の数をカンマ区切りで入れてください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">コントラスト比の読み方</summary>
+<p style="line-height:1.8;margin:10px 0;">白文字・黒文字それぞれとの対比を表示します。本文の文字は4.5:1以上、大きな文字は3:1以上が読みやすさの基準（WCAG）です。</p>
+<p style="line-height:1.8;margin:10px 0;">背景色を決めたら、文字色が白と黒のどちらが基準を満たすか、この2行で判断できます。どちらも満たさない場合は背景の明るさを調整してください。</p>
+</details>
+<details style="border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(127,127,127,.06);">
+<summary style="cursor:pointer;font-weight:700;">HSLとHSVの違い</summary>
+<p style="line-height:1.8;margin:10px 0;">どちらも色相・彩度を使いますが、3つ目が違います。HSLの明度は白と黒の中間を基準にし、HSVの明度は一番強い光の強さです。</p>
+<p style="line-height:1.8;margin:10px 0;">明暗のバリエーション作りにはHSL、カラーピッカーのような「鮮やかさと明るさ」の操作にはHSVが向いています。</p>
+</details>
+</section>
+<!-- yd-related:start -->
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/subnet.html" style="color:inherit;">IPアドレス・サブネット計算</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/data-size.html" style="color:inherit;">データ容量変換（GB・TB・ビット）</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/password-strength.html" style="color:inherit;">パスワード強度チェッカー</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/qr-code.html" style="color:inherit;">QRコード生成</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/text-counter.html" style="color:inherit;">文字数・バイト数カウンタ</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/informatics/alan-turing.html" style="color:inherit;">特集：アラン・チューリング</a> <span style="opacity:.65;font-size:.88em;">（情報）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/number-bases.html" style="color:inherit;">二進法・n進法の変換方法と例題</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/timecode.html" style="color:inherit;">タイムコード変換・ズレ計算</a> <span style="opacity:.65;font-size:.88em;">（映像制作）</span></li>
+  </ul>
+</nav>
+<!-- yd-related:end -->
+<footer>
+  <div class="wrap">
+    <p class="note">このサイトのツールは非公式の個人ツールです。計算結果は目安であり、正確性を保証するものではありません。大事な判断の前に、公式の情報もあわせてご確認ください。</p>
+    <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
+    <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
+  </div>
+  <p class="pp-footer"><a class="pp-link" href="/privacy.html">プライバシーポリシー</a><a class="pp-link" href="/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+</footer>
+<script>
+(function(){
+  var btns=document.querySelectorAll("[data-ido-theme]");
+  function sync(){var cur=document.documentElement.dataset.theme||"kuma";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.idoTheme===cur));});}
+  btns.forEach(function(b){b.addEventListener("click",function(){document.documentElement.dataset.theme=b.dataset.idoTheme;try{localStorage.setItem("ido_theme_v1",b.dataset.idoTheme);}catch(e){}sync();});});
+  sync();
+})();
+</script>
+<script src="../kumagames.js" defer></script>
+<div class="pp-overlay" data-pp-overlay>
+  <div class="pp-dialog privacy-policy" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+    <div class="pp-scroll">
+      <h2 id="ppTitle">プライバシーポリシー</h2>
+      <p>当サイト「情報ツール集」は、個人を特定する情報を収集しません。</p>
+      <p><strong>入力データについて：</strong>ツールに入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。ツールによっては、入力内容や設定を、お使いのブラウザの localStorage にのみ保存する場合があります。</p>
+      <p><strong>広告について：</strong>当サイトは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。パーソナライズ広告は、Google の「広告設定」から無効にできます。</p>
+      <p><strong>アクセス解析について：</strong>当サイトは、アクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用してサイトの利用状況を収集しますが、個人を特定する情報は含まれません。</p>
+      <p><strong>免責事項：</strong>計算結果や占い結果は目安・娯楽であり、実際の料金や判断は各事業者・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+      <p><strong>お問い合わせ：</strong>当サイトは個人運営のツールサイトです。</p>
+      <p>制定日：2026年11月15日</p>
+    </div>
+    <div class="pp-actions">
+      <div class="pp-btn-row">
+        <button type="button" class="pp-close-btn" data-pp-close>閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../policy-snippet.js" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=3c6c2a5316" defer></script>
+</body>
+</html>
