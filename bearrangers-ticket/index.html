@@ -21,9 +21,46 @@
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec"
+<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec"
         title="BEARrangers チケットもぎり"
         allow="camera; clipboard-write"
         allowfullscreen></iframe>
+<script>
+/* PIN保持：GAS iframe内の保存はホーム画面追加時等に消えるため、
+   入口ページ（このオリジン）側で30日保持し、postMessageで渡す。
+   PINはこの端末のlocalStorage内のみ。URL・外部送信なし。 */
+(function () {
+  var KEY = 'bearrangers-mogiri-pin-v1';
+  var KEEP_MS = 30 * 24 * 60 * 60 * 1000;
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d && d.pin && d.exp > Date.now()) return String(d.pin);
+      localStorage.removeItem(KEY);
+    } catch (e) {}
+    return '';
+  }
+  function save(pin) {
+    try { localStorage.setItem(KEY, JSON.stringify({ pin: pin, exp: Date.now() + KEEP_MS })); } catch (e) {}
+  }
+  function clear() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+  window.addEventListener('message', function (e) {
+    /* 送信元はGASアプリ（googleusercontent / script.google.com）のみ */
+    if (!/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) &&
+        e.origin !== 'https://script.google.com') return;
+    var d = e.data || {};
+    if (d.type === 'mogiri:shell-ready') {
+      var pin = load();
+      if (pin && e.source) e.source.postMessage({ type: 'mogiri:pin', pin: pin }, e.origin);
+    } else if (d.type === 'mogiri:store-pin' && d.pin) {
+      save(String(d.pin));
+    } else if (d.type === 'mogiri:clear-pin') {
+      clear();
+    }
+  });
+})();
+</script>
 </body>
 </html>
