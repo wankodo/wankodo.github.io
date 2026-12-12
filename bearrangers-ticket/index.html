@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="チケットもぎり">
-<meta name="mogiri-entrance-version" content="21">
+<meta name="mogiri-entrance-version" content="22">
 <title>BEARrangers チケットもぎり</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="shortcut icon" type="image/png" href="favicon.png">
@@ -26,13 +26,16 @@
   /* ガイド枠はチケットのシリアル枠（実測 約2.44:1）に合わせる */
   #camGuide { position: absolute; left: 50%; width: 88%; max-width: 620px; top: 50%;
     transform: translate(-50%, -50%);
-    aspect-ratio: 2.45/1; border: 1.5px dashed rgba(255,255,255,.9);
+    box-sizing: border-box; aspect-ratio: 600/246; border: 1.5px dashed rgba(255,255,255,.9);
     box-shadow: 0 0 0 9999px rgba(0,0,0,.55); pointer-events: none; }
-  #camGuide .seriallabel { position: absolute; left: 0; right: 0; top: 9%; text-align: center;
-    font-size: 13px; letter-spacing: .42em; text-indent: .42em; color: rgba(255,255,255,.95);
-    text-shadow: 0 1px 6px #000; }
-  #camGuide .seriallabel::after { content: ""; display: block; width: 44px; height: 1px;
-    background: rgba(255,255,255,.8); margin: 7px auto 0; }
+  /* 実測（枠600x246）: 文字 x177-425 y42-63 / 線 x268-329 y91.5 / 数字 x76-521 y116-221 */
+  #camGuide .guideoverlay { position: absolute; left: -1.5px; top: -1.5px;
+    width: calc(100% + 3px); height: calc(100% + 3px); overflow: visible; }
+  #camGuide .guide-seriallabel { font-size: 31px; font-weight: 300; letter-spacing: 2px;
+    fill: rgba(255,255,255,.95); }
+  #camGuide .guide-serialline { stroke: rgba(255,255,255,.85); stroke-width: 2; }
+  #camGuide .guide-ghost { font-size: 148px; font-weight: 800;
+    fill: rgba(255,255,255,.13); stroke: rgba(255,255,255,.28); stroke-width: 1; }
   #camGuide .corner { position: absolute; width: 30px; height: 30px; border: 3px solid #fff; }
   #camGuide .tl { left: -3px; top: -3px; border-right: 0; border-bottom: 0; }
   #camGuide .tr { right: -3px; top: -3px; border-left: 0; border-bottom: 0; }
@@ -61,7 +64,7 @@
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=21"
+<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=22"
         title="BEARrangers チケットもぎり"
         allow="camera; clipboard-write"
         allowfullscreen></iframe>
@@ -71,7 +74,7 @@
 <div id="cam" aria-hidden="true">
   <video id="camVideo" playsinline muted></video>
   <div id="camLabel">シリアル番号を枠に合わせて</div>
-  <div id="camGuide"><span class="seriallabel">SERIAL NUMBER</span><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
+  <div id="camGuide"><svg class="guideoverlay" viewBox="0 0 600 246" preserveAspectRatio="none" aria-hidden="true"><text class="guide-seriallabel" x="301" y="63" text-anchor="middle" textLength="248" lengthAdjust="spacingAndGlyphs">SERIAL NUMBER</text><line class="guide-serialline" x1="268" y1="91.5" x2="329" y2="91.5"></line><text class="guide-ghost" x="298.5" y="221" text-anchor="middle" textLength="445" lengthAdjust="spacingAndGlyphs">0000</text></svg><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
   <div id="camStatus"></div>
   <div id="camBar">
     <button id="camClose" type="button">閉じる</button>
