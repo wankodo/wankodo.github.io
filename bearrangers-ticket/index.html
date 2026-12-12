@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="チケットもぎり">
-<meta name="mogiri-entrance-version" content="19">
+<meta name="mogiri-entrance-version" content="20">
 <title>BEARrangers チケットもぎり</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="shortcut icon" type="image/png" href="favicon.png">
@@ -23,15 +23,22 @@
     font-family: -apple-system, "Hiragino Sans", sans-serif; color: #fff; }
   #cam.open { display: block; }
   #camVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
-  #camGuide { position: absolute; left: 6%; right: 6%; top: 50%; transform: translateY(-50%);
-    aspect-ratio: 3.4/1; border: 1.5px dashed rgba(255,255,255,.9);
+  /* ガイド枠はチケットのシリアル枠（実測 約2.44:1）に合わせる */
+  #camGuide { position: absolute; left: 50%; width: 88%; max-width: 620px; top: 50%;
+    transform: translate(-50%, -50%);
+    aspect-ratio: 2.45/1; border: 1.5px dashed rgba(255,255,255,.9);
     box-shadow: 0 0 0 9999px rgba(0,0,0,.55); pointer-events: none; }
+  #camGuide .seriallabel { position: absolute; left: 0; right: 0; top: 9%; text-align: center;
+    font-size: 13px; letter-spacing: .42em; text-indent: .42em; color: rgba(255,255,255,.95);
+    text-shadow: 0 1px 6px #000; }
+  #camGuide .seriallabel::after { content: ""; display: block; width: 44px; height: 1px;
+    background: rgba(255,255,255,.8); margin: 7px auto 0; }
   #camGuide .corner { position: absolute; width: 30px; height: 30px; border: 3px solid #fff; }
   #camGuide .tl { left: -3px; top: -3px; border-right: 0; border-bottom: 0; }
   #camGuide .tr { right: -3px; top: -3px; border-left: 0; border-bottom: 0; }
   #camGuide .bl { left: -3px; bottom: -3px; border-right: 0; border-top: 0; }
   #camGuide .br { right: -3px; bottom: -3px; border-left: 0; border-top: 0; }
-  #camLabel { position: absolute; left: 0; right: 0; top: calc(50% - 86px); text-align: center;
+  #camLabel { position: absolute; left: 0; right: 0; top: calc(50% - min(150px, 18vw + 34px)); text-align: center;
     font-size: 17px; font-weight: 700; letter-spacing: .14em; text-shadow: 0 1px 8px #000; pointer-events: none; }
   #camStatus { position: absolute; left: 16px; right: 16px; bottom: 128px; text-align: center;
     font-size: 15px; text-shadow: 0 1px 8px #000; white-space: pre-wrap; }
@@ -52,7 +59,7 @@
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=19"
+<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=20"
         title="BEARrangers チケットもぎり"
         allow="camera; clipboard-write"
         allowfullscreen></iframe>
@@ -62,7 +69,7 @@
 <div id="cam" aria-hidden="true">
   <video id="camVideo" playsinline muted></video>
   <div id="camLabel">シリアル番号を枠に合わせて</div>
-  <div id="camGuide"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
+  <div id="camGuide"><span class="seriallabel">SERIAL NUMBER</span><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
   <div id="camStatus"></div>
   <div id="camBar">
     <button id="camClose" type="button">閉じる</button>
@@ -355,7 +362,12 @@
     var c = document.createElement('canvas');
     c.width = Math.round(sw); c.height = Math.round(sh);
     c.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
-    ocrRegions([{ canvas: c }]);
+    /* 枠全体（SERIAL NUMBERの文字を含む）ではなく、数字のある下側を先に読む。
+       駄目なら枠全体も読む。傾き補正は両方に効く。 */
+    ocrRegions([
+      { canvas: cropOf(c, 0, 0.28, 1, 0.95) },
+      { canvas: c }
+    ]);
   });
 
   document.getElementById('camPhoto').addEventListener('change', function () {
