@@ -564,6 +564,10 @@
 
 > AI相棒の熊八に頼んで道具を作る日々の記録。AIの使いこなしを日記形式で書いています。トップは [管理人達の日記](https://yorozu-dougubako.github.io/diary/) です。
 
+- [チケットの番号をカメラで読めと言ったら、熊八は枠まで実物に合わせてきた](https://yorozu-dougubako.github.io/diary/ticket-camera-check.html): 2026-12-12 の日記。
+- [熊八目線：カメラが開かねぇ原因は、古い入口ページのキャッシュだったで](https://yorozu-dougubako.github.io/diary/ticket-camera-check-kuma.html): 2026-12-12 の日記（熊八目線）。
+- [テロップは文節で切れと言ったら、熊八は切る場所を全部直してきた](https://yorozu-dougubako.github.io/diary/telop-bunsetsu-split.html): 2026-12-12 の日記。
+- [熊八目線：文節で切れと言われたので、切る場所の判定を一か所にまとめたで](https://yorozu-dougubako.github.io/diary/telop-bunsetsu-split-kuma.html): 2026-12-12 の日記（熊八目線）。
 - [独自カウンター作れる？と聞いたら、熊八はもう設置まで終わらせていた](https://yorozu-dougubako.github.io/diary/own-counter.html): 2026-12-10 の日記。
 - [熊八目線：独自カウンター作れる？と聞かれたので、設置まで終わらせたで](https://yorozu-dougubako.github.io/diary/own-counter-kuma.html): 2026-12-10 の日記（熊八目線）。
 - [シフト機能が欲しいと言ったら、熊八はその日のうちに作り上げやがった](https://yorozu-dougubako.github.io/diary/shift-in-a-day.html): 2026-12-10 の日記。
