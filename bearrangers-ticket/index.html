@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="チケットもぎり">
-<meta name="mogiri-entrance-version" content="18">
+<meta name="mogiri-entrance-version" content="19">
 <title>BEARrangers チケットもぎり</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="shortcut icon" type="image/png" href="favicon.png">
@@ -43,13 +43,21 @@
   #camClose, #camPhotoLabel { background: rgba(0,0,0,.55); color: #fff; border: 1px solid rgba(255,255,255,.8); }
   #camPhoto { display: none; }
   button:disabled { opacity: .45; }
+  #camFab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 15;
+    font-family: -apple-system, "Hiragino Sans", sans-serif; font-size: 15px; font-weight: 700;
+    letter-spacing: .06em; padding: 14px 18px; border-radius: 999px; cursor: pointer;
+    background: rgba(0,0,0,.72); color: #fff; border: 1.5px solid rgba(255,255,255,.9);
+    box-shadow: 0 4px 18px rgba(0,0,0,.6); }
+  #camFab:active { background: #fff; color: #000; }
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=18"
+<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=19"
         title="BEARrangers チケットもぎり"
         allow="camera; clipboard-write"
         allowfullscreen></iframe>
+
+<button id="camFab" type="button">📷 ライブカメラ</button>
 
 <div id="cam" aria-hidden="true">
   <video id="camVideo" playsinline muted></video>
@@ -94,7 +102,12 @@
       origin === 'https://script.google.com';
   }
   var appSource = null, appOrigin = '*';
+  var pendingForApp = [];
   function replyToApp(msg) {
+    if (!appSource && (msg.type === 'mogiri:ocr-result')) {
+      /* 常時ボタンから先に読んだ場合：アプリからの最初のメッセージで渡す */
+      pendingForApp.push(msg);
+    }
     /* GASアプリ本体はGoogle側ラッパーの内側iframeで動く。
        frame.contentWindow（ラッパー）宛では届かないため、
        メッセージを送ってきたアプリ本体のwindowへ直接返す。 */
@@ -107,7 +120,12 @@
   window.addEventListener('message', function (e) {
     /* 送信元はGASアプリ（googleusercontent / script.google.com）のみ */
     if (!isGasOrigin(e.origin)) return;
-    if (e.source) { appSource = e.source; appOrigin = e.origin; }
+    if (e.source) {
+      appSource = e.source; appOrigin = e.origin;
+      while (pendingForApp.length) {
+        try { appSource.postMessage(pendingForApp.shift(), appOrigin); } catch (err) {}
+      }
+    }
     var d = e.data || {};
     if (d.type === 'mogiri:shell-ready') {
       var pin = load();
@@ -315,6 +333,8 @@
     if (notify) replyToApp({ type: 'mogiri:ocr-cancel' });
   }
   document.getElementById('camClose').addEventListener('click', function () { closeCamera(true); });
+  /* postMessage往復に依存しない確実な起動経路：入口側の常時ボタン */
+  document.getElementById('camFab').addEventListener('click', function () { openCamera(); });
 
   shotBtn.addEventListener('click', function () {
     if (!stream || !video.videoWidth) {
@@ -362,19 +382,32 @@
 </script>
 <script>
 /* 入口ページの古いキャッシュ対策：ホーム画面表示では古い入口が
-   残ることがあるため、最新版と比べて違えば1回だけ読み直す。 */
+   残ることがあるため、最新版と比べて違えば読み直す。
+   起動時だけでなく、画面へ戻ってきた時にも確認する。 */
 (function () {
   var mine = (document.querySelector('meta[name="mogiri-entrance-version"]') || {}).content || '';
-  try {
-    fetch(location.pathname + '?vcheck=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.text(); })
-      .then(function (html) {
-        var m = html.match(/name="mogiri-entrance-version" content="(\d+)"/);
-        if (m && m[1] !== mine && !/[?&]v=/.test(location.search)) {
-          location.replace(location.pathname + '?v=' + m[1]);
-        }
-      }).catch(function () {});
-  } catch (e) {}
+  var checking = false;
+  function check() {
+    if (checking) return;
+    checking = true;
+    try {
+      fetch(location.pathname + '?vcheck=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          var m = html.match(/name="mogiri-entrance-version" content="(\d+)"/);
+          var cur = (location.search.match(/[?&]v=(\d+)/) || [])[1] || '';
+          if (m && m[1] !== mine && cur !== m[1]) {
+            location.replace(location.pathname + '?v=' + m[1]);
+          }
+        }).catch(function () {})
+        .then(function () { checking = false; });
+    } catch (e) { checking = false; }
+  }
+  check();
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) check();
+  });
+  window.addEventListener('focus', check);
 })();
 </script>
 </body>
