@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="チケットもぎり">
+<meta name="mogiri-entrance-version" content="18">
 <title>BEARrangers チケットもぎり</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="shortcut icon" type="image/png" href="favicon.png">
@@ -45,7 +46,7 @@
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec"
+<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=18"
         title="BEARrangers チケットもぎり"
         allow="camera; clipboard-write"
         allowfullscreen></iframe>
@@ -92,13 +93,21 @@
     return /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(origin) ||
       origin === 'https://script.google.com';
   }
+  var appSource = null, appOrigin = '*';
   function replyToApp(msg) {
-    try { frame.contentWindow.postMessage(msg, '*'); } catch (e) {}
+    /* GASアプリ本体はGoogle側ラッパーの内側iframeで動く。
+       frame.contentWindow（ラッパー）宛では届かないため、
+       メッセージを送ってきたアプリ本体のwindowへ直接返す。 */
+    try {
+      if (appSource) appSource.postMessage(msg, appOrigin);
+      else frame.contentWindow.postMessage(msg, '*');
+    } catch (e) {}
   }
 
   window.addEventListener('message', function (e) {
     /* 送信元はGASアプリ（googleusercontent / script.google.com）のみ */
     if (!isGasOrigin(e.origin)) return;
+    if (e.source) { appSource = e.source; appOrigin = e.origin; }
     var d = e.data || {};
     if (d.type === 'mogiri:shell-ready') {
       var pin = load();
@@ -279,7 +288,8 @@
     setStatus('');
     getWorker(); /* OCRの準備を先に進める */
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus('この端末ではライブカメラを使えません。\n「撮影データ」から撮ってください。');
+      setStatus('この端末・表示方法ではライブカメラを使えません（非対応）。\n「撮影データ」から撮ってください。');
+      replyToApp({ type: 'mogiri:ocr-error', reason: 'unsupported' });
       return;
     }
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
@@ -288,8 +298,13 @@
         video.srcObject = s;
         return video.play();
       })
-      .catch(function () {
-        setStatus('カメラを開けませんでした。\n許可を確認するか、「撮影データ」から撮ってください。');
+      .catch(function (err) {
+        var name = (err && err.name) || 'unknown';
+        var why = name === 'NotAllowedError' ? 'カメラ許可が拒否されています。設定でカメラを許可してください。'
+          : name === 'NotFoundError' ? 'カメラが見つかりません。'
+          : 'カメラを開けませんでした（' + name + '）。';
+        setStatus(why + '\n「撮影データ」から撮ることもできます。');
+        replyToApp({ type: 'mogiri:ocr-error', reason: name });
       });
   }
   function closeCamera(notify) {
@@ -343,6 +358,23 @@
     };
     img.src = URL.createObjectURL(file);
   });
+})();
+</script>
+<script>
+/* 入口ページの古いキャッシュ対策：ホーム画面表示では古い入口が
+   残ることがあるため、最新版と比べて違えば1回だけ読み直す。 */
+(function () {
+  var mine = (document.querySelector('meta[name="mogiri-entrance-version"]') || {}).content || '';
+  try {
+    fetch(location.pathname + '?vcheck=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var m = html.match(/name="mogiri-entrance-version" content="(\d+)"/);
+        if (m && m[1] !== mine && !/[?&]v=/.test(location.search)) {
+          location.replace(location.pathname + '?v=' + m[1]);
+        }
+      }).catch(function () {});
+  } catch (e) {}
 })();
 </script>
 </body>
