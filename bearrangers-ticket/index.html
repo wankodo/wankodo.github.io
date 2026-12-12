@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="チケットもぎり">
-<meta name="mogiri-entrance-version" content="20">
+<meta name="mogiri-entrance-version" content="21">
 <title>BEARrangers チケットもぎり</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="shortcut icon" type="image/png" href="favicon.png">
@@ -38,6 +38,8 @@
   #camGuide .tr { right: -3px; top: -3px; border-left: 0; border-bottom: 0; }
   #camGuide .bl { left: -3px; bottom: -3px; border-right: 0; border-top: 0; }
   #camGuide .br { right: -3px; bottom: -3px; border-left: 0; border-top: 0; }
+  #camGuide.scanning { border-color: #7dff9a; animation: camPulse 1s ease-in-out infinite; }
+  @keyframes camPulse { 0%,100% { border-color: rgba(125,255,154,.45); } 50% { border-color: rgba(125,255,154,1); } }
   #camLabel { position: absolute; left: 0; right: 0; top: calc(50% - min(150px, 18vw + 34px)); text-align: center;
     font-size: 17px; font-weight: 700; letter-spacing: .14em; text-shadow: 0 1px 8px #000; pointer-events: none; }
   #camStatus { position: absolute; left: 16px; right: 16px; bottom: 128px; text-align: center;
@@ -59,7 +61,7 @@
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=20"
+<iframe id="app" src="https://script.google.com/a/~/macros/s/AKfycbzIe8s1coeAvwuh9XgHIX9d4uBWs0GFcp-CIXvipikHW0SZxLz6NM7hE9c-uk9mDvZD5g/exec?v=21"
         title="BEARrangers チケットもぎり"
         allow="camera; clipboard-write"
         allowfullscreen></iframe>
@@ -155,6 +157,9 @@
   var shotBtn = document.getElementById('camShot');
   var stream = null;
   var ocrWorkerPromise = null;
+  /* 自動読み取り：約1秒間隔で枠内をOCRし、同じ4桁が2回続いたら確定 */
+  var autoTimer = null, autoBusy = false, manualBusy = false;
+  var autoLastVal = '', autoLastCount = 0;
   var ANGLES = [0, 10, -10, 20, -20, 5, -5, 15, -15];
   var KNOWN = { '2026': 1, '1219': 1, '1500': 1, '1600': 1, '0021': 1 };
 
@@ -250,14 +255,14 @@
     });
     return out;
   }
-  function ocrRegion(canvas, angles) {
+  function ocrRegion(canvas, angles, quiet) {
     var base = preprocess(canvas);
     return getWorker().then(function (worker) {
       var tally = {}, best = null, i = 0;
       function step() {
         if (i >= angles.length) return Promise.resolve(best);
         var deg = angles[i++];
-        if (i > 1) setStatus('番号を読み取り中…（傾き補正 ' + deg + '度）');
+        if (i > 1 && !quiet) setStatus('番号を読み取り中…（傾き補正 ' + deg + '度）');
         return worker.recognize(rotate(base, deg)).then(function (res) {
           candidates(res.data, base.height).forEach(function (cand) {
             var t = tally[cand.val] || (tally[cand.val] = { val: cand.val, best: -999, conf: 0, count: 0 });
@@ -282,6 +287,15 @@
     return c;
   }
   function ocrRegions(regions) {
+    if (autoBusy) { /* 自動OCRの途中なら終わるまで待ってから手動OCR */
+      setStatus('番号を読み取り中…');
+      setTimeout(function () {
+        if (cam.classList.contains('open')) ocrRegions(regions);
+      }, 300);
+      return;
+    }
+    stopAuto();
+    manualBusy = true;
     setStatus('番号を読み取り中…');
     shotBtn.disabled = true;
     var best = null, i = 0;
@@ -294,18 +308,91 @@
       });
     }
     return next().then(function () {
+      manualBusy = false;
       shotBtn.disabled = false;
       if (best && best.score >= 30) {
         closeCamera(false);
         replyToApp({ type: 'mogiri:ocr-result', serial: best.val });
       } else {
         setStatus('4桁を読み取れませんでした。\nシリアル番号を枠に合わせて大きく写し直してください。');
+        startAuto();
       }
     }).catch(function () {
+      manualBusy = false;
       shotBtn.disabled = false;
       setStatus('OCRエラー。閉じてテンキーで手入力してください。');
     });
   }
+
+  function captureGuideCanvas() {
+    /* object-fit:cover の表示から、ガイド枠の内側を実映像座標へ換算して切り取る */
+    var vw = video.videoWidth, vh = video.videoHeight;
+    var dw = video.clientWidth, dh = video.clientHeight;
+    var scale = Math.max(dw / vw, dh / vh);
+    var ox = (dw - vw * scale) / 2, oy = (dh - vh * scale) / 2;
+    var gr = guide.getBoundingClientRect();
+    var mx = gr.width * 0.04, my = gr.height * 0.18;
+    var sx = (gr.left - mx - ox) / scale, sy = (gr.top - my - oy) / scale;
+    var sw = (gr.width + mx * 2) / scale, sh = (gr.height + my * 2) / scale;
+    sx = Math.max(0, sx); sy = Math.max(0, sy);
+    sw = Math.min(sw, vw - sx); sh = Math.min(sh, vh - sy);
+    var c = document.createElement('canvas');
+    c.width = Math.round(sw); c.height = Math.round(sh);
+    c.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    return c;
+  }
+  function startAuto() {
+    if (autoTimer || autoBusy || manualBusy || !stream || document.hidden) return;
+    if (!cam.classList.contains('open')) return;
+    guide.classList.add('scanning');
+    setStatus('● 自動で読み取り中…\nシリアル番号を枠に合わせてください');
+    autoTimer = setTimeout(autoTick, 350);
+  }
+  function stopAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    guide.classList.remove('scanning');
+    autoLastVal = ''; autoLastCount = 0;
+  }
+  function autoTick() {
+    autoTimer = null;
+    if (!stream || !video.videoWidth || document.hidden || manualBusy ||
+        !cam.classList.contains('open')) { stopAuto(); return; }
+    autoBusy = true;
+    var c = captureGuideCanvas();
+    /* 数字のある下側を先に読む。傾き補正・誤認減点はocrRegion側で維持 */
+    ocrRegion(cropOf(c, 0, 0.28, 1, 0.95), ANGLES, true).then(function (best) {
+      autoBusy = false;
+      if (!stream || !cam.classList.contains('open')) return;
+      if (best && best.score >= 50 && !KNOWN[best.val]) {
+        if (best.val === autoLastVal) autoLastCount++;
+        else { autoLastVal = best.val; autoLastCount = 1; }
+        if (autoLastCount >= 2) {
+          /* 同じ4桁が2回続けて読めたら確定。照会は確認画面で手動 */
+          var serial = best.val;
+          stopAuto();
+          closeCamera(false);
+          replyToApp({ type: 'mogiri:ocr-result', serial: serial });
+          return;
+        }
+        setStatus('● ' + best.val + ' を確認中…\nもう一度同じ番号が読めたら確定します');
+      } else {
+        autoLastVal = ''; autoLastCount = 0;
+        setStatus('● 自動で読み取り中…\nシリアル番号を枠に合わせてください');
+      }
+      autoTimer = setTimeout(autoTick, 650);
+    }).catch(function () {
+      autoBusy = false;
+      autoLastVal = ''; autoLastCount = 0;
+      if (stream && cam.classList.contains('open') && !document.hidden) {
+        autoTimer = setTimeout(autoTick, 1200);
+      }
+    });
+  }
+  document.addEventListener('visibilitychange', function () {
+    /* 画面ロック・タブ非表示で自動読み取りを止め、戻ったら再開（電池対策） */
+    if (document.hidden) stopAuto();
+    else startAuto();
+  });
 
   function openCamera() {
     cam.classList.add('open');
@@ -323,6 +410,7 @@
         video.srcObject = s;
         return video.play();
       })
+      .then(function () { startAuto(); })
       .catch(function (err) {
         var name = (err && err.name) || 'unknown';
         var why = name === 'NotAllowedError' ? 'カメラ許可が拒否されています。設定でカメラを許可してください。'
@@ -333,6 +421,7 @@
       });
   }
   function closeCamera(notify) {
+    stopAuto();
     if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
     video.srcObject = null;
     cam.classList.remove('open');
@@ -348,20 +437,7 @@
       setStatus('カメラ映像がまだ出ていません。少し待つか「撮影データ」を使ってください。');
       return;
     }
-    /* object-fit:cover の表示から、ガイド枠の内側を実映像座標へ換算して切り取る */
-    var vw = video.videoWidth, vh = video.videoHeight;
-    var dw = video.clientWidth, dh = video.clientHeight;
-    var scale = Math.max(dw / vw, dh / vh);
-    var ox = (dw - vw * scale) / 2, oy = (dh - vh * scale) / 2;
-    var gr = guide.getBoundingClientRect();
-    var mx = gr.width * 0.04, my = gr.height * 0.18;
-    var sx = (gr.left - mx - ox) / scale, sy = (gr.top - my - oy) / scale;
-    var sw = (gr.width + mx * 2) / scale, sh = (gr.height + my * 2) / scale;
-    sx = Math.max(0, sx); sy = Math.max(0, sy);
-    sw = Math.min(sw, vw - sx); sh = Math.min(sh, vh - sy);
-    var c = document.createElement('canvas');
-    c.width = Math.round(sw); c.height = Math.round(sh);
-    c.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    var c = captureGuideCanvas();
     /* 枠全体（SERIAL NUMBERの文字を含む）ではなく、数字のある下側を先に読む。
        駄目なら枠全体も読む。傾き補正は両方に効く。 */
     ocrRegions([
